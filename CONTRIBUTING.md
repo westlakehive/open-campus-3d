@@ -1,48 +1,74 @@
 # 参与 Open Campus 3D
 
-欢迎任何形式的贡献：一栋完整的建筑、一个场地体块、一张更准确的预览图、一段 GPT prompt、一个 Blender 脚本，或者对查看器和文档的改进。
+欢迎任何形式的贡献：建筑参数、完整 GLB、预览图、GPT prompt、脚本、文档或查看器改进。推荐先用文本参数协作，也允许直接提交 `model.glb`。
 
-流程保持轻量。你可以先在 Issue 里认领，也可以直接提交 PR；没有贡献过 3D 模型也没关系。
+## 方式 A：提交参数化建筑（推荐）
 
-## 提交一个模型
+适合多人协作、GPT 改动和长期维护。
 
-1. 在 Issue 里说明想做哪栋建筑或场地。模板：[认领建筑](https://github.com/westlakehive/open-campus-3d/issues/new?template=claim-building.yml)。
-2. 新建目录 `models/<slug>/`，`<slug>` 建议是小写英文、数字和连字符，例如 `library`。
-3. 放入 `model.glb`。可以额外放入：
-   - `metadata.json`：标题、作者、简介、状态、标签等；
-   - `preview.webp`（或 `preview.png` / `preview.jpg`）：卡片预览图；
-   - `source/`：Blender Python、`.blend`、prompt 或其他源文件；
-   - `references/`：参考图、链接、尺寸笔记和素材授权说明。
-4. 在本地运行检查：
+1. 在 Issue 认领一栋建筑或一个部件；也可以直接开 PR。
+2. 复制 `models/_example/` 或 `models/_template/` 到 `models/<slug>/`。
+3. 修改 `building.yaml`，把几何体放在 `parts/*.yaml`：
+   - 坐标使用米制、Y 轴向上；
+   - 可用 `box`、`cylinder`、`extrude`、`array`；复杂/带贴图的细节用 `mesh` 引用 `source/details/*.glb`，保留原几何和贴图；
+   - 多人做同一栋楼时，按 `roof.yaml`、`facade.yaml`、`entrance.yaml` 拆分。
+4. 在本地编译和检查：
 
    ```bash
+   python3 -m pip install -r requirements.txt
+   python3 scripts/compile_model.py models/<slug>
    python3 scripts/build_site.py --check
    python3 scripts/build_site.py --out _site
    python3 -m http.server 8000 -d _site
    ```
 
-   打开 <http://127.0.0.1:8000/> 确认模型能显示。
+5. 提 PR。CI 会用固定流程重新编译并检查所有模型。
 
-5. 提交 PR。PR 模板会提醒你检查文件是否完整、素材是否有授权。
+参数格式和所有 field 的说明见 [docs/parameter-format.md](./docs/parameter-format.md)。
 
-## 模型与素材约定
+## 方式 B：直接提交 GLB
 
-- 最终统一使用 glTF 2.0 的 `.glb` 文件，方便查看器直接加载。
-- 推荐米制、真实比例、Y 轴向上，但不会因为坐标约定不同拒绝模型；查看器会自动适配大小和位置。
-- 没有 `metadata.json` 也可以提交；查看器会先用目录名作为标题。建议至少写上 `name`、`authors` 和一句 `description`。
-- 参考素材请使用自己有权限使用的内容，并在 `references/` 或 PR 描述中说明来源。不要提交内部平面图、安防细节、个人隐私或未授权文件。
-- 模型尺寸和外观可以逐步迭代，不必第一次就做到很精细。
+适合手工 Blender、其他 AI 3D 工具，或参数暂时描述不了的复杂模型。
+
+```text
+models/<slug>/
+  model.glb
+  metadata.json    # 可选
+  preview.webp     # 推荐
+  source/          # 可选
+  references/      # 可选
+```
+
+要求很宽松：
+
+- `model.glb` 为 glTF 2.0 二进制文件即可；建议米制、Y 轴向上、真实比例，但查看器会自动居中适配。
+- 没有 `metadata.json` 也能显示，标题先用目录名。
+- 建议写 `name`、`authors`、`description`，并补一张预览图。
+- 如果以后想改成参数化协作，可以用 `python3 scripts/glb_to_params.py` 生成混合草稿：规则方块转成参数，复杂细节自动保留为 `mesh` 子部件。
+
+## 同楼多人协作建议
+
+- Issue 细分到“楼 + 部件”，例如 `[Model] 图书馆 / 屋顶`。
+- 不同人改不同 `parts/*.yaml` 文件，合并冲突最小。
+- 一个 PR 只做一个部件或一次装配修改；共用坐标和材质放在 `building.yaml`。
+- 两个人做了同楼的完整方案时，先在 PR/Issue 中对比，再把好的局部拆成 part 合入主方案。
+
+## 素材与隐私
+
+- 参考素材请使用自己有权限分享的内容，并在 `references/SOURCES.md` 中写明来源。
+- 不要提交内部平面图、安防细节、个人隐私或未授权的图片、图纸和模型。
+- 无法再分发的素材只记录链接，不要把原文件放进仓库。
 
 ## 修改查看器与脚本
 
-查看器在 `site/`，站点生成与检查脚本在 `scripts/build_site.py`。修改后请运行：
+查看器在 `site/`，脚本在 `scripts/`。修改后请运行：
 
 ```bash
 python3 scripts/build_site.py --check
 python3 scripts/build_site.py --out _site
 ```
 
-GitHub Actions 会在 PR 中检查所有模型的 `model.glb` 是否存在、是否为合法 GLB 文件，并验证静态站点能否正常生成。查看器使用 Three.js CDN，不需要 Node 构建。
+GitHub Actions 会检查模型编译、GLB 文件头和静态站点构建。查看器通过 CDN 加载 Three.js，不需要 Node 构建。
 
 ## 许可
 
@@ -55,8 +81,8 @@ GitHub Actions 会在 PR 中检查所有模型的 `model.glb` 是否存在、是
 
 ## English summary
 
-Contributions are welcome in any form: a building or site model, preview image, GPT prompt, Blender script, or a viewer/documentation improvement.
+Contributions are welcome as parameterized YAML (`building.yaml` + `parts/*.yaml`) or direct `model.glb` files. For multi-person work on the same building, split the work into separate part files and claim the building and part in an Issue.
 
-Add `models/<slug>/model.glb` (optionally with `metadata.json`, `preview.*`, `source/`, and `references/`), run `python3 scripts/build_site.py --check`, then open a pull request. A minimal `metadata.json` is optional; the viewer falls back to the directory name. Only use reference material you have the right to share, and do not submit internal floor plans, security details, or private data.
+Run `python3 scripts/build_site.py --check` before opening a PR. Use only reference material you have the right to share; do not submit internal floor plans, security details, or private data.
 
-Models, previews, and documentation are licensed under CC BY-SA 4.0; scripts and viewer code are licensed under Apache-2.0.
+Models, previews, and docs are licensed under CC BY-SA 4.0; scripts and viewer code are licensed under Apache-2.0.

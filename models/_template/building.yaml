@@ -1,0 +1,20 @@
+name: 新建筑
+name_en: New Building
+description: 一句话说明模型范围、简化程度和参考来源。
+authors: ["@your-github-handle"]
+status: blockout
+tags: [building]
+license: CC-BY-SA-4.0
+materials:
+  wall:
+    color: "#d9d4c7"
+    roughness: 0.82
+  glass:
+    color: "#274c5e"
+    roughness: 0.25
+    metallic: 0.15
+  roof:
+    color: "#333638"
+    roughness: 0.7
+parts:
+  - parts/massing.yaml

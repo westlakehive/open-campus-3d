@@ -1,0 +1,27 @@
+name: 示例建筑
+name_en: Example Building
+description: 参数化编译器自带示例，可复制到自己的模型目录后改造。
+authors: ["@westlakehive"]
+status: example
+tags: [template, blockout]
+license: CC-BY-SA-4.0
+units: meters
+up_axis: Y
+materials:
+  wall:
+    color: "#d9d4c7"
+    roughness: 0.82
+  accent:
+    color: "#9e3d2a"
+    roughness: 0.78
+  glass:
+    color: "#274c5e"
+    roughness: 0.25
+    metallic: 0.15
+  roof:
+    color: "#333638"
+    roughness: 0.7
+parts:
+  - parts/massing.yaml
+  - parts/roof.yaml
+  - parts/facade.yaml

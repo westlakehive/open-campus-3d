@@ -1,0 +1,12 @@
+parts:
+  - id: main-gable-roof
+    primitive: extrude
+    profile: [[-17, 13.8], [17, 13.8], [0, 16.2]]
+    depth: 20
+    position: [0, 0, 0]
+    material: roof
+  - id: wing-roof
+    primitive: box
+    size: [13, 0.6, 17]
+    position: [-21, 10.3, 0]
+    material: roof

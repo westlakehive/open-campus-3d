@@ -1,0 +1,37 @@
+parts:
+  - id: window-row-low
+    primitive: array
+    count: 6
+    step: [4.2, 0, 0]
+    position: [-10.5, 4.2, 9.1]
+    child:
+      primitive: box
+      size: [2.4, 1.7, 0.2]
+      material: glass
+  - id: window-row-mid
+    primitive: array
+    count: 6
+    step: [4.2, 0, 0]
+    position: [-10.5, 7.4, 9.1]
+    child:
+      primitive: box
+      size: [2.4, 1.7, 0.2]
+      material: glass
+  - id: window-row-high
+    primitive: array
+    count: 6
+    step: [4.2, 0, 0]
+    position: [-10.5, 10.4, 9.1]
+    child:
+      primitive: box
+      size: [2.4, 1.7, 0.2]
+      material: glass
+  - id: wing-windows
+    primitive: array
+    count: 3
+    step: [0, 0, 4.2]
+    position: [-27.1, 6.2, -4.2]
+    child:
+      primitive: box
+      size: [0.2, 2.2, 1.5]
+      material: glass
