@@ -1,0 +1,15 @@
+﻿{
+  "name": "西湖大学云谷校区（全校）",
+  "name_en": "Westlake University Yungu Campus",
+  "description": "西湖大学云谷校区非官方全校三维模型：地形与水系、24 座桥、学术环/会堂/图书中心与标志塔、主要建筑体量、道路铺装、运动场及周边远景。基于公开影像、OSM、官方照片与公开工程附图重建，并经过多轮审计-修复迭代。",
+  "authors": ["WestlakeHive community"],
+  "status": "review",
+  "tags": ["campus", "architecture", "landscape", "bridges", "westlake"],
+  "source": "source/westlake_yungu_campus_final.blend",
+  "license": "CC-BY-SA-4.0",
+  "units": "meters",
+  "up_axis": "Y",
+  "notes": "Blender 源文件坐标 x 东、y 北、z 上（z=设计标高-5.70）。部分建筑网格改编自 woxing2023/westlake-yungu v0.6.0（CC BY-SA 4.0）；参考底图含 OSM 贡献者数据（ODbL）。照片/视频等参考素材未随仓库分发。非官方，精度不适用于测绘或施工。"
+}
+
+

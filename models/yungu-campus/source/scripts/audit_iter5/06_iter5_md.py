@@ -1,0 +1,71 @@
+# -*- coding: utf-8 -*-
+import json, os
+ROOT = r"G:\workplace\westlake\yungu_blend_project\audit_iter5"
+d = json.load(open(os.path.join(ROOT, "iter5.json"), encoding="utf-8"))
+C = d["checks"]
+L = []
+
+
+def esc(s):
+    return str(s).replace("|", "\\|")
+
+
+L.append("# 云谷校区模型 · 第五轮复审（iter4 修复链）")
+L.append("")
+L.append("**最终文件（只读）**：`fix_iter4\\final_all_fixes_iter4.blend` = `step09_N10_pending.blend`，SHA256 `B0F113C6…BE2B`（已核对一致）；71 对象 / 10 集合 / 29 材质。")
+L.append("**快照 `snapshots\\20261219_0004_baseline_step19`**：`final_all_fixes_step19.baseline.blend` SHA256 `635450CF…D4BA`，与 `SHA256SUMS.txt` 及 README 一致（original/fix_log/FIX_REPORT 哈希亦与清单一致）→ **未被改动**。")
+L.append("**方法**：同一套 0.25 m 栅格 + 38 锚点仿射 + OSM/卫星；竖向=桥面顶（walk 材质水平面 z-top，0.4 m 内、中央 70% 宽）；朝向=桥面材质最小外接盒；法线=各桥中心最高面 nz + 全桥水平面朝向计数；逐版指纹（坐标/材质/法线哈希、bbox、材质槽）；新增 N10 路网几何分析。")
+L.append("")
+L.append("## 一页结论")
+L.append("")
+L.append("**N01–N08：8 项全部 已解决；N09 已解决（另一簇 46 m² 保留并记录）；N10 待用户拍板（未动）。** 无新几何错位、无桥-桥/桥-建筑重叠；仅出现若干栅格级/薄带级新重叠（见 §3）。")
+L.append("")
+L.append("| ID | 状态 | 对象 | 前 → 后 | 备注 |")
+L.append("|---|---|---|---|---|")
+for it in d["ship_items"]:
+    L.append("| %s | **%s** | %s | %s | %s |" % (it["id"], it["status"], esc(it["object"]), esc(it["before"] + " → " + it["after"]), esc(it.get("note", ""))))
+L.append("")
+L.append("## 1. 用户截图视角下桥 24 复核：已修好")
+L.append("")
+L.append("- **同角度 3D**（cam (170,−265,12)→(178,−215,1)，与 iter4 相同相机）：`overlays\\render_b24_after_camB.png`；与用户截图并排 `overlays\\compare_user_vs_after.jpg`。桥面现在是连续沥青，无白色围边/无台阶，桥与路同轴。")
+L.append("- **眼平 3D**：`render_b24_after_eyelevel2.png`（cam 190,−252,1.9 → 175,−241,0.8）——桥面与引道平齐、栏杆连续、桥下可见水面与桥台。")
+L.append("- **俯视/平面**：`key_iter5_b24.jpg` —— 红框恢复为东西向平行四边形（长边水平、端面斜交），与 OSM 绿线、黄路带对齐；对比 iter4 `key_iter4_b24.jpg`（18° 斜跨）。")
+L.append("- **指标**：桥面盒 18.0°→**0.0°**、长轴 72.0°→**90.0°**（对 OSM 88.6° 差 1.4°）；bbox y −249.75..−232.25 → **−246.68..−235.68**（原值）；台阶 西 0.173→**0.013**、东 0.367→**0.013**；桥-路重叠 40.9→**6.6 m²**；石缘顶 0.88→0.657；桥面法线 nz −1→+1。")
+L.append("- 端面覆盖：west(A) 0.68 / east(B) 1.0 —— 与 iter4 之前原始状态同口径（斜交端面极值带极窄），不是缺口；step 0.013 m。")
+L.append("")
+L.append("## 2. 链式与完整性（12 版指纹：original、step19、fix01–09、final）")
+L.append("")
+L.append("- 各版对象/网格/材质/集合：**71 / 71 / 29 / 10**，材质名集合、集合成员、图片列表与原始一致；无新增空材质槽。")
+L.append("- 每步改动对象：" + "；".join("%s: %s" % (s["to"], "、".join(c["object"] for c in s["changed"]) or "（无）") for s in d["chain"]) + "。")
+L.append("- **G 组**：30 Stadium / 12 Academic Hall / 13 Library / 14 Pen Tower / 28 East annex / 04 Bridges 01、02、03 —— 坐标/材质/矩阵/bbox 全等；**04 Bridges | 05 仅 normal_hash 变化**（N07 按计划翻正 108 个桥面顶面三角，顶点/材质/bbox 全等）。")
+L.append("- final == step09（指纹无差异）；step09 无几何改动（N10 只出图）。")
+L.append("")
+L.append("## 3. 回归 / 新问题（全部为栅格/薄带级，无新错位）")
+L.append("")
+br = C["bridge_road"]
+chg = [(i, br[str(i)]) for i in range(1, 25) if abs(br[str(i)]["iter5"] - br[str(i)]["iter4"]) > 0.05]
+L.append("- **桥-路重叠**（裁/补后）：" + "；".join("b%02d %.1f→%.1f" % (i, v["iter4"], v["iter5"]) for i, v in chg) + "（多为 step08 桥头板在桥端两侧搭 0.5 m；桥 24 因回正 40.9→6.6 大幅改善）。")
+L.append("- **桥头板（step08）**：48 面 / 96 顶点 / **%.1f m²**；∩blend 水 **%.1f m²**、∩建筑 0、∩桥面 1.5–4.9 m²/桥（7 座，端侧搭接）；桥头板 z = max(deck,road)+0.004 → 与桥面/路同高（4 mm）。" % (C["aprons"]["area_m2"], C["aprons"]["overlap_water_m2"]))
+L.append("- **桥-桥重叠**：%s（0 对）；**桥-建筑**：24 座全部 0；**桥-房** 0。" % ("无" if not C["bridge_pairwise"] else C["bridge_pairwise"]))
+L.append("- **路 ∩ blend 水**（5 个 03 对象并集，含 bank 掩膜）：%.1f → %.1f m²（+%.1f，桥头板 1.8 m²）；**路 ∩ OSM 水** 1062.9 → 1062.9 m²（不变）。" % (C["roads"]["blend_water_iter4"], C["roads"]["blend_water_iter5"], C["roads"]["blend_water_iter5"] - C["roads"]["blend_water_iter4"]))
+L.append("- **路 ∩ blend 建筑**（03 Streets 沥青）：G2 36.9→**5.6**；West residences 113.1→**51.9**（北缘 7.5+5.5 已裁，余 46.0 @-395.5,-198.5 另一簇，未在本轮范围）；其余大簇为早前已有（224.3@-412,148 等）。")
+L.append("- **法线**：05 朝下 216→108（余为桥底）；13–23 → 0；24 552→460（余桥底，92 已翻）；各桥中心最高面 nz 全部 +1。桥底/钢梁下缘未动。")
+L.append("- **路面高程**：桥 03 两端抬路到 0.27（4 m 顺坡）、桥 24 西/东引道 0.657/0.08；其余道路 z 未受影响（桥 02、06、07 等端 step ≤0.004–0.014）。")
+L.append("- **N10 未动**：F16 断头路 98.5 m² 仍在（无变化）。")
+L.append("")
+L.append("## 4. N10 两方案对比（拍板用）")
+L.append("")
+L.append("- **方案 A（删除断头路头）**：删 98.5 m²（y≈180–192.7 段，宽 ~7.7 m）。工作量：1 次删面/裁切，~10 分钟；无新增几何；副作用：剩余南北路止于 y≈180 的开敞地（仍是断头，短 12.7 m）；不新增任何东西，最保守。")
+L.append("- **方案 B（东侧绕楼接回）**：stub 头 (−300,192.7) → 南墙东行至 x≈−293（7 m）→ 东墙外北行至 y≈212（19.5 m，离墙 2 m）→ 西行回接北侧路（x −300..−297，y 212 起）（7 m）：**33.5 m × 3 m ≈ 100 m²** 新铺装（2 转角）。工作量：3 段折线铺装 + 2 转角，~1 小时；需与北侧路 z 一致（≈0），与 F16 东墙留 2 m 余量。")
+L.append("- **依据**：blend 路网：stub 在 x≈−300 至 y=192.7；东侧路 x −285..−283 到 y≈200 为止；北侧路 x −300..−297 从 y≈212 起（y 222 接东西向宽路）。**OSM 在该处无路**（最近 footway 1467716364 在 x≈−227）→ 这是底图自带的内部路，不是 OSM 路。")
+L.append("- **建议**：若想保留底图路网连续性 → B（~100 m² 新铺，1 h）；若认定该路是底图遗留（OSM 无此路）→ A（删 98.5 m²，10 min）。两者都便宜；**默认推荐 A**（不新增路，干净），除非用户希望保留这条南北通道。")
+L.append("")
+L.append("## 5. 文件与图")
+L.append("")
+L.append("- `overlays\\compare_user_vs_after.jpg`（用户截图 vs 修后同角度渲染）、`render_b24_after_camB.png`、`render_b24_after_eyelevel2.png`、`render_b11_after_west.png`")
+L.append("- `overlays\\key_iter5_b24.jpg`、`key_iter5_b11_west.jpg`、`key_iter5_b14.jpg`、`key_iter5_b04.jpg`、`key_iter5_b03.jpg`、`key_iter5_g2.jpg`")
+L.append("- `data\\vertical_audit.json`、`deck_orientation.json`、`iter5_checks.json`、`chain_diff.json`、`fingerprints.json`、`metrics_*.json`、`n10_analysis.json`、`road_ztop.npy`、`terrain_ztop.npy`")
+L.append("- `scripts\\00_copy_and_patch.py`、`01_fingerprints.py`、`02_chain_diff.py`、`03_iter5_checks.py`、`04_n10_analysis.py`、`05_iter5_json.py`、`06_iter5_md.py` + 复用 01/03/05/06/07/08 度量脚本")
+L.append("- 未做：未对每座桥逐张对照附图 6 纵断面；屋顶细部/入口台阶未审；照片/视频未逐帧。")
+open(os.path.join(ROOT, "iter5_report.md"), "w", encoding="utf-8").write("\n".join(L))
+print("wrote iter5_report.md", len(L), "lines")
