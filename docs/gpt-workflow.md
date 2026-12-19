@@ -30,8 +30,8 @@ GPT 很适合帮忙设计参数、生成或修改 Blender Python、拆分建筑�
    ```
    也可以使用 Blender 手工打开编译出的 `model.glb` 检查细节。
 
-6. **复杂曲线再用脚本**  
-   参数 YAML 表达不了的曲面或特殊造型，可以让 GPT 写 Blender Python 脚本生成额外的 `.glb`/`.blend`，放到 `source/`，再决定是否拆成参数。不是必须，保持简单优先。
+6. **复杂细节用 `mesh` 子部件保留**  
+   参数 YAML 表达不了的曲面、装饰或带贴图的细节，可以先导出成单独的 GLB，放到 `source/details/`，然后在 `parts/details.yaml` 用 `primitive: mesh` 引用。这样主体参数仍可合并，复杂细节也不会被降级成盒子。
 
 7. **提 PR**  
    PR 里贴预览图或说明改动。CI 会重新编译并检查所有模型。

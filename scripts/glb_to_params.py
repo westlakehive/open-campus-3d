@@ -12,8 +12,10 @@ import argparse
 import json
 import math
 import re
+import shutil
 import struct
 import sys
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -154,6 +156,66 @@ def collect_nodes(gltf: dict[str, Any]) -> list[int]:
     return [i for i in range(len(nodes)) if i not in children]
 
 
+def read_vec3_positions(gltf: dict[str, Any], binary: bytes, accessor_index: int) -> list[tuple[float, float, float]]:
+    accessor = gltf["accessors"][accessor_index]
+    if accessor.get("componentType") != 5126 or accessor.get("type") != "VEC3":
+        raise ValueError("POSITION 不是 float VEC3")
+    if "bufferView" not in accessor:
+        raise ValueError("POSITION accessor 缺少 bufferView")
+    view = gltf["bufferViews"][int(accessor["bufferView"])]
+    if int(view.get("buffer", 0)) != 0:
+        raise ValueError("POSITION 使用外部 buffer")
+    stride = int(view.get("byteStride", 12))
+    base = int(view.get("byteOffset", 0)) + int(accessor.get("byteOffset", 0))
+    count = int(accessor["count"])
+    values: list[tuple[float, float, float]] = []
+    for index in range(count):
+        offset = base + index * stride
+        if offset + 12 > len(binary):
+            raise ValueError("POSITION 数据越界")
+        values.append(struct.unpack_from("<3f", binary, offset))
+    return values
+
+
+def material_has_texture(material: dict[str, Any] | None) -> bool:
+    if not material:
+        return False
+
+    def walk(value: Any) -> bool:
+        if isinstance(value, dict):
+            for key, child in value.items():
+                if key.lower().endswith("texture") and isinstance(child, dict):
+                    return True
+                if walk(child):
+                    return True
+        elif isinstance(value, list):
+            return any(walk(item) for item in value)
+        return False
+
+    return walk(material)
+
+
+def is_axis_aligned_box(points: list[tuple[float, float, float]], tolerance: float) -> tuple[bool, list[float], list[float]]:
+    if len(points) < 8:
+        return False, [], []
+    mins = [min(p[i] for p in points) for i in range(3)]
+    maxs = [max(p[i] for p in points) for i in range(3)]
+    if any(maxs[i] - mins[i] < 1e-4 for i in range(3)):
+        return False, mins, maxs
+    corners: set[tuple[int, int, int]] = set()
+    for point in points:
+        side = []
+        for axis in range(3):
+            if abs(point[axis] - mins[axis]) <= tolerance:
+                side.append(0)
+            elif abs(point[axis] - maxs[axis]) <= tolerance:
+                side.append(1)
+            else:
+                return False, mins, maxs
+        corners.add((side[0], side[1], side[2]))
+    return len(corners) == 8, mins, maxs
+
+
 def convert(input_path: Path, out_dir: Path, name: str, author: str | None,
             description: str | None, force: bool) -> dict[str, Any]:
     gltf, binary = read_glb(input_path)
@@ -165,13 +227,14 @@ def convert(input_path: Path, out_dir: Path, name: str, author: str | None,
 
     out_dir.mkdir(parents=True, exist_ok=True)
     building_yaml = out_dir / "building.yaml"
-    parts_yaml = out_dir / "parts" / "imported.yaml"
-    if not force and (building_yaml.exists() or parts_yaml.exists()):
-        raise FileExistsError(f"{building_yaml} 或 {parts_yaml} 已存在；使用 --force 覆盖")
+    imported_yaml = out_dir / "parts" / "imported.yaml"
+    details_yaml = out_dir / "parts" / "details.yaml"
+    if not force and (building_yaml.exists() or imported_yaml.exists() or details_yaml.exists()):
+        raise FileExistsError(f"目标目录已有参数文件；使用 --force 覆盖")
     (out_dir / "parts").mkdir(parents=True, exist_ok=True)
 
     material_map: dict[int, str] = {}
-    materials_yaml: dict[str, dict[str, Any]] = {}
+    all_materials_yaml: dict[str, dict[str, Any]] = {}
     warnings: list[str] = []
 
     for index, material in enumerate(materials_gltf):
@@ -179,79 +242,144 @@ def convert(input_path: Path, out_dir: Path, name: str, author: str | None,
         name_key = slugify(raw_name, f"material-{index + 1}")
         base = name_key
         suffix = 2
-        while name_key in materials_yaml:
+        while name_key in all_materials_yaml:
             name_key = f"{base}-{suffix}"
             suffix += 1
         material_map[index] = name_key
         pbr = material.get("pbrMetallicRoughness", {}) or {}
         if "baseColorTexture" in pbr:
-            warnings.append(f"材质 {raw_name} 使用了贴图；已暂用 #cccccc 占位，贴图不会进入参数文件。")
             color = "#cccccc"
         else:
             factor = pbr.get("baseColorFactor", [1.0, 1.0, 1.0, 1.0])
             color = linear_rgb_to_hex(factor)
-        materials_yaml[name_key] = {
+        all_materials_yaml[name_key] = {
             "color": color,
             "roughness": num(pbr.get("roughnessFactor", 1.0)),
             "metallic": num(pbr.get("metallicFactor", 1.0)),
         }
 
-    boxes: list[dict[str, Any]] = []
-    seen_ids: set[str] = set()
-    traversed = 0
+    records: list[dict[str, Any]] = []
     rotation_seen = False
 
     def walk(node_index: int, parent_matrix: list[list[float]]) -> None:
-        nonlocal traversed, rotation_seen
+        nonlocal rotation_seen
         node = nodes[node_index]
-        if any(key in node for key in ("rotation", "matrix")) or any(abs(float(v) - 1.0) > 1e-6 for v in node.get("scale", [1, 1, 1])):
+        if any(key in node for key in ("rotation", "matrix")) or any(
+            abs(float(v) - 1.0) > 1e-6 for v in node.get("scale", [1, 1, 1])
+        ):
             rotation_seen = True
         world = mat_mul(parent_matrix, local_matrix(node))
         mesh_index = node.get("mesh")
         if mesh_index is not None:
-            mesh = meshes[mesh_index]
-            node_name = str(node.get("name") or f"mesh-{mesh_index + 1}")
-            for primitive_index, primitive in enumerate(mesh.get("primitives", [])):
-                traversed += 1
-                pos_index = (primitive.get("attributes") or {}).get("POSITION")
-                if pos_index is None:
-                    continue
-                mins, maxs = accessor_bounds(gltf, binary, int(pos_index))
-                corners = [(x, y, z) for x in (mins[0], maxs[0]) for y in (mins[1], maxs[1]) for z in (mins[2], maxs[2])]
-                world_corners = [mat_point(world, list(corner)) for corner in corners]
-                wmin = [min(c[i] for c in world_corners) for i in range(3)]
-                wmax = [max(c[i] for c in world_corners) for i in range(3)]
-                size = [max(wmax[i] - wmin[i], 0.001) for i in range(3)]
-                center = [(wmin[i] + wmax[i]) / 2 for i in range(3)]
-                material_index = primitive.get("material")
-                if material_index is None:
-                    material_name = "default"
-                    materials_yaml.setdefault("default", {"color": "#cccccc", "roughness": 0.8, "metallic": 0.0})
-                else:
-                    material_name = material_map.get(int(material_index), "default")
-                base_id = slugify(node_name, f"part-{len(boxes) + 1}")
-                part_id = base_id if primitive_index == 0 else f"{base_id}-{primitive_index + 1}"
-                candidate = part_id
-                suffix = 2
-                while candidate in seen_ids:
-                    candidate = f"{part_id}-{suffix}"
-                    suffix += 1
-                seen_ids.add(candidate)
-                boxes.append({
-                    "id": candidate,
-                    "primitive": "box",
-                    "size": vec(size),
-                    "position": vec(center),
-                    "material": material_name,
-                })
+            records.append({
+                "node_index": node_index,
+                "node": node,
+                "world": world,
+                "mesh_index": int(mesh_index),
+            })
         for child in node.get("children", []):
             walk(int(child), world)
 
     for root in collect_nodes(gltf):
         walk(int(root), mat_identity())
 
-    if not boxes:
+    name_counts = Counter(
+        str(record["node"].get("name") or f"node-{record['node_index']}") for record in records
+    )
+    boxes: list[dict[str, Any]] = []
+    preserved_nodes: list[str | int] = []
+    preserved_names_for_report: list[str] = []
+    seen_ids: set[str] = set()
+    traversed = 0
+
+    for record in records:
+        node = record["node"]
+        node_index = int(record["node_index"])
+        node_name = str(node.get("name") or f"node-{node_index}")
+        world = record["world"]
+        mesh = meshes[int(record["mesh_index"])]
+        node_is_complex = False
+        candidate_boxes: list[dict[str, Any]] = []
+        primitives = mesh.get("primitives", [])
+        if not primitives:
+            node_is_complex = True
+
+        for primitive_index, primitive in enumerate(primitives):
+            traversed += 1
+            if node_is_complex:
+                continue
+            if primitive.get("extensions") or int(primitive.get("mode", 4)) != 4:
+                node_is_complex = True
+                continue
+            pos_index = (primitive.get("attributes") or {}).get("POSITION")
+            if pos_index is None:
+                node_is_complex = True
+                continue
+            material_index = primitive.get("material")
+            material_dict = (
+                materials_gltf[int(material_index)]
+                if material_index is not None and int(material_index) < len(materials_gltf)
+                else None
+            )
+            if material_has_texture(material_dict):
+                node_is_complex = True
+                continue
+            try:
+                local_positions = read_vec3_positions(gltf, binary, int(pos_index))
+            except (ValueError, KeyError, IndexError):
+                node_is_complex = True
+                continue
+            world_positions = [mat_point(world, list(point)) for point in local_positions]
+            wmin_raw = [min(p[i] for p in world_positions) for i in range(3)]
+            wmax_raw = [max(p[i] for p in world_positions) for i in range(3)]
+            tolerance = max(1e-4, max(wmax_raw[i] - wmin_raw[i] for i in range(3)) * 1e-5)
+            ok, wmin, wmax = is_axis_aligned_box(world_positions, tolerance)
+            if not ok:
+                node_is_complex = True
+                continue
+
+            size = [max(wmax[i] - wmin[i], 0.001) for i in range(3)]
+            center = [(wmin[i] + wmax[i]) / 2 for i in range(3)]
+            if material_index is None:
+                material_name = "default"
+                all_materials_yaml.setdefault("default", {"color": "#cccccc", "roughness": 0.8, "metallic": 0.0})
+            else:
+                material_name = material_map.get(int(material_index), "default")
+            base_id = slugify(node_name, f"part-{len(boxes) + len(candidate_boxes) + 1}")
+            part_id = base_id if primitive_index == 0 else f"{base_id}-{primitive_index + 1}"
+            candidate = part_id
+            suffix = 2
+            while candidate in seen_ids or any(b["id"] == candidate for b in candidate_boxes):
+                candidate = f"{part_id}-{suffix}"
+                suffix += 1
+            candidate_boxes.append({
+                "id": candidate,
+                "primitive": "box",
+                "size": vec(size),
+                "position": vec(center),
+                "material": material_name,
+            })
+
+        if node_is_complex:
+            label: str | int = node_name if name_counts[node_name] == 1 else node_index
+            preserved_nodes.append(label)
+            preserved_names_for_report.append(node_name)
+        else:
+            for box in candidate_boxes:
+                seen_ids.add(box["id"])
+                boxes.append(box)
+
+    if not boxes and not preserved_nodes:
         raise ValueError("未找到可转换的几何体")
+
+    source_copy = out_dir / "source" / "original.glb"
+    if preserved_nodes:
+        source_copy.parent.mkdir(parents=True, exist_ok=True)
+        if source_copy.resolve() != input_path.resolve():
+            shutil.copy2(input_path, source_copy)
+
+    used_materials = {box["material"] for box in boxes}
+    materials_yaml = {name_key: value for name_key, value in all_materials_yaml.items() if name_key in used_materials}
 
     # Emit YAML with flow-style vectors for compact, readable parameters.
     class FlowList(list):
@@ -265,6 +393,12 @@ def convert(input_path: Path, out_dir: Path, name: str, author: str | None,
 
     Dumper.add_representer(FlowList, represent_flow_list)
 
+    parts_files: list[str] = []
+    if boxes:
+        parts_files.append("parts/imported.yaml")
+    if preserved_nodes:
+        parts_files.append("parts/details.yaml")
+
     authors = FlowList([author]) if author else FlowList([])
     building_doc = {
         "name": name,
@@ -276,57 +410,86 @@ def convert(input_path: Path, out_dir: Path, name: str, author: str | None,
         "units": "meters",
         "up_axis": "Y",
         "materials": materials_yaml,
-        "parts": FlowList(["parts/imported.yaml"]),
+        "parts": FlowList(parts_files),
     }
     building_yaml.write_text(
         yaml.dump(building_doc, Dumper=Dumper, allow_unicode=True, sort_keys=False),
         encoding="utf-8",
     )
-    compact_boxes = []
-    for box in boxes:
-        compact_boxes.append({
-            "id": box["id"],
-            "primitive": box["primitive"],
-            "size": FlowList(box["size"]),
-            "position": FlowList(box["position"]),
-            "material": box["material"],
-        })
-    parts_doc = {"parts": compact_boxes}
-    parts_yaml.write_text(
-        yaml.dump(parts_doc, Dumper=Dumper, allow_unicode=True, sort_keys=False),
-        encoding="utf-8",
-    )
+
+    if boxes:
+        compact_boxes = []
+        for box in boxes:
+            compact_boxes.append({
+                "id": box["id"],
+                "primitive": box["primitive"],
+                "size": FlowList(box["size"]),
+                "position": FlowList(box["position"]),
+                "material": box["material"],
+            })
+        imported_yaml.write_text(
+            yaml.dump({"parts": compact_boxes}, Dumper=Dumper, allow_unicode=True, sort_keys=False),
+            encoding="utf-8",
+        )
+
+    if preserved_nodes:
+        details_doc = {
+            "parts": [{
+                "id": "preserved-details",
+                "primitive": "mesh",
+                "file": "source/original.glb",
+                "nodes": FlowList(preserved_nodes),
+            }]
+        }
+        details_yaml.write_text(
+            yaml.dump(details_doc, Dumper=Dumper, allow_unicode=True, sort_keys=False),
+            encoding="utf-8",
+        )
 
     notes = [
         "# GLB 反向参数化报告",
         "",
         f"- 输入文件：`{input_path}`",
-        f"- 生成参数：`parts/imported.yaml`（{len(boxes)} 个 box）",
-        f"- 生成材质：`building.yaml`（{len(materials_yaml)} 个）",
+        f"- 生成 box 参数：{len(boxes)} 个",
+        f"- 保留原始 mesh 节点：{len(preserved_nodes)} 个",
         f"- 遍历的 mesh primitive：{traversed}",
         "",
-        "## 需要人工检查",
+        "## 处理规则",
         "",
-        "- 每个 mesh primitive 被近似成世界坐标包围盒（box）。旋转、曲面、窗户阵列和细部会丢失，"
-        "需要在 YAML 中手工拆成更准确的 primitive 或保留原始模型。",
-        "- 这是参数化草稿，不是精确逆向工程。请结合原始 GLB/参考照片逐项校对尺寸和位置。",
+        "- 轴对齐、无贴图、恰好为长方体的规则几何体，转为 `box` 参数。",
+        "- 其他节点（旋转、非箱体、阵列、曲面、细节、贴图材质）不做降级，"
+        "保留为 `primitive: mesh`，继续使用原始几何、UV、材质和内嵌贴图。",
+        "- 保留细节时，原始 GLB 已复制到 `source/original.glb`。",
+        "- 这是参数化草稿；complex 节点可在后续人工/GPT 编辑中进一步拆成参数 primitive。",
     ]
+    if preserved_names_for_report:
+        notes.extend([
+            "",
+            "## 保留的 mesh 节点",
+            "",
+            *[f"- `{item}`" for item in preserved_names_for_report],
+        ])
     if rotation_seen:
-        notes.append("- 检测到节点旋转/矩阵/缩放；包围盒已转换到世界坐标，旋转本身不会保留。")
+        notes.append("- 检测到节点旋转/矩阵/缩放；简单 box 已转换到世界坐标，复杂节点保留原变换。")
     for warning in warnings:
         notes.append(f"- {warning}")
     notes.extend([
         "",
         "## 下一步",
         "",
-        "1. 打开生成的 `building.yaml` 和 `parts/imported.yaml` 修改尺寸、材质与部件拆分。",
+        "1. 修改 `building.yaml`、`parts/imported.yaml` 和 `parts/details.yaml`。",
         "2. 运行 `python3 scripts/compile_model.py <模型目录>` 重新编译 `model.glb`。",
-        "3. 如需保留原始模型，请自行把原 GLB 放到 `source/` 中作参考。",
+        "3. 与原始模型渲染对比，确认细节和位置。",
         "",
     ])
     (out_dir / "conversion-report.md").write_text("\n".join(notes), encoding="utf-8")
 
-    return {"boxes": len(boxes), "materials": len(materials_yaml), "warnings": warnings}
+    return {
+        "boxes": len(boxes),
+        "preserved": len(preserved_nodes),
+        "materials": len(materials_yaml),
+        "warnings": warnings,
+    }
 
 
 def main() -> int:
@@ -347,7 +510,10 @@ def main() -> int:
     except (ValueError, FileExistsError, KeyError, IndexError, OSError) as exc:
         print(f"ERROR {exc}", file=sys.stderr)
         return 1
-    print(f"Converted {input_path} -> {out_dir} ({result['boxes']} boxes, {result['materials']} materials)")
+    print(
+        f"Converted {input_path} -> {out_dir} "
+        f"({result['boxes']} boxes, {result['preserved']} preserved mesh nodes, {result['materials']} materials)"
+    )
     for warning in result["warnings"]:
         print(f"WARN  {warning}", file=sys.stderr)
     return 0

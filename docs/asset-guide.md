@@ -57,8 +57,9 @@ parts:
 
 - 单位米制，Y 轴向上，地面 `y = 0`。
 - `box` / `cylinder` 的 `position` 是几何中心；`rotation` 为度数、XYZ 顺序。
-- 可用 primitive：`box`、`cylinder`、`extrude`、`array`。
+- 可用 primitive：`box`、`cylinder`、`extrude`、`array`、`mesh`。
 - `array` 用于柱列、窗带、重复立面，减少重复 YAML。
+- `mesh` 用于保留复杂细节的 GLB 子部件，例如入口装饰、雕塑、贴图材质；保留原几何、UV 和贴图。
 - 编译器生成标准 glTF 2.0 `model.glb`，查看器加载它；`model.glb` 可以只作为构建产物，不必提交。
 
 ## 直接提交 GLB

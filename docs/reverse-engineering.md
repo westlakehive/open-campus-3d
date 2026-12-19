@@ -1,6 +1,6 @@
 # 把已有 GLB 反向转成参数草稿
 
-仓库提供一个半自动工具，把现有 GLB 的每个 mesh primitive 用世界坐标包围盒近似成 `box`，并生成可编辑的 YAML 草稿：
+仓库提供一个半自动的**混合反向工具**：
 
 ```bash
 python3 scripts/glb_to_params.py input.glb \
@@ -9,29 +9,40 @@ python3 scripts/glb_to_params.py input.glb \
   --author "@your-handle"
 ```
 
-会生成：
+它不会把 22MB 模型全部粗暴压成盒子，而是按节点判断：
+
+- 轴对齐、无贴图、恰好为长方体的简单节点 → 转成 `box` 参数；
+- 旋转节点、非箱体（坡屋顶、阵列、窗户细节等）、带贴图材质或复杂几何 → 原样保留为 `primitive: mesh`；
+- 原始 GLB 复制到 `source/original.glb`，复杂节点直接引用它，保留原几何、UV、材质和内嵌贴图。
+
+生成结果：
 
 ```text
 models/<slug>/
   building.yaml
-  parts/imported.yaml
+  parts/
+    imported.yaml       # 已参数化的 box（如果有）
+    details.yaml        # 保留的细节 mesh 引用
+  source/
+    original.glb        # 原模型，供 details.yaml 引用
   conversion-report.md
 ```
 
-如果目标目录里已有 `building.yaml` 或 `parts/imported.yaml`，工具默认拒绝覆盖；确认要重做时加 `--force`。
+示例 `parts/details.yaml`：
 
-## 它的能力与边界
+```yaml
+parts:
+  - id: preserved-details
+    primitive: mesh
+    file: source/original.glb
+    nodes: [main-gable-roof, window-row-low, entrance-detail]
+```
 
-- 能从 glTF 2.0 GLB 中读取节点层级、世界变换、POSITION 包围盒和 PBR 基础材质。
-- 生成的 YAML 可以直接用 `scripts/compile_model.py` 正向编译成 GLB。
-- **它不会精确还原原始几何**：旋转、曲面、窗带阵列、重复构件和贴图细节都会退化成包围盒或占位颜色。`conversion-report.md` 会列出风险。
-- 它适合作为“从手工 GLB 迁移到参数化仓库”的起点：先自动生成体块，再由人或 GPT 拆成 `box`、`cylinder`、`extrude` 和 `array`。
+## 后续编辑
 
-## 推荐的半自动流程
+- 规则体块继续在 `parts/imported.yaml` 或拆出的 `parts/massing.yaml` 中改参数；
+- 复杂节点保留细节，不会丢贴图或变成粗糙盒子；
+- 如果后续想把某个复杂节点参数化，可以单独复制/拆出该节点，转成 `box`、`extrude` 或 `array`，再替换 `details.yaml` 中的引用；
+- 文件名/节点重命名后需同步更新 `building.yaml` 和 `details.yaml`。
 
-1. 把原始 GLB 放到 `source/original.glb` 留档（如需要）。
-2. 运行 `glb_to_params.py` 生成参数草稿。
-3. 打开 `conversion-report.md`，查看哪些部件被粗略合并。
-4. 对照原始模型和照片，手动把大的包围盒拆成准确的部件/阵列。
-5. 运行 `python3 scripts/compile_model.py models/<slug>`，再本地查看效果。
-6. 逐步把 `parts/imported.yaml` 改成有语义的 `parts/massing.yaml`、`roof.yaml`、`facade.yaml`。
+如果目标目录已有 `building.yaml`、`parts/imported.yaml` 或 `parts/details.yaml`，工具会拒绝覆盖；确认要重做时加 `--force`。

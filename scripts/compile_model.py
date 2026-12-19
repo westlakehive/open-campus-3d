@@ -16,6 +16,7 @@ Supported primitives:
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import math
 import struct
@@ -42,9 +43,32 @@ class Geometry:
 
 
 @dataclass
+class ImportedAsset:
+    path: Path
+    token: int
+    gltf: dict[str, Any]
+    binary: bytes
+    mesh_nodes: list[dict[str, Any]]
+
+
+@dataclass
+class ImportedNode:
+    asset: ImportedAsset
+    node: dict[str, Any]
+    matrix: list[list[float]]
+
+
+@dataclass
+class CompiledContent:
+    meshes: dict[str, Geometry] = field(default_factory=dict)
+    imported: list[ImportedNode] = field(default_factory=list)
+
+
+@dataclass
 class PartGroup:
     name: str
     meshes: dict[str, Geometry] = field(default_factory=dict)
+    imported: list[ImportedNode] = field(default_factory=list)
 
     def add(self, material: str, positions: list[tuple[float, float, float]],
             normals: list[tuple[float, float, float]], indices: list[int]) -> None:
@@ -317,6 +341,144 @@ def _load_yaml(path: Path) -> Any:
         raise ModelError(f"{path} 不是合法 YAML: {exc}") from exc
 
 
+def _mat4_identity() -> list[list[float]]:
+    return [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]]
+
+
+def _mat4_mul(a: list[list[float]], b: list[list[float]]) -> list[list[float]]:
+    return [[sum(a[i][k] * b[k][j] for k in range(4)) for j in range(4)] for i in range(4)]
+
+
+def _mat4_from_rot_pos(rot3: list[list[float]], pos: tuple[float, float, float]) -> list[list[float]]:
+    return [
+        [rot3[0][0], rot3[0][1], rot3[0][2], pos[0]],
+        [rot3[1][0], rot3[1][1], rot3[1][2], pos[1]],
+        [rot3[2][0], rot3[2][1], rot3[2][2], pos[2]],
+        [0.0, 0.0, 0.0, 1.0],
+    ]
+
+
+def _mat4_point(m: list[list[float]], point: tuple[float, float, float]) -> tuple[float, float, float]:
+    x, y, z = point
+    return (
+        m[0][0] * x + m[0][1] * y + m[0][2] * z + m[0][3],
+        m[1][0] * x + m[1][1] * y + m[1][2] * z + m[1][3],
+        m[2][0] * x + m[2][1] * y + m[2][2] * z + m[2][3],
+    )
+
+
+def _mat3_inverse_transpose(m4: list[list[float]]) -> list[list[float]]:
+    a, b, c = m4[0][0], m4[0][1], m4[0][2]
+    d, e, f = m4[1][0], m4[1][1], m4[1][2]
+    g, h, i = m4[2][0], m4[2][1], m4[2][2]
+    det = a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g)
+    if abs(det) < 1e-12:
+        return [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+
+    # inverse transpose = cofactor / det
+    return [
+        [(e * i - f * h) / det, -(b * i - c * h) / det, (b * f - c * e) / det],
+        [-(d * i - f * g) / det, (a * i - c * g) / det, -(a * f - c * d) / det],
+        [(d * h - e * g) / det, -(a * h - b * g) / det, (a * e - b * d) / det],
+    ]
+
+
+def _source_local_matrix(node: dict[str, Any]) -> list[list[float]]:
+    if "matrix" in node:
+        values = node["matrix"]
+        if len(values) != 16:
+            raise ModelError("details GLB 的 node.matrix 长度不是 16")
+        return [[float(values[col * 4 + row]) for col in range(4)] for row in range(4)]
+
+    tx, ty, tz = (float(v) for v in node.get("translation", [0.0, 0.0, 0.0]))
+    qx, qy, qz, qw = (float(v) for v in node.get("rotation", [0.0, 0.0, 0.0, 1.0]))
+    sx, sy, sz = (float(v) for v in node.get("scale", [1.0, 1.0, 1.0]))
+    xx, yy, zz = qx * qx, qy * qy, qz * qz
+    xy, xz, yz = qx * qy, qx * qz, qy * qz
+    wx, wy, wz = qw * qx, qw * qy, qw * qz
+    rot = [
+        [1 - 2 * (yy + zz), 2 * (xy - wz), 2 * (xz + wy)],
+        [2 * (xy + wz), 1 - 2 * (xx + zz), 2 * (yz - wx)],
+        [2 * (xz - wy), 2 * (yz + wx), 1 - 2 * (xx + yy)],
+    ]
+    return [
+        [rot[0][0] * sx, rot[0][1] * sy, rot[0][2] * sz, tx],
+        [rot[1][0] * sx, rot[1][1] * sy, rot[1][2] * sz, ty],
+        [rot[2][0] * sx, rot[2][1] * sy, rot[2][2] * sz, tz],
+        [0.0, 0.0, 0.0, 1.0],
+    ]
+
+
+def _read_glb(path: Path) -> tuple[dict[str, Any], bytes]:
+    try:
+        data = path.read_bytes()
+    except OSError as exc:
+        raise ModelError(f"无法读取 {path}: {exc}") from exc
+    if len(data) < 20:
+        raise ModelError(f"{path} 不是有效 GLB 文件")
+    magic, version, total = struct.unpack_from("<4sII", data, 0)
+    if magic != b"glTF" or version != 2:
+        raise ModelError(f"{path} 不是 glTF 2.0 GLB")
+    if total != len(data):
+        raise ModelError(f"{path} GLB 头长度与实际文件不一致")
+    offset = 12
+    doc: dict[str, Any] | None = None
+    binary = b""
+    while offset + 8 <= len(data):
+        length, chunk_type = struct.unpack_from("<II", data, offset)
+        offset += 8
+        chunk = data[offset:offset + length]
+        offset += length
+        if chunk_type == 0x4E4F534A:
+            doc = json.loads(chunk.decode("utf-8"))
+        elif chunk_type == 0x004E4942:
+            binary = chunk
+    if not isinstance(doc, dict):
+        raise ModelError(f"{path} 缺少 JSON chunk")
+    return doc, binary
+
+
+def _glb_mesh_nodes(gltf: dict[str, Any], path: Path) -> list[dict[str, Any]]:
+    nodes = gltf.get("nodes", [])
+    if not nodes:
+        return []
+    scene_index = int(gltf.get("scene", 0))
+    scenes = gltf.get("scenes", [])
+    if scenes and scene_index < len(scenes):
+        roots = [int(v) for v in scenes[scene_index].get("nodes", [])]
+    else:
+        children = {int(child) for node in nodes for child in node.get("children", [])}
+        roots = [i for i in range(len(nodes)) if i not in children]
+
+    result: list[dict[str, Any]] = []
+
+    def walk(index: int, parent: list[list[float]]) -> None:
+        node = nodes[index]
+        world = _mat4_mul(parent, _source_local_matrix(node))
+        mesh_index = node.get("mesh")
+        if mesh_index is not None:
+            name = str(node.get("name") or f"node-{index}")
+            result.append({"node_index": index, "name": name, "mesh_index": int(mesh_index), "world_matrix": world})
+        for child in node.get("children", []):
+            walk(int(child), world)
+
+    for root in roots:
+        walk(root, _mat4_identity())
+    if not result:
+        raise ModelError(f"{path} 不包含任何 mesh node")
+    return result
+
+
+def load_imported_glb(path: Path, cache: dict[Path, ImportedAsset]) -> ImportedAsset:
+    path = path.resolve()
+    if path in cache:
+        return cache[path]
+    gltf, binary = _read_glb(path)
+    asset = ImportedAsset(path=path, token=len(cache) + 1, gltf=gltf, binary=binary, mesh_nodes=_glb_mesh_nodes(gltf, path))
+    cache[path] = asset
+    return asset
+
+
 def _iter_part_defs(document: Any) -> list[dict[str, Any]]:
     if isinstance(document, list):
         return [item for item in document if isinstance(item, dict)]
@@ -371,8 +533,50 @@ def _resolve_material(name: Any, materials: dict[str, Any], context: str) -> str
     return material
 
 
+def _compile_mesh_import(part: dict[str, Any], base_dir: Path, asset_cache: dict[Path, ImportedAsset],
+                         rot: list[list[float]], pos: tuple[float, float, float]) -> list[ImportedNode]:
+    file_value = part.get("file")
+    if not file_value:
+        raise ModelError("mesh.file 不能为空")
+    path = (base_dir / str(file_value)).resolve()
+    try:
+        path.relative_to(base_dir.resolve())
+    except ValueError as exc:
+        raise ModelError("mesh.file 必须位于当前模型目录内，避免读取仓库外文件") from exc
+    if not path.is_file():
+        raise ModelError(f"找不到 mesh 文件 {path}")
+    asset = load_imported_glb(path, asset_cache)
+
+    selected = asset.mesh_nodes
+    if "nodes" in part:
+        raw_nodes = part.get("nodes")
+        if not isinstance(raw_nodes, list) or not raw_nodes:
+            raise ModelError("mesh.nodes 必须是非空列表（节点名或节点序号）")
+        matches: list[dict[str, Any]] = []
+        seen: set[int] = set()
+        for item in raw_nodes:
+            if isinstance(item, int):
+                found = [n for n in asset.mesh_nodes if n["node_index"] == item]
+            else:
+                key = str(item)
+                found = [n for n in asset.mesh_nodes if n["name"] == key]
+                if not found:
+                    found = [n for n in asset.mesh_nodes if f"node-{n['node_index']}" == key]
+            if not found:
+                raise ModelError(f"mesh.nodes 中找不到节点 {item!r}（{path.name}）")
+            for node in found:
+                if node["node_index"] not in seen:
+                    seen.add(node["node_index"])
+                    matches.append(node)
+        selected = matches
+
+    matrix = _mat4_from_rot_pos(rot, pos)
+    return [ImportedNode(asset=asset, node=node, matrix=matrix) for node in selected]
+
+
 def _compile_primitive(part: dict[str, Any], materials: dict[str, Any],
-                       default_material: str | None, name_prefix: str) -> dict[str, Geometry]:
+                       default_material: str | None, name_prefix: str,
+                       building_dir: Path, asset_cache: dict[Path, ImportedAsset]) -> CompiledContent:
     primitive = str(part.get("primitive", "box")).lower()
     rot = rotation_matrix(part.get("rotation"))
     pos = _vec3(part.get("position"), "position", (0.0, 0.0, 0.0))
@@ -388,8 +592,8 @@ def _compile_primitive(part: dict[str, Any], materials: dict[str, Any],
         child = part.get("child")
         if not isinstance(child, dict):
             raise ModelError("array.child 必须是部件对象")
-        child_meshes = _compile_primitive(child, materials, inherited, f"{name_prefix}/array")
-        result: dict[str, Geometry] = {}
+        child_content = _compile_primitive(child, materials, inherited, f"{name_prefix}/array", building_dir, asset_cache)
+        result = CompiledContent()
         rotated_step = _mat_vec(rot, step)
         for index in range(count):
             offset = (
@@ -397,23 +601,33 @@ def _compile_primitive(part: dict[str, Any], materials: dict[str, Any],
                 pos[1] + rotated_step[1] * index,
                 pos[2] + rotated_step[2] * index,
             )
-            for mat_name, child_geo in child_meshes.items():
-                result.setdefault(mat_name, Geometry())
-                _combine(result[mat_name], child_geo, rot, offset)
+            for mat_name, child_geo in child_content.meshes.items():
+                result.meshes.setdefault(mat_name, Geometry())
+                _combine(result.meshes[mat_name], child_geo, rot, offset)
+            parent_matrix = _mat4_from_rot_pos(rot, offset)
+            for imported in child_content.imported:
+                result.imported.append(ImportedNode(
+                    asset=imported.asset,
+                    node=imported.node,
+                    matrix=_mat4_mul(parent_matrix, imported.matrix),
+                ))
         return result
+
+    if primitive == "mesh":
+        return CompiledContent(imported=_compile_mesh_import(part, building_dir, asset_cache, rot, pos))
 
     material = _resolve_material(part.get("material", default_material), materials, part.get("id", name_prefix))
 
     if primitive == "box":
         geo = box_geometry(_vec3(part.get("size"), "box.size"))
-        return {material: _transform(geo, rot, pos)}
+        return CompiledContent(meshes={material: _transform(geo, rot, pos)})
 
     if primitive == "cylinder":
         radius = _num(part.get("radius"), "cylinder.radius")
         height = _num(part.get("height"), "cylinder.height")
         segments = int(part.get("segments", 24))
         geo = cylinder_geometry(radius, height, segments)
-        return {material: _transform(geo, rot, pos)}
+        return CompiledContent(meshes={material: _transform(geo, rot, pos)})
 
     if primitive == "extrude":
         raw_profile = part.get("profile")
@@ -422,7 +636,7 @@ def _compile_primitive(part: dict[str, Any], materials: dict[str, Any],
         profile = [_vec2(point, "extrude.profile point") for point in raw_profile]
         depth = _num(part.get("depth"), "extrude.depth")
         geo = extrude_geometry(profile, depth)
-        return {material: _transform(geo, rot, pos)}
+        return CompiledContent(meshes={material: _transform(geo, rot, pos)})
 
     raise ModelError(f"不支持的 primitive: {primitive}")
 
@@ -430,6 +644,8 @@ def _compile_primitive(part: dict[str, Any], materials: dict[str, Any],
 def compile_building_config(loaded: dict[str, Any]) -> list[PartGroup]:
     config = loaded["config"]
     materials = loaded["materials"]
+    building_dir = Path(loaded["dir"])
+    asset_cache: dict[Path, ImportedAsset] = {}
     groups: list[PartGroup] = []
     seen_names: set[str] = set()
     for index, part in enumerate(loaded["parts"]):
@@ -443,13 +659,14 @@ def compile_building_config(loaded: dict[str, Any]) -> list[PartGroup]:
             name = f"{original}-{suffix}"
             suffix += 1
         seen_names.add(name)
-        meshes = _compile_primitive(part, materials, None, name)
-        for material_name, geo in meshes.items():
+        content = _compile_primitive(part, materials, None, name, building_dir, asset_cache)
+        if not content.meshes and not content.imported:
+            raise ModelError(f"部件 {name} 没有生成任何几何体")
+        for material_name, geo in content.meshes.items():
             if not geo.indices:
-                raise ModelError(f"部件 {name} 没有生成任何几何体")
-        groups.append(PartGroup(name=name, meshes=meshes))
+                raise ModelError(f"部件 {name} 没有生成几何体（材质 {material_name}）")
+        groups.append(PartGroup(name=name, meshes=content.meshes, imported=content.imported))
 
-    # Include explicit metadata only if it exists; not required by the GLB.
     if config.get("materials") is None:
         loaded["materials"] = materials
     return groups
@@ -473,12 +690,14 @@ def write_glb(groups: list[PartGroup], materials: dict[str, Any], out_path: Path
     buffer_views: list[dict[str, Any]] = []
     accessors: list[dict[str, Any]] = []
 
-    def add_view(data: bytes, target: int | None = None) -> int:
+    def add_view(data: bytes, target: int | None = None, byte_stride: int | None = None) -> int:
         while len(bin_data) % 4:
             bin_data.append(0)
         offset = len(bin_data)
         bin_data.extend(data)
         view: dict[str, Any] = {"buffer": 0, "byteOffset": offset, "byteLength": len(data)}
+        if byte_stride is not None:
+            view["byteStride"] = int(byte_stride)
         if target is not None:
             view["target"] = target
         buffer_views.append(view)
@@ -519,11 +738,8 @@ def write_glb(groups: list[PartGroup], materials: dict[str, Any], out_path: Path
         })
         return len(accessors) - 1
 
-    # Material table: keep all defined materials in stable order.
+    # Material table: YAML materials first, then materials preserved from mesh imports.
     material_names = list(materials.keys())
-    if not material_names:
-        material_names = ["default"]
-        materials = {"default": {"color": "#cccccc", "roughness": 0.8}}
     gltf_materials: list[dict[str, Any]] = []
     material_index: dict[str, int] = {}
     for name in material_names:
@@ -533,25 +749,241 @@ def write_glb(groups: list[PartGroup], materials: dict[str, Any], out_path: Path
         material_index[name] = len(gltf_materials)
         gltf_materials.append(_material_json(name, values))
 
+    default_index: int | None = material_index.get("default")
+    extensions_used: set[str] = set()
+
+    def default_material_index() -> int:
+        nonlocal default_index
+        if default_index is None:
+            default_index = len(gltf_materials)
+            gltf_materials.append(_material_json("default", {"color": "#cccccc", "roughness": 0.8, "metallic": 0.0}))
+            material_index["default"] = default_index
+        return default_index
+
+    gltf_images: list[dict[str, Any]] = []
+    gltf_textures: list[dict[str, Any]] = []
+    gltf_samplers: list[dict[str, Any]] = []
+    image_cache: dict[tuple[int, int], int] = {}
+    texture_cache: dict[tuple[int, int], int] = {}
+    sampler_cache: dict[str, int] = {}
+    imported_view_cache: dict[tuple[int, int], int] = {}
+    imported_material_cache: dict[tuple[int, int], int] = {}
+
+    def copy_view_bytes(asset: ImportedAsset, view_index: int, target: int | None = None) -> int:
+        source_view = asset.gltf["bufferViews"][view_index]
+        if int(source_view.get("buffer", 0)) != 0:
+            raise ModelError(f"{asset.path.name} 使用了外部 buffer，无法合并；请重新导出内嵌 GLB")
+        offset = int(source_view.get("byteOffset", 0))
+        length = int(source_view["byteLength"])
+        data = asset.binary[offset:offset + length]
+        if len(data) != length:
+            raise ModelError(f"{asset.path.name} bufferView 数据不完整")
+        return add_view(data, target=target, byte_stride=source_view.get("byteStride"))
+
+    def copy_source_image(asset: ImportedAsset, image_index: int) -> int:
+        key = (asset.token, image_index)
+        if key in image_cache:
+            return image_cache[key]
+        source = asset.gltf.get("images", [])[image_index]
+        if "bufferView" in source:
+            view_index = copy_view_bytes(asset, int(source["bufferView"]))
+            mime = source.get("mimeType") or "image/png"
+            image = {"bufferView": view_index, "mimeType": mime}
+            if source.get("name"):
+                image["name"] = source["name"]
+        else:
+            raise ModelError(
+                f"{asset.path.name} 使用了外部 URI 图片，当前只支持 GLB 内嵌纹理；请重新导出为内嵌 GLB"
+            )
+        gltf_images.append(image)
+        image_cache[key] = len(gltf_images) - 1
+        return image_cache[key]
+
+    def copy_source_sampler(asset: ImportedAsset, sampler_index: int) -> int:
+        samplers = asset.gltf.get("samplers", [])
+        source = samplers[sampler_index]
+        key = json.dumps(source, sort_keys=True, ensure_ascii=False)
+        if key not in sampler_cache:
+            gltf_samplers.append(copy.deepcopy(source))
+            sampler_cache[key] = len(gltf_samplers) - 1
+        return sampler_cache[key]
+
+    def copy_source_texture(asset: ImportedAsset, texture_index: int) -> int:
+        key = (asset.token, texture_index)
+        if key in texture_cache:
+            return texture_cache[key]
+        source = asset.gltf.get("textures", [])[texture_index]
+        if source.get("extensions"):
+            raise ModelError(
+                f"{asset.path.name} 的纹理使用了扩展（如 KTX2/BasisU），请先导出普通内嵌 PNG/JPEG GLB"
+            )
+        if "source" not in source:
+            raise ModelError(f"{asset.path.name} 的纹理缺少 source")
+        new_source = copy_source_image(asset, int(source["source"]))
+        texture: dict[str, Any] = {"source": new_source}
+        if source.get("name"):
+            texture["name"] = source["name"]
+        if "sampler" in source:
+            texture["sampler"] = copy_source_sampler(asset, int(source["sampler"]))
+        gltf_textures.append(texture)
+        texture_cache[key] = len(gltf_textures) - 1
+        return texture_cache[key]
+
+    def remap_texture_refs(node: Any, asset: ImportedAsset, parent_key: str = "") -> Any:
+        if isinstance(node, list):
+            return [remap_texture_refs(item, asset, parent_key) for item in node]
+        if isinstance(node, dict):
+            result: dict[str, Any] = {}
+            for key, value in node.items():
+                if (
+                    key == "index"
+                    and isinstance(value, int)
+                    and parent_key.lower().endswith("texture")
+                    and 0 <= value < len(asset.gltf.get("textures", []))
+                ):
+                    result[key] = copy_source_texture(asset, value)
+                else:
+                    result[key] = remap_texture_refs(value, asset, key)
+            return result
+        return node
+
+    def import_source_material(asset: ImportedAsset, material_idx: int | None) -> int:
+        if material_idx is None:
+            return default_material_index()
+        key = (asset.token, int(material_idx))
+        if key in imported_material_cache:
+            return imported_material_cache[key]
+        source_materials = asset.gltf.get("materials", [])
+        if int(material_idx) >= len(source_materials):
+            return default_material_index()
+        material = copy.deepcopy(source_materials[int(material_idx)])
+        extensions_used.update(asset.gltf.get("extensionsUsed", []))
+        extensions_used.update((material.get("extensions") or {}).keys())
+        material = remap_texture_refs(material, asset)
+        if material.get("name"):
+            material["name"] = f"{asset.path.stem}:{material['name']}"
+        gltf_materials.append(material)
+        imported_material_cache[key] = len(gltf_materials) - 1
+        return imported_material_cache[key]
+
+    def copy_source_accessor(asset: ImportedAsset, accessor_index: int) -> int:
+        source = asset.gltf["accessors"][accessor_index]
+        if source.get("sparse"):
+            raise ModelError(f"{asset.path.name} 使用 sparse accessor，当前不支持")
+        if "bufferView" not in source:
+            raise ModelError(f"{asset.path.name} 的 accessor 缺少 bufferView")
+        view_index = int(source["bufferView"])
+        key = (asset.token, view_index)
+        if key not in imported_view_cache:
+            source_view = asset.gltf["bufferViews"][view_index]
+            imported_view_cache[key] = copy_view_bytes(asset, view_index, target=source_view.get("target"))
+        new_accessor = copy.deepcopy(source)
+        new_accessor["bufferView"] = imported_view_cache[key]
+        accessors.append(new_accessor)
+        return len(accessors) - 1
+
+    def read_float_vec3(asset: ImportedAsset, accessor: dict[str, Any]) -> list[tuple[float, float, float]]:
+        if accessor.get("componentType") != 5126 or accessor.get("type") != "VEC3":
+            raise ModelError(f"{asset.path.name} 的 POSITION/NORMAL 不是 float VEC3")
+        if "bufferView" not in accessor:
+            raise ModelError(f"{asset.path.name} 的几何 accessor 缺少 bufferView")
+        view = asset.gltf["bufferViews"][int(accessor["bufferView"])]
+        if int(view.get("buffer", 0)) != 0:
+            raise ModelError(f"{asset.path.name} 使用外部 buffer")
+        stride = int(view.get("byteStride", 12))
+        base = int(view.get("byteOffset", 0)) + int(accessor.get("byteOffset", 0))
+        count = int(accessor["count"])
+        result: list[tuple[float, float, float]] = []
+        for index in range(count):
+            offset = base + index * stride
+            if offset + 12 > len(asset.binary):
+                raise ModelError(f"{asset.path.name} 的顶点数据越界")
+            result.append(struct.unpack_from("<3f", asset.binary, offset))
+        return result
+
+    def transform_source_accessor(asset: ImportedAsset, accessor_index: int,
+                                  matrix: list[list[float]], kind: str) -> int:
+        source = asset.gltf["accessors"][accessor_index]
+        values = read_float_vec3(asset, source)
+        if kind == "POSITION":
+            transformed = [_mat4_point(matrix, value) for value in values]
+            return add_position_accessor(transformed)
+        normal_matrix = _mat3_inverse_transpose(matrix)
+        transformed = []
+        for value in values:
+            nx, ny, nz = _mat_vec(normal_matrix, value)
+            transformed.append(_normalize((nx, ny, nz)))
+        return add_normal_accessor(transformed)
+
+    def unique_node_name(base: str, used: set[str]) -> str:
+        candidate = base
+        suffix = 2
+        while candidate in used:
+            candidate = f"{base}-{suffix}"
+            suffix += 1
+        used.add(candidate)
+        return candidate
+
     gltf_meshes: list[dict[str, Any]] = []
     gltf_nodes: list[dict[str, Any]] = []
+    used_node_names: set[str] = set()
+
     for group in groups:
-        primitives: list[dict[str, Any]] = []
-        for mat_name in sorted(group.meshes):
-            if mat_name not in material_index:
-                raise ModelError(f"材质 {mat_name!r} 未写入材质表")
-            geo = group.meshes[mat_name]
-            primitives.append({
-                "attributes": {
-                    "POSITION": add_position_accessor(geo.positions),
-                    "NORMAL": add_normal_accessor(geo.normals),
-                },
-                "indices": add_index_accessor(geo.indices),
-                "material": material_index[mat_name],
-                "mode": 4,
-            })
-        gltf_meshes.append({"name": group.name, "primitives": primitives})
-        gltf_nodes.append({"name": group.name, "mesh": len(gltf_meshes) - 1})
+        if group.meshes:
+            primitives: list[dict[str, Any]] = []
+            for mat_name in sorted(group.meshes):
+                if mat_name not in material_index:
+                    raise ModelError(f"材质 {mat_name!r} 未写入材质表")
+                geo = group.meshes[mat_name]
+                primitives.append({
+                    "attributes": {
+                        "POSITION": add_position_accessor(geo.positions),
+                        "NORMAL": add_normal_accessor(geo.normals),
+                    },
+                    "indices": add_index_accessor(geo.indices),
+                    "material": material_index[mat_name],
+                    "mode": 4,
+                })
+            mesh_index = len(gltf_meshes)
+            gltf_meshes.append({"name": group.name, "primitives": primitives})
+            gltf_nodes.append({"name": unique_node_name(group.name, used_node_names), "mesh": mesh_index})
+
+        for imported_index, imported in enumerate(group.imported):
+            asset = imported.asset
+            source_node = imported.node
+            source_mesh = asset.gltf["meshes"][int(source_node["mesh_index"])]
+            final_matrix = _mat4_mul(imported.matrix, source_node["world_matrix"])
+            primitives: list[dict[str, Any]] = []
+            for primitive in source_mesh.get("primitives", []):
+                if primitive.get("extensions"):
+                    raise ModelError(
+                        f"{asset.path.name} 使用了 mesh primitive 扩展（如 Draco），请先解压/重新导出为普通 GLB"
+                    )
+                attributes: dict[str, int] = {}
+                for attr_name, src_accessor in (primitive.get("attributes") or {}).items():
+                    if attr_name == "POSITION":
+                        attributes[attr_name] = transform_source_accessor(asset, int(src_accessor), final_matrix, "POSITION")
+                    elif attr_name == "NORMAL":
+                        attributes[attr_name] = transform_source_accessor(asset, int(src_accessor), final_matrix, "NORMAL")
+                    else:
+                        attributes[attr_name] = copy_source_accessor(asset, int(src_accessor))
+                out_primitive: dict[str, Any] = {"attributes": attributes}
+                if "indices" in primitive:
+                    out_primitive["indices"] = copy_source_accessor(asset, int(primitive["indices"]))
+                out_primitive["material"] = import_source_material(asset, primitive.get("material"))
+                out_primitive["mode"] = int(primitive.get("mode", 4))
+                primitives.append(out_primitive)
+            if not primitives:
+                raise ModelError(f"{asset.path.name} 的节点 {source_node['name']} 没有 primitive")
+            source_name = source_node["name"]
+            if len(group.imported) == 1 and not group.meshes:
+                base_name = group.name
+            else:
+                base_name = f"{group.name}-{source_name}"
+            node_name = unique_node_name(base_name, used_node_names)
+            mesh_index = len(gltf_meshes)
+            gltf_meshes.append({"name": node_name, "primitives": primitives})
+            gltf_nodes.append({"name": node_name, "mesh": mesh_index})
 
     gltf: dict[str, Any] = {
         "asset": {"version": "2.0", "generator": "open-campus-3d compile_model.py"},
@@ -564,6 +996,14 @@ def write_glb(groups: list[PartGroup], materials: dict[str, Any], out_path: Path
         "bufferViews": buffer_views,
         "buffers": [{"byteLength": len(bin_data)}],
     }
+    if gltf_images:
+        gltf["images"] = gltf_images
+    if gltf_textures:
+        gltf["textures"] = gltf_textures
+    if gltf_samplers:
+        gltf["samplers"] = gltf_samplers
+    if extensions_used:
+        gltf["extensionsUsed"] = sorted(extensions_used)
     if metadata:
         extras = {key: value for key, value in metadata.items() if isinstance(value, (str, int, float, bool))}
         if extras:

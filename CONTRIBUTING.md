@@ -10,7 +10,7 @@
 2. 复制 `models/_example/` 或 `models/_template/` 到 `models/<slug>/`。
 3. 修改 `building.yaml`，把几何体放在 `parts/*.yaml`：
    - 坐标使用米制、Y 轴向上；
-   - 可用 `box`、`cylinder`、`extrude`、`array`；
+   - 可用 `box`、`cylinder`、`extrude`、`array`；复杂/带贴图的细节用 `mesh` 引用 `source/details/*.glb`，保留原几何和贴图；
    - 多人做同一栋楼时，按 `roof.yaml`、`facade.yaml`、`entrance.yaml` 拆分。
 4. 在本地编译和检查：
 
@@ -44,7 +44,7 @@ models/<slug>/
 - `model.glb` 为 glTF 2.0 二进制文件即可；建议米制、Y 轴向上、真实比例，但查看器会自动居中适配。
 - 没有 `metadata.json` 也能显示，标题先用目录名。
 - 建议写 `name`、`authors`、`description`，并补一张预览图。
-- 如果以后想改成参数化协作，可以用 `python3 scripts/glb_to_params.py` 生成 YAML 草稿再逐步整理。
+- 如果以后想改成参数化协作，可以用 `python3 scripts/glb_to_params.py` 生成混合草稿：规则方块转成参数，复杂细节自动保留为 `mesh` 子部件。
 
 ## 同楼多人协作建议
 

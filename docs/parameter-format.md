@@ -125,3 +125,47 @@ python3 -m http.server 8000 -d _site
 ## 直接提交 GLB
 
 如果不方便写参数，仍然可以直接提交 `models/<slug>/model.glb` 和可选 `metadata.json`。这种方式适合手工建模或复杂模型；但同一栋楼多人协作时，优先使用 `building.yaml + parts/*.yaml`，这样 Git 才能正常合并和 review。
+
+## mesh：保留高细节 GLB 子部件
+
+参数描述不了复杂装饰、曲面或贴图材质时，把一个或多个 GLB 文件放在模型目录的 `source/details/` 下，再用 `primitive: mesh` 引用：
+
+```yaml
+- id: entrance-detail
+  primitive: mesh
+  file: source/details/entrance.glb
+  position: [0, 0, 9]
+  rotation: [0, 90, 0]
+  # nodes 可选：只导入指定节点（节点名或节点序号）
+  nodes: [entrance-roof, decorated-door]
+```
+
+编译规则：
+
+- 保留 `mesh` 文件中的原始几何、法线、UV、材质和内嵌 PNG/JPEG 贴图；
+- `position` 和 `rotation` 会叠加到该 GLB 的节点世界变换上；
+- `nodes` 可以过滤只导入某些节点；不写则导入该文件所有 mesh 节点；
+- `mesh` 也可以放在 `array.child` 中重复，例如重复的装饰窗或柱头；
+- 目前不支持 Draco/KTX2 压缩、外部 URI 贴图、skinning 或 morph targets；遇到这些情况请先在 Blender 中重新导出为普通内嵌 GLB。
+
+推荐混合模式：
+
+```text
+parts/massing.yaml    # 体块用 box/extrude
+parts/facade.yaml     # 规则窗带用 array
+parts/details.yaml    # 复杂细节用 mesh 引用 source/details/*.glb
+```
+
+## 部件级协作字段
+
+每个 part 可以额外写不被编译器消费的协作字段，例如 `owner`、`reviewer`、`notes`，方便 Issue/PR 中明确负责人：
+
+```yaml
+- id: roof
+  owner: "@alice"
+  reviewer: "@bob"
+  primitive: extrude
+  profile: [[-17, 13.8], [17, 13.8], [0, 16.2]]
+  depth: 20
+  material: roof
+```

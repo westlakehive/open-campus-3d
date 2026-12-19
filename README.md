@@ -63,7 +63,7 @@ parts:
     material: roof
 ```
 
-支持的 primitive：`box`、`cylinder`、`extrude`、`array`。坐标使用米制、Y 轴向上；`position` 为 `[x, y, z]`，详细说明见 [docs/parameter-format.md](./docs/parameter-format.md)。仓库里还有可直接复制的 [models/_example](./models/_example/) 示例。
+支持的 primitive：`box`、`cylinder`、`extrude`、`array`、`mesh`。其中 `mesh` 可以引用保留高细节的 GLB 子部件（保留原几何、UV、材质和内嵌贴图）；坐标使用米制、Y 轴向上，详细说明见 [docs/parameter-format.md](./docs/parameter-format.md)。仓库里还有可直接复制的 [models/_example](./models/_example/) 示例。
 
 编译和本地查看：
 
@@ -91,13 +91,13 @@ models/<slug>/
 
 查看器会直接加载 `model.glb`。如果同一目录同时有 `building.yaml`，构建时会以文本参数为准重新编译。
 
-已有 GLB 想要迁移到参数格式，可以用半自动工具生成草稿：
+已有 GLB 想要迁移到参数格式，可以用半自动工具生成混合草稿：规则方块转成 `box` 参数，复杂几何/贴图节点原样保留为 `mesh` 子部件，并复制原 GLB 到 `source/original.glb`：
 
 ```bash
 python3 scripts/glb_to_params.py input.glb --out models/library --name "图书馆"
 ```
 
-注意它会把几何体近似成包围盒，适合作为人工/GPT 继续拆分的起点，详见 [docs/reverse-engineering.md](./docs/reverse-engineering.md)。
+这样既能参数化主体、方便多人合并，又不会在自动转换时把细节降级成盒子。详见 [docs/reverse-engineering.md](./docs/reverse-engineering.md)。
 
 ## 多人做同一栋楼怎么协作
 
