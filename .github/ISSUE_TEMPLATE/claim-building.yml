@@ -1,0 +1,41 @@
+name: Claim a building / 认领建筑
+description: 认领一栋建筑、公共空间或场地的 3D 模型
+title: "[Model] "
+labels: ["model"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎认领！不需要先做得很精细，先占个坑或直接贴草稿都可以。
+        也可以跳过 Issue 直接提交 PR。
+  - type: input
+    id: building
+    attributes:
+      label: 建筑 / 场地名称
+      placeholder: 例如：图书馆、学生中心、主入口广场
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 当前进展
+      options:
+        - 刚认领，还没开始
+        - 已有体块或草稿
+        - 已有可提交的 GLB
+        - 想找人一起做
+  - type: textarea
+    id: notes
+    attributes:
+      label: 计划与参考
+      description: 打算怎么做、用什么工具、有哪些公开参考链接或文件。
+      placeholder: |
+        想用 GPT + Blender 写一个低模外观；
+        参考链接（只放有权使用的素材）……
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 小提醒
+      options:
+        - label: 我不会提交内部平面图、安防细节、个人隐私或未授权素材。
+          required: false

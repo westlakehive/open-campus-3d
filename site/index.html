@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Campus 3D — WestlakeHive</title>
+  <meta name="description" content="WestlakeHive 社区的开源 3D 校园建模项目：用 GPT、Blender 和任何顺手的工具一起构建可在线浏览的校园模型。">
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+          <path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Z"/>
+          <path d="m4.3 7.6 7.7 4.3 7.7-4.3M12 11.9V21"/>
+        </svg>
+      </span>
+      <span class="brand-text">Open Campus 3D</span>
+    </a>
+    <nav class="topnav" aria-label="External links">
+      <a href="https://github.com/westlakehive/open-campus-3d" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://github.com/westlakehive/open-campus-3d/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">参与贡献</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <div class="eyebrow">COMMUNITY 3D CAMPUS</div>
+        <h1>校园模型库</h1>
+        <p>来自 WestlakeHive 社区的开源校园 3D 作品。</p>
+      </div>
+      <div id="list" class="model-list" aria-live="polite"></div>
+      <div class="sidebar-foot">
+        <span id="count">0 个模型</span>
+        <a href="https://github.com/westlakehive/open-campus-3d/issues/new?template=claim-building.yml" target="_blank" rel="noreferrer">提交建筑</a>
+      </div>
+    </aside>
+
+    <section class="stage" aria-label="3D 模型查看器">
+      <canvas id="viewer"></canvas>
+
+      <div id="empty" class="overlay hidden">
+        <div class="overlay-card">
+          <span class="pill">WORK IN PROGRESS</span>
+          <h2>第一批校园模型正在路上</h2>
+          <p>仓库已经准备好。添加一个 <code>models/&lt;slug&gt;/model.glb</code>，这里就会出现可旋转的 3D 预览。</p>
+          <a class="btn" href="https://github.com/westlakehive/open-campus-3d" target="_blank" rel="noreferrer">去 GitHub 参与</a>
+        </div>
+      </div>
+
+      <div id="loading" class="overlay hidden">
+        <div class="loading-line"><span class="spinner" aria-hidden="true"></span><span>加载模型…</span></div>
+      </div>
+
+      <div id="error" class="overlay hidden">
+        <div class="overlay-card">
+          <h2>模型加载失败</h2>
+          <p id="error-text"></p>
+          <a id="error-link" class="btn" href="#" target="_blank" rel="noreferrer">查看模型文件</a>
+        </div>
+      </div>
+
+      <article id="info" class="info-card hidden" aria-live="polite">
+        <div class="info-title-row">
+          <h2 id="model-name"></h2>
+          <span id="model-status" class="pill"></span>
+        </div>
+        <p id="model-desc" class="info-desc"></p>
+        <div id="model-meta" class="info-meta"></div>
+        <a id="model-link" class="source-link" href="#" target="_blank" rel="noreferrer">在 GitHub 查看</a>
+      </article>
+
+      <div class="hint" aria-hidden="true">拖拽旋转 · 滚轮缩放</div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

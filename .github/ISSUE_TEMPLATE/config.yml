@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Repository README
+    url: https://github.com/westlakehive/open-campus-3d
+    about: 了解项目、目录规范和本地预览方式
+  - name: Contribution guide
+    url: https://github.com/westlakehive/open-campus-3d/blob/main/CONTRIBUTING.md
+    about: 看看如何提交一个模型或改进查看器

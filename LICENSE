@@ -1,0 +1,10 @@
+Open Campus 3D uses split licensing:
+
+- Models, preview images, and documentation in this repository are licensed
+  under the Creative Commons Attribution-ShareAlike 4.0 International License
+  (CC BY-SA 4.0). See LICENSES/CC-BY-SA-4.0.txt.
+- Scripts and viewer code are licensed under the Apache License, Version 2.0.
+  See LICENSES/Apache-2.0.txt.
+
+By submitting a contribution, you agree to license your contribution under the
+applicable license above. See CONTRIBUTING.md for details.

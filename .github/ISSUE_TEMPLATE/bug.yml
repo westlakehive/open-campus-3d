@@ -1,0 +1,21 @@
+name: Bug / 站点问题
+description: 报告查看器、脚本、文档或仓库配置的问题
+title: "[Issue] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 请描述问题、复现步骤和你期望看到的结果。
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: 相关模型或链接（可选）
+  - type: textarea
+    id: environment
+    attributes:
+      label: 环境（可选）
+      placeholder: 浏览器、系统、Blender 版本等
