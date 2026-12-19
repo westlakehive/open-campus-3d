@@ -1,0 +1,428 @@
+[
+ {
+  "object": "01 Water | design pool and revetments",
+  "slug": "01-water-design-pool-and-revetments",
+  "layer": "layers/01-water-design-pool-and-revetments.usdc",
+  "size": 249896
+ },
+ {
+  "object": "02 Terrain",
+  "slug": "02-terrain",
+  "layer": "layers/02-terrain.usdc",
+  "size": 4553631
+ },
+ {
+  "object": "03 Library | north seats and island promenade",
+  "slug": "03-library-north-seats-and-island-promenade",
+  "layer": "layers/03-library-north-seats-and-island-promenade.usdc",
+  "size": 133856
+ },
+ {
+  "object": "03 Science | waterside terraces",
+  "slug": "03-science-waterside-terraces",
+  "layer": "layers/03-science-waterside-terraces.usdc",
+  "size": 34493
+ },
+ {
+  "object": "03 South | reflecting pool and square",
+  "slug": "03-south-reflecting-pool-and-square",
+  "layer": "layers/03-south-reflecting-pool-and-square.usdc",
+  "size": 5599
+ },
+ {
+  "object": "03 Street markings",
+  "slug": "03-street-markings",
+  "layer": "layers/03-street-markings.usdc",
+  "size": 118807
+ },
+ {
+  "object": "03 Streets and paths",
+  "slug": "03-streets-and-paths",
+  "layer": "layers/03-streets-and-paths.usdc",
+  "size": 3075971
+ },
+ {
+  "object": "04 Bridges | 01",
+  "slug": "04-bridges-01",
+  "layer": "layers/04-bridges-01.usdc",
+  "size": 476480
+ },
+ {
+  "object": "04 Bridges | 02",
+  "slug": "04-bridges-02",
+  "layer": "layers/04-bridges-02.usdc",
+  "size": 275916
+ },
+ {
+  "object": "04 Bridges | 03",
+  "slug": "04-bridges-03",
+  "layer": "layers/04-bridges-03.usdc",
+  "size": 402245
+ },
+ {
+  "object": "04 Bridges | 04",
+  "slug": "04-bridges-04",
+  "layer": "layers/04-bridges-04.usdc",
+  "size": 24394
+ },
+ {
+  "object": "04 Bridges | 05",
+  "slug": "04-bridges-05",
+  "layer": "layers/04-bridges-05.usdc",
+  "size": 100323
+ },
+ {
+  "object": "04 Bridges | 06",
+  "slug": "04-bridges-06",
+  "layer": "layers/04-bridges-06.usdc",
+  "size": 260404
+ },
+ {
+  "object": "04 Bridges | 07",
+  "slug": "04-bridges-07",
+  "layer": "layers/04-bridges-07.usdc",
+  "size": 260415
+ },
+ {
+  "object": "04 Bridges | 08",
+  "slug": "04-bridges-08",
+  "layer": "layers/04-bridges-08.usdc",
+  "size": 150246
+ },
+ {
+  "object": "04 Bridges | 09",
+  "slug": "04-bridges-09",
+  "layer": "layers/04-bridges-09.usdc",
+  "size": 186985
+ },
+ {
+  "object": "04 Bridges | 10",
+  "slug": "04-bridges-10",
+  "layer": "layers/04-bridges-10.usdc",
+  "size": 30927
+ },
+ {
+  "object": "04 Bridges | 11",
+  "slug": "04-bridges-11",
+  "layer": "layers/04-bridges-11.usdc",
+  "size": 28276
+ },
+ {
+  "object": "04 Bridges | 12",
+  "slug": "04-bridges-12",
+  "layer": "layers/04-bridges-12.usdc",
+  "size": 26298
+ },
+ {
+  "object": "04 Bridges | 13",
+  "slug": "04-bridges-13",
+  "layer": "layers/04-bridges-13.usdc",
+  "size": 315795
+ },
+ {
+  "object": "04 Bridges | 14",
+  "slug": "04-bridges-14",
+  "layer": "layers/04-bridges-14.usdc",
+  "size": 87466
+ },
+ {
+  "object": "04 Bridges | 15",
+  "slug": "04-bridges-15",
+  "layer": "layers/04-bridges-15.usdc",
+  "size": 70487
+ },
+ {
+  "object": "04 Bridges | 16",
+  "slug": "04-bridges-16",
+  "layer": "layers/04-bridges-16.usdc",
+  "size": 145649
+ },
+ {
+  "object": "04 Bridges | 17",
+  "slug": "04-bridges-17",
+  "layer": "layers/04-bridges-17.usdc",
+  "size": 166134
+ },
+ {
+  "object": "04 Bridges | 18",
+  "slug": "04-bridges-18",
+  "layer": "layers/04-bridges-18.usdc",
+  "size": 162750
+ },
+ {
+  "object": "04 Bridges | 19",
+  "slug": "04-bridges-19",
+  "layer": "layers/04-bridges-19.usdc",
+  "size": 147892
+ },
+ {
+  "object": "04 Bridges | 20",
+  "slug": "04-bridges-20",
+  "layer": "layers/04-bridges-20.usdc",
+  "size": 275409
+ },
+ {
+  "object": "04 Bridges | 21",
+  "slug": "04-bridges-21",
+  "layer": "layers/04-bridges-21.usdc",
+  "size": 227548
+ },
+ {
+  "object": "04 Bridges | 22",
+  "slug": "04-bridges-22",
+  "layer": "layers/04-bridges-22.usdc",
+  "size": 207991
+ },
+ {
+  "object": "04 Bridges | 23",
+  "slug": "04-bridges-23",
+  "layer": "layers/04-bridges-23.usdc",
+  "size": 155516
+ },
+ {
+  "object": "04 Bridges | 24",
+  "slug": "04-bridges-24",
+  "layer": "layers/04-bridges-24.usdc",
+  "size": 151245
+ },
+ {
+  "object": "10 E1 | Medicine",
+  "slug": "10-e1-medicine",
+  "layer": "layers/10-e1-medicine.usdc",
+  "size": 516727
+ },
+ {
+  "object": "10 E1 | Medicine | plinth",
+  "slug": "10-e1-medicine-plinth",
+  "layer": "layers/10-e1-medicine-plinth.usdc",
+  "size": 5229
+ },
+ {
+  "object": "10 E1 | Medicine | roof details",
+  "slug": "10-e1-medicine-roof-details",
+  "layer": "layers/10-e1-medicine-roof-details.usdc",
+  "size": 56714
+ },
+ {
+  "object": "10 E2 | Life Sciences",
+  "slug": "10-e2-life-sciences",
+  "layer": "layers/10-e2-life-sciences.usdc",
+  "size": 444667
+ },
+ {
+  "object": "10 E2 | Life Sciences | plinth",
+  "slug": "10-e2-life-sciences-plinth",
+  "layer": "layers/10-e2-life-sciences-plinth.usdc",
+  "size": 4431
+ },
+ {
+  "object": "10 E2 | Life Sciences | roof details",
+  "slug": "10-e2-life-sciences-roof-details",
+  "layer": "layers/10-e2-life-sciences-roof-details.usdc",
+  "size": 80652
+ },
+ {
+  "object": "10 E3 | Science",
+  "slug": "10-e3-science",
+  "layer": "layers/10-e3-science.usdc",
+  "size": 340059
+ },
+ {
+  "object": "10 E3 | Science | plinth",
+  "slug": "10-e3-science-plinth",
+  "layer": "layers/10-e3-science-plinth.usdc",
+  "size": 3962
+ },
+ {
+  "object": "10 E3 | Science | roof details",
+  "slug": "10-e3-science-roof-details",
+  "layer": "layers/10-e3-science-roof-details.usdc",
+  "size": 83763
+ },
+ {
+  "object": "10 E4 | Engineering",
+  "slug": "10-e4-engineering",
+  "layer": "layers/10-e4-engineering.usdc",
+  "size": 593744
+ },
+ {
+  "object": "10 E4 | Engineering | plinth",
+  "slug": "10-e4-engineering-plinth",
+  "layer": "layers/10-e4-engineering-plinth.usdc",
+  "size": 5590
+ },
+ {
+  "object": "10 E4 | Engineering | roof details",
+  "slug": "10-e4-engineering-roof-details",
+  "layer": "layers/10-e4-engineering-roof-details.usdc",
+  "size": 90350
+ },
+ {
+  "object": "11 Academic Loop | terraces",
+  "slug": "11-academic-loop-terraces",
+  "layer": "layers/11-academic-loop-terraces.usdc",
+  "size": 1304725
+ },
+ {
+  "object": "12 Academic Hall",
+  "slug": "12-academic-hall",
+  "layer": "layers/12-academic-hall.usdc",
+  "size": 379953
+ },
+ {
+  "object": "12 Academic Hall | entrance, reveals and roof",
+  "slug": "12-academic-hall-entrance-reveals-and-roof",
+  "layer": "layers/12-academic-hall-entrance-reveals-and-roof.usdc",
+  "size": 154093
+ },
+ {
+  "object": "13 Library",
+  "slug": "13-library",
+  "layer": "layers/13-library.usdc",
+  "size": 1107642
+ },
+ {
+  "object": "14 Pen Tower | 108 m",
+  "slug": "14-pen-tower-108-m",
+  "layer": "layers/14-pen-tower-108-m.usdc",
+  "size": 420565
+ },
+ {
+  "object": "15 Research and teaching centres",
+  "slug": "15-research-and-teaching-centres",
+  "layer": "layers/15-research-and-teaching-centres.usdc",
+  "size": 253619
+ },
+ {
+  "object": "16 Administration",
+  "slug": "16-administration",
+  "layer": "layers/16-administration.usdc",
+  "size": 910400
+ },
+ {
+  "object": "16 Student Service",
+  "slug": "16-student-service",
+  "layer": "layers/16-student-service.usdc",
+  "size": 949453
+ },
+ {
+  "object": "17 South portal and plaza",
+  "slug": "17-south-portal-and-plaza",
+  "layer": "layers/17-south-portal-and-plaza.usdc",
+  "size": 23014
+ },
+ {
+  "object": "17 South | entrance stone",
+  "slug": "17-south-entrance-stone",
+  "layer": "layers/17-south-entrance-stone.usdc",
+  "size": 13993
+ },
+ {
+  "object": "18 Conference centre",
+  "slug": "18-conference-centre",
+  "layer": "layers/18-conference-centre.usdc",
+  "size": 497168
+ },
+ {
+  "object": "18 Conference centre | plinth",
+  "slug": "18-conference-centre-plinth",
+  "layer": "layers/18-conference-centre-plinth.usdc",
+  "size": 4392
+ },
+ {
+  "object": "20 NE | colleges",
+  "slug": "20-ne-colleges",
+  "layer": "layers/20-ne-colleges.usdc",
+  "size": 419009
+ },
+ {
+  "object": "21 North | colleges",
+  "slug": "21-north-colleges",
+  "layer": "layers/21-north-colleges.usdc",
+  "size": 219378
+ },
+ {
+  "object": "22 North | gate",
+  "slug": "22-north-gate",
+  "layer": "layers/22-north-gate.usdc",
+  "size": 78709
+ },
+ {
+  "object": "23 NW | housing",
+  "slug": "23-nw-housing",
+  "layer": "layers/23-nw-housing.usdc",
+  "size": 574877
+ },
+ {
+  "object": "24 West | residences",
+  "slug": "24-west-residences",
+  "layer": "layers/24-west-residences.usdc",
+  "size": 238092
+ },
+ {
+  "object": "25 West | apartments",
+  "slug": "25-west-apartments",
+  "layer": "layers/25-west-apartments.usdc",
+  "size": 643047
+ },
+ {
+  "object": "26 West court",
+  "slug": "26-west-court",
+  "layer": "layers/26-west-court.usdc",
+  "size": 183997
+ },
+ {
+  "object": "27 Dining halls",
+  "slug": "27-dining-halls",
+  "layer": "layers/27-dining-halls.usdc",
+  "size": 229976
+ },
+ {
+  "object": "28 East | annex",
+  "slug": "28-east-annex",
+  "layer": "layers/28-east-annex.usdc",
+  "size": 158430
+ },
+ {
+  "object": "30 Stadium",
+  "slug": "30-stadium",
+  "layer": "layers/30-stadium.usdc",
+  "size": 113233
+ },
+ {
+  "object": "31 Track and sports courts",
+  "slug": "31-track-and-sports-courts",
+  "layer": "layers/31-track-and-sports-courts.usdc",
+  "size": 159899
+ },
+ {
+  "object": "32 Lights and street furniture",
+  "slug": "32-lights-and-street-furniture",
+  "layer": "layers/32-lights-and-street-furniture.usdc",
+  "size": 608537
+ },
+ {
+  "object": "90 Context | neighbourhoods",
+  "slug": "90-context-neighbourhoods",
+  "layer": "layers/90-context-neighbourhoods.usdc",
+  "size": 353754
+ },
+ {
+  "object": "90 Context | skyline",
+  "slug": "90-context-skyline",
+  "layer": "layers/90-context-skyline.usdc",
+  "size": 655552
+ },
+ {
+  "object": "90 Context | suburb",
+  "slug": "90-context-suburb",
+  "layer": "layers/90-context-suburb.usdc",
+  "size": 622134
+ },
+ {
+  "object": "91 Context | ridges",
+  "slug": "91-context-ridges",
+  "layer": "layers/91-context-ridges.usdc",
+  "size": 371165
+ }
+]
