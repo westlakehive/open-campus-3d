@@ -1,13 +1,9 @@
 {
-  "name": "建筑名称",
-  "name_en": "Building Name",
+  "name": "新建筑",
+  "name_en": "New Building",
   "description": "一句话说明模型范围、简化程度和参考来源。",
   "authors": ["@your-github-handle"],
   "status": "blockout",
-  "tags": ["building", "landmark"],
-  "source": "source/build_model.py",
-  "license": "CC-BY-SA-4.0",
-  "units": "meters",
-  "up_axis": "Y",
-  "notes": "使用公开照片估算比例；未建模室内。"
+  "tags": ["building"],
+  "license": "CC-BY-SA-4.0"
 }

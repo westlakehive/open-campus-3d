@@ -1,60 +1,64 @@
 # 用 GPT 做 3D 建模：一个省心工作流
 
-GPT 很适合帮忙写 Blender Python、组织建模步骤、分析参考照片和检查导出结果，但不要把它给出的未知尺寸当成精确测量。建议把 GPT 当作“建模助手 + 代码助手 + 审阅者”，由人确认真实外观和比例。
+GPT 很适合帮忙设计参数、生成或修改 Blender Python、拆分建筑部件、检查导出结果。不要把 GPT 给出的未知尺寸当成精确测量；由人结合公开参考确认真实外观和比例。
 
-## 推荐流程
+## 推荐流程：参数优先
 
 1. **确定范围**  
-   一次只做一栋建筑或一个场地。写下要保留的主要特征：体块、层数、屋顶、入口、主要材质和周边关系。不要一次追求完整细节。
+   一次只做一栋建筑或一个部件。写下要保留的主要特征：体块、层数、屋顶、入口、主要材质和周边关系。
 
 2. **收集公开参考**  
-   把公开可用的照片、截图、文字描述或自己拍的照片放进 `references/`，并在 `SOURCES.md` 中记录来源。未知尺寸用相对比例表示。
+   把公开可用的照片、截图、文字描述或自己拍的照片放进 `references/`，并在 `SOURCES.md` 中记录来源。
 
-3. **先做体块**  
-   让 GPT 输出一个可重复运行的 Blender Python 脚本，先用简单几何体验证体块和比例。可以直接从 [templates/prompts/building-blockout.md](../templates/prompts/building-blockout.md) 开始。
+3. **先写体块参数**  
+   复制 `models/_example/` 或 `models/_template/`，先写 `building.yaml` 和 `parts/massing.yaml`。用 `box` 快速确定体块比例，不需要先做细节。
 
-4. **渲染对照再迭代**  
-   在 Blender 里从正面、侧面、俯视和透视角度渲染截图，把截图或观察结果交给 GPT，让它修改脚本。每轮只解决一到两个问题，例如屋顶形状、窗带比例或入口位置。
+4. **让 GPT 修改 YAML**  
+   可以把当前 `building.yaml`、`parts/*.yaml`、参考描述和渲染结果一起交给 GPT，让它只修改指定部件。例如：
 
-5. **细节和材质**  
-   使用简单材质、基础贴图或纯色先完成可读版本。不要依赖未授权的贴图素材；模型尽量保持轻量。
-
-6. **导出并放入仓库**  
-   导出 `model.glb` 到 `models/<slug>/`，补上 `metadata.json` 和可选预览图，运行：
-
-   ```bash
-   python3 scripts/build_site.py --check
-   python3 scripts/build_site.py --out _site
+   ```text
+   你是 Open Campus 3D 的参数化建模助手。请根据下面的 building.yaml 和参考信息，
+   只修改 parts/roof.yaml，把主楼平屋顶改成沿 Z 轴方向的山墙屋顶。
+   保持其余部件、材质名和坐标不变。请输出完整 YAML，并说明假设的尺寸。
    ```
 
+5. **编译并查看**  
+   ```bash
+   python3 scripts/compile_model.py models/<slug>
+   python3 scripts/build_site.py --out _site
+   python3 -m http.server 8000 -d _site
+   ```
+   也可以使用 Blender 手工打开编译出的 `model.glb` 检查细节。
+
+6. **复杂曲线再用脚本**  
+   参数 YAML 表达不了的曲面或特殊造型，可以让 GPT 写 Blender Python 脚本生成额外的 `.glb`/`.blend`，放到 `source/`，再决定是否拆成参数。不是必须，保持简单优先。
+
 7. **提 PR**  
-   如果使用了生成脚本，把它放在 `source/`，方便别人继续改。不是强制要求，但很有帮助。
+   PR 里贴预览图或说明改动。CI 会重新编译并检查所有模型。
 
-## 可直接使用的 Blender 起步脚本
+## 用 Blender Python 起步
 
-仓库自带一个简单的 Blender Python 模板：
+仓库自带一个简单的 Blender Python 模板，也可以不用：
 
 ```bash
 blender --background --python templates/blender/build_model.py
 ```
 
-它会在脚本旁生成一个示例 `model.glb`，可以作为起点修改，也可以完全忽略它。
-
-## 给 GPT 的提示词要点
-
-- 明确 Blender 版本和“只使用 Python API 和内置模块”。
-- 说明单位、模型范围、需要保留的主要体块和已知尺寸。
-- 要求脚本可重复运行、运行前清理场景、输出固定文件路径。
-- 要求每次修改后打印关键尺寸，并说明哪些尺寸是假设。
-- 先让 GPT 给计划，再让它输出完整脚本；出错时把 Blender 报错原样贴回去。
-
-可复制的 prompt 模板见：
+可复制的 prompt 模板：
 
 - [templates/prompts/building-blockout.md](../templates/prompts/building-blockout.md)
 - [templates/prompts/refine-and-export.md](../templates/prompts/refine-and-export.md)
+
+## 从已有 GLB 转参数
+
+```bash
+python3 scripts/glb_to_params.py input.glb --out models/<slug> --name "图书馆"
+```
+
+它会生成 YAML 草稿和 `conversion-report.md`。结果是包围盒近似，需要人工/GPT 继续拆分，见 [reverse-engineering.md](./reverse-engineering.md)。
 
 ## 注意
 
 - 不要让 GPT 伪造精确测量、内部布局或未公开资料。
 - 参考照片若由他人拍摄，请确认是否允许放入仓库；不确定时只记录链接。
-- 生成内容发 PR 前，用 Blender 或查看器实际打开一次 `model.glb`。
+- 生成内容发 PR 前，实际运行一次编译并在查看器打开 `model.glb`。

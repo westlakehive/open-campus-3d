@@ -1,0 +1,11 @@
+parts:
+  - id: main-block
+    primitive: box
+    size: [24, 12, 16]
+    position: [0, 6, 0]
+    material: wall
+  - id: roof-slab
+    primitive: box
+    size: [26, 0.8, 18]
+    position: [0, 12.4, 0]
+    material: roof
