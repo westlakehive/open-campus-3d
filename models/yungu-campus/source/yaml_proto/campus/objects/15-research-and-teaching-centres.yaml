@@ -1,0 +1,10 @@
+id: 15-research-and-teaching-centres
+name: "15 Research and teaching centres"
+collection: "04 学术区"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["glass", "roof", "silver", "steel", "stone"]
+parts:
+  - kind: mesh
+    file: parts/15-research-and-teaching-centres.npz
+    vertices: 8328
+    faces: 12492

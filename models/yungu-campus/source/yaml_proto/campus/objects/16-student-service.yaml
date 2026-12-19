@@ -1,0 +1,10 @@
+id: 16-student-service
+name: "16 Student Service"
+collection: "05 入口与公共建筑"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["glass", "paving", "silver", "steel", "stone", "oxide"]
+parts:
+  - kind: mesh
+    file: parts/16-student-service.npz
+    vertices: 25005
+    faces: 41092

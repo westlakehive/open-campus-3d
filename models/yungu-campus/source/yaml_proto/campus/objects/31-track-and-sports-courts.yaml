@@ -1,0 +1,10 @@
+id: 31-track-and-sports-courts
+name: "31 Track and sports courts"
+collection: "07 运动设施"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["chalk", "field", "red", "sage", "stone", "track"]
+parts:
+  - kind: mesh
+    file: parts/31-track-and-sports-courts.npz
+    vertices: 5369
+    faces: 6144

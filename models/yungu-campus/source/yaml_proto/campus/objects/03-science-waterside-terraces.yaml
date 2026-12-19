@@ -1,0 +1,10 @@
+id: 03-science-waterside-terraces
+name: "03 Science | waterside terraces"
+collection: "02 道路与广场"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["paving", "stone"]
+parts:
+  - kind: mesh
+    file: parts/03-science-waterside-terraces.npz
+    vertices: 1048
+    faces: 1344

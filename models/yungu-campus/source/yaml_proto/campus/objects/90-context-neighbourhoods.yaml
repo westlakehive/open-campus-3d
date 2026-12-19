@@ -1,0 +1,10 @@
+id: 90-context-neighbourhoods
+name: "90 Context | neighbourhoods"
+collection: "09 周边与远景"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["bank", "slate", "stone"]
+parts:
+  - kind: mesh
+    file: parts/90-context-neighbourhoods.npz
+    vertices: 11656
+    faces: 17484

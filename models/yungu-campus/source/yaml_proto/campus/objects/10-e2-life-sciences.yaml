@@ -1,0 +1,10 @@
+id: 10-e2-life-sciences
+name: "10 E2 | Life Sciences"
+collection: "04 学术区"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["copper", "glass", "roof", "silver", "steel", "stone"]
+parts:
+  - kind: mesh
+    file: parts/10-e2-life-sciences.npz
+    vertices: 14144
+    faces: 22496

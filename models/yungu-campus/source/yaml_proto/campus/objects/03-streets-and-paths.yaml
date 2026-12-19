@@ -1,0 +1,10 @@
+id: 03-streets-and-paths
+name: "03 Streets and paths"
+collection: "02 道路与广场"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["asphalt", "chalk", "paving", "red", "silver", "slate", "stone"]
+parts:
+  - kind: mesh
+    file: parts/03-streets-and-paths.npz
+    vertices: 95251
+    faces: 118210

@@ -1,0 +1,185 @@
+{
+ "meta": {
+  "final": "fix_iter20/final_all_fixes_iter20.blend",
+  "sha256": "FD5858DCFD5D012883F1C68B9FB09D1CE5ECBB68FA4D5AB6146F7CEFE804A1C6",
+  "baseline_iter18": "8F176BB8C120838DD557EA435FC1C3114D3689982003EDE527C03902DD41F13D",
+  "snapshot": "635450CFBE28712EFD8B0CB236B5767450703AE9DC45A470D1560F905009D4BA",
+  "snapshot_unchanged": true,
+  "date": "2026-12-19"
+ },
+ "items": [
+  {
+   "id": "Z01",
+   "status": "已解决",
+   "object": "01 Water 水面（M02/M08 水格锯齿）",
+   "before": "M02/M08 1 m 水格锯齿：角点 420/235、周长 526.4/353.3 m、路∩blend 水 49.4 m²、water 三角 1620、水面积 143,764.8 m²、朝下水面 2",
+   "after": "角点 35/32（fixer）、周长 245.7/246.9、路∩blend 水 39.8 m²；本轮复算：water 三角 1341、水面积 144,449.3 m²（+684.5）、z 恒 −3.20（min=max）、朝下水面 0、零面积 0；raster 边界阶跃 M02 404→336、M08 326→301；眼平 m08_after_eyelevel.png 水边平顺"
+  },
+  {
+   "id": "Z01b",
+   "status": "已解决（+2 小注）",
+   "object": "水面积 +684.5 m² / 覆盖检查",
+   "before": "—",
+   "after": "水面积 +684.5 m²（fixer +842；口径差）；新水 91.6 m²、失水 20.6 m²（0.25 栅格）；水∩路（全 03 并集）85.6 m²（含设计临水梯台 41.9；03 Streets 对象 39.8）；水∩stone 11.5 m²（石板边小搭）；水∩建筑 0；路∩OSM 水 1073.1 不变"
+  }
+ ],
+ "checks": {
+  "water_iter20": {
+   "verts": 9444,
+   "tris": 10050,
+   "water_tris": 1620,
+   "water_area_m2": 143764.8,
+   "water_z_min": -3.2,
+   "water_z_max": -3.2,
+   "water_down_faces": 2,
+   "water_zero_area": 0,
+   "obj_zero_area": 0
+  },
+  "water_iter21": {
+   "verts": 8857,
+   "tris": 9771,
+   "water_tris": 1341,
+   "water_area_m2": 144449.3,
+   "water_z_min": -3.2,
+   "water_z_max": -3.2,
+   "water_down_faces": 0,
+   "water_zero_area": 0,
+   "obj_zero_area": 0
+  },
+  "jag": {
+   "M02": {
+    "iter20": {
+     "water_m2": 149.8,
+     "boundary_cells": 484,
+     "row_transitions": 113,
+     "col_transitions": 291
+    },
+    "iter21": {
+     "water_m2": 180.0,
+     "boundary_cells": 431,
+     "row_transitions": 102,
+     "col_transitions": 234
+    }
+   },
+   "M08": {
+    "iter20": {
+     "water_m2": 238.8,
+     "boundary_cells": 430,
+     "row_transitions": 232,
+     "col_transitions": 94
+    },
+    "iter21": {
+     "water_m2": 272.7,
+     "boundary_cells": 397,
+     "row_transitions": 208,
+     "col_transitions": 93
+    }
+   }
+  },
+  "overlaps": {
+   "water_road_m2": 85.6,
+   "water_stone_m2": 11.5,
+   "water_bldg_m2": 0.0
+  },
+  "new_water_m2": 91.6,
+  "lost_water_m2": 20.6
+ },
+ "regression": {
+  "terrain_levels": {
+   "levels_n": 123,
+   "mean_abs": 0.097,
+   "max_abs": 2.767,
+   "gt_0p2": 13,
+   "gt_0p5": 6,
+   "by_role": {
+    "ground": {
+     "n": 93,
+     "mean_abs": 0.004,
+     "max": 0.063
+    },
+    "hall": {
+     "n": 4,
+     "mean_abs": 0.0,
+     "max": 0.0
+    },
+    "bank": {
+     "n": 7,
+     "mean_abs": 0.429,
+     "max": 1.713
+    },
+    "water": {
+     "n": 4,
+     "mean_abs": 0.286,
+     "max": 0.96
+    },
+    "review": {
+     "n": 4,
+     "mean_abs": 0.782,
+     "max": 1.257
+    },
+    "bridge": {
+     "n": 1,
+     "mean_abs": 0.18,
+     "max": 0.18
+    },
+    "approach": {
+     "n": 6,
+     "mean_abs": 0.61,
+     "max": 2.767
+    },
+    "path": {
+     "n": 2,
+     "mean_abs": 0.04,
+     "max": 0.04
+    },
+    "terrace": {
+     "n": 2,
+     "mean_abs": 0.192,
+     "max": 0.233
+    }
+   }
+  },
+  "roads": {
+   "area": 330203.9,
+   "blend_water": 39.8,
+   "osm_water": 1073.1,
+   "blend_bldg": 88697.5
+  },
+  "bridges_out_of_tol": [
+   [
+    24,
+    "A",
+    0.013,
+    0.68
+   ]
+  ]
+ },
+ "chain_tail": [
+  [
+   "fix_iter14",
+   "0AD73A3848843A1A9FF9B4FA51CAC46F74C4E1D50FDC2960584B97686E1CEC38"
+  ],
+  [
+   "fix_iter16",
+   "DB0C1F8A29E5A0F8D6A08070F876BFB1FAFA248B3DBCB7261E046AF50E04B403"
+  ],
+  [
+   "fix_iter18",
+   "8F176BB8C120838DD557EA435FC1C3114D3689982003EDE527C03902DD41F13D"
+  ],
+  [
+   "fix_iter20 (当前最佳)",
+   "FD5858DCFD5D012883F1C68B9FB09D1CE5ECBB68FA4D5AB6146F7CEFE804A1C6"
+  ]
+ ],
+ "closing": {
+  "closed_total_approx": 46,
+  "accepted": 15,
+  "pending": 0,
+  "residual": [
+   "RES 1 个共线三角（bmesh 面积 0）",
+   "水∩石板边 11.5 m²（搭接，接受）",
+   "Z02 台阶簇（按设计接受）"
+  ]
+ }
+}

@@ -1,0 +1,1630 @@
+{
+ "levels": [
+  {
+   "id": 0,
+   "x": -192.3,
+   "y": 121.6,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 1,
+   "x": -178.8,
+   "y": 76.1,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 2,
+   "x": -137.3,
+   "y": 55.6,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 3,
+   "x": 79.2,
+   "y": 59.5,
+   "expected_z": 0.3,
+   "terrain_z": 0.3,
+   "diff_m": 0.0,
+   "role": "hall",
+   "elevation_m": 6.0
+  },
+  {
+   "id": 4,
+   "x": -293.1,
+   "y": 53.5,
+   "expected_z": 0.1,
+   "terrain_z": 0.05,
+   "diff_m": -0.05,
+   "role": "ground",
+   "elevation_m": 5.8
+  },
+  {
+   "id": 5,
+   "x": -238.0,
+   "y": 33.3,
+   "expected_z": -0.4,
+   "terrain_z": -0.38,
+   "diff_m": 0.02,
+   "role": "ground",
+   "elevation_m": 5.3
+  },
+  {
+   "id": 6,
+   "x": -404.7,
+   "y": 26.7,
+   "expected_z": 0.3,
+   "terrain_z": 0.3,
+   "diff_m": -0.003,
+   "role": "ground",
+   "elevation_m": 6.0
+  },
+  {
+   "id": 7,
+   "x": -360.8,
+   "y": 28.9,
+   "expected_z": 0.3,
+   "terrain_z": 0.3,
+   "diff_m": 0.003,
+   "role": "ground",
+   "elevation_m": 6.0
+  },
+  {
+   "id": 8,
+   "x": -333.5,
+   "y": 25.2,
+   "expected_z": 0.8,
+   "terrain_z": 0.78,
+   "diff_m": -0.017,
+   "role": "ground",
+   "elevation_m": 6.5
+  },
+  {
+   "id": 9,
+   "x": -259.4,
+   "y": 23.8,
+   "expected_z": -2.2,
+   "terrain_z": -2.24,
+   "diff_m": -0.04,
+   "role": "bank",
+   "elevation_m": 3.5
+  },
+  {
+   "id": 10,
+   "x": 119.3,
+   "y": 20.4,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 11,
+   "x": -165.5,
+   "y": -0.5,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 12,
+   "x": -90.0,
+   "y": 4.8,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 13,
+   "x": -415.9,
+   "y": -3.0,
+   "expected_z": 0.3,
+   "terrain_z": 0.3,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 6.0
+  },
+  {
+   "id": 14,
+   "x": -385.6,
+   "y": -13.3,
+   "expected_z": 0.3,
+   "terrain_z": 0.3,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 6.0
+  },
+  {
+   "id": 15,
+   "x": 59.2,
+   "y": -23.5,
+   "expected_z": 0.3,
+   "terrain_z": 0.3,
+   "diff_m": 0.0,
+   "role": "hall",
+   "elevation_m": 6.0
+  },
+  {
+   "id": 16,
+   "x": -310.6,
+   "y": -25.7,
+   "expected_z": -0.2,
+   "terrain_z": -0.2,
+   "diff_m": 0.003,
+   "role": "ground",
+   "elevation_m": 5.5
+  },
+  {
+   "id": 17,
+   "x": -285.7,
+   "y": -26.7,
+   "expected_z": -2.2,
+   "terrain_z": -0.49,
+   "diff_m": 1.713,
+   "role": "bank",
+   "elevation_m": 3.5
+  },
+  {
+   "id": 18,
+   "x": -276.4,
+   "y": -26.9,
+   "expected_z": -3.2,
+   "terrain_z": -2.24,
+   "diff_m": 0.96,
+   "role": "water",
+   "elevation_m": 2.5
+  },
+  {
+   "id": 19,
+   "x": 200.5,
+   "y": -29.5,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 20,
+   "x": -357.3,
+   "y": -36.4,
+   "expected_z": 0.3,
+   "terrain_z": 0.29,
+   "diff_m": -0.013,
+   "role": "ground",
+   "elevation_m": 6.0
+  },
+  {
+   "id": 21,
+   "x": -391.8,
+   "y": -54.9,
+   "expected_z": 0.3,
+   "terrain_z": 0.29,
+   "diff_m": -0.01,
+   "role": "ground",
+   "elevation_m": 6.0
+  },
+  {
+   "id": 22,
+   "x": -154.8,
+   "y": -52.5,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 23,
+   "x": -443.3,
+   "y": -59.5,
+   "expected_z": 0.3,
+   "terrain_z": 0.3,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 6.0
+  },
+  {
+   "id": 24,
+   "x": -362.1,
+   "y": -67.3,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.003,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 25,
+   "x": -322.7,
+   "y": -59.9,
+   "expected_z": -0.2,
+   "terrain_z": -0.2,
+   "diff_m": -0.0,
+   "role": "ground",
+   "elevation_m": 5.5
+  },
+  {
+   "id": 26,
+   "x": -214.4,
+   "y": -82.7,
+   "expected_z": -0.4,
+   "terrain_z": -0.4,
+   "diff_m": 0.003,
+   "role": "ground",
+   "elevation_m": 5.3
+  },
+  {
+   "id": 28,
+   "x": -233.3,
+   "y": -101.1,
+   "expected_z": -2.2,
+   "terrain_z": -2.24,
+   "diff_m": -0.04,
+   "role": "bank",
+   "elevation_m": 3.5
+  },
+  {
+   "id": 29,
+   "x": -0.3,
+   "y": -98.1,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 30,
+   "x": 207.5,
+   "y": -101.0,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 32,
+   "x": -123.1,
+   "y": -105.9,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 33,
+   "x": -470.6,
+   "y": -121.2,
+   "expected_z": 0.5,
+   "terrain_z": 0.01,
+   "diff_m": -0.49,
+   "role": "review",
+   "elevation_m": 6.2
+  },
+  {
+   "id": 34,
+   "x": -442.7,
+   "y": -120.2,
+   "expected_z": 0.5,
+   "terrain_z": 0.01,
+   "diff_m": -0.49,
+   "role": "review",
+   "elevation_m": 6.2
+  },
+  {
+   "id": 35,
+   "x": -400.0,
+   "y": -119.6,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 36,
+   "x": -321.1,
+   "y": -119.2,
+   "expected_z": 0.0,
+   "terrain_z": 0.03,
+   "diff_m": 0.03,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 37,
+   "x": -286.1,
+   "y": -118.4,
+   "expected_z": 0.2,
+   "terrain_z": 0.02,
+   "diff_m": -0.18,
+   "role": "bridge",
+   "elevation_m": 5.9
+  },
+  {
+   "id": 39,
+   "x": -196.9,
+   "y": -116.6,
+   "expected_z": 0.0,
+   "terrain_z": 0.02,
+   "diff_m": 0.023,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 40,
+   "x": -249.0,
+   "y": -145.2,
+   "expected_z": -2.2,
+   "terrain_z": -1.88,
+   "diff_m": 0.323,
+   "role": "bank",
+   "elevation_m": 3.5
+  },
+  {
+   "id": 41,
+   "x": -74.8,
+   "y": -142.2,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 42,
+   "x": 128.6,
+   "y": -139.2,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 43,
+   "x": -442.5,
+   "y": -152.8,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 44,
+   "x": -321.8,
+   "y": -157.3,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 45,
+   "x": -231.3,
+   "y": -151.0,
+   "expected_z": -3.2,
+   "terrain_z": -3.2,
+   "diff_m": -0.0,
+   "role": "water",
+   "elevation_m": 2.5
+  },
+  {
+   "id": 46,
+   "x": 192.5,
+   "y": -157.9,
+   "expected_z": 0.0,
+   "terrain_z": -0.01,
+   "diff_m": -0.007,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 47,
+   "x": -274.4,
+   "y": -159.2,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 48,
+   "x": -198.4,
+   "y": -164.2,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 49,
+   "x": -122.3,
+   "y": -165.3,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 50,
+   "x": 58.9,
+   "y": -160.9,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 51,
+   "x": 183.2,
+   "y": -183.1,
+   "expected_z": -0.4,
+   "terrain_z": -0.37,
+   "diff_m": 0.027,
+   "role": "ground",
+   "elevation_m": 5.3
+  },
+  {
+   "id": 52,
+   "x": -272.8,
+   "y": -194.6,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 53,
+   "x": -189.3,
+   "y": -194.8,
+   "expected_z": 0.0,
+   "terrain_z": 0.03,
+   "diff_m": 0.03,
+   "role": "approach",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 54,
+   "x": 170.6,
+   "y": -202.5,
+   "expected_z": -0.5,
+   "terrain_z": -0.48,
+   "diff_m": 0.02,
+   "role": "ground",
+   "elevation_m": 5.2
+  },
+  {
+   "id": 55,
+   "x": -219.8,
+   "y": -206.2,
+   "expected_z": -2.2,
+   "terrain_z": -2.2,
+   "diff_m": -0.0,
+   "role": "bank",
+   "elevation_m": 3.5
+  },
+  {
+   "id": 57,
+   "x": -157.8,
+   "y": -211.3,
+   "expected_z": -1.0,
+   "terrain_z": -1.04,
+   "diff_m": -0.04,
+   "role": "path",
+   "elevation_m": 4.7
+  },
+  {
+   "id": 58,
+   "x": -394.3,
+   "y": -219.7,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 59,
+   "x": -328.7,
+   "y": -220.8,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 60,
+   "x": -271.5,
+   "y": -220.7,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 61,
+   "x": -189.4,
+   "y": -223.6,
+   "expected_z": 0.0,
+   "terrain_z": -2.77,
+   "diff_m": -2.767,
+   "role": "approach",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 62,
+   "x": 85.6,
+   "y": -216.1,
+   "expected_z": -0.4,
+   "terrain_z": -0.38,
+   "diff_m": 0.017,
+   "role": "ground",
+   "elevation_m": 5.3
+  },
+  {
+   "id": 63,
+   "x": -174.1,
+   "y": -234.2,
+   "expected_z": -3.2,
+   "terrain_z": -3.2,
+   "diff_m": -0.0,
+   "role": "water",
+   "elevation_m": 2.5
+  },
+  {
+   "id": 64,
+   "x": 178.7,
+   "y": -226.6,
+   "expected_z": -3.2,
+   "terrain_z": -3.02,
+   "diff_m": 0.183,
+   "role": "water",
+   "elevation_m": 2.5
+  },
+  {
+   "id": 65,
+   "x": -18.8,
+   "y": -247.0,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 66,
+   "x": 85.0,
+   "y": -246.0,
+   "expected_z": -1.0,
+   "terrain_z": -1.04,
+   "diff_m": -0.04,
+   "role": "path",
+   "elevation_m": 4.7
+  },
+  {
+   "id": 67,
+   "x": 133.0,
+   "y": -246.3,
+   "expected_z": -0.1,
+   "terrain_z": -0.14,
+   "diff_m": -0.037,
+   "role": "ground",
+   "elevation_m": 5.6
+  },
+  {
+   "id": 68,
+   "x": 205.8,
+   "y": -237.8,
+   "expected_z": 0.0,
+   "terrain_z": 0.06,
+   "diff_m": 0.063,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 69,
+   "x": -250.5,
+   "y": -272.2,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 70,
+   "x": -188.3,
+   "y": -291.5,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 72,
+   "x": -463.1,
+   "y": -294.6,
+   "expected_z": -0.2,
+   "terrain_z": -0.19,
+   "diff_m": 0.013,
+   "role": "ground",
+   "elevation_m": 5.5
+  },
+  {
+   "id": 73,
+   "x": -441.5,
+   "y": -293.8,
+   "expected_z": 0.0,
+   "terrain_z": -0.01,
+   "diff_m": -0.01,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 74,
+   "x": -367.4,
+   "y": -299.0,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 75,
+   "x": -101.3,
+   "y": -292.8,
+   "expected_z": -2.2,
+   "terrain_z": -2.2,
+   "diff_m": -0.0,
+   "role": "bank",
+   "elevation_m": 3.5
+  },
+  {
+   "id": 76,
+   "x": -26.2,
+   "y": -309.3,
+   "expected_z": -1.1,
+   "terrain_z": -1.33,
+   "diff_m": -0.233,
+   "role": "terrace",
+   "elevation_m": 4.6
+  },
+  {
+   "id": 77,
+   "x": 19.8,
+   "y": -309.7,
+   "expected_z": -1.1,
+   "terrain_z": -1.25,
+   "diff_m": -0.15,
+   "role": "terrace",
+   "elevation_m": 4.6
+  },
+  {
+   "id": 78,
+   "x": -159.2,
+   "y": -319.2,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 79,
+   "x": 115.8,
+   "y": -317.9,
+   "expected_z": -0.2,
+   "terrain_z": -0.2,
+   "diff_m": -0.0,
+   "role": "ground",
+   "elevation_m": 5.5
+  },
+  {
+   "id": 80,
+   "x": -334.1,
+   "y": -339.9,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 81,
+   "x": 203.9,
+   "y": -342.6,
+   "expected_z": -0.5,
+   "terrain_z": -0.5,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.2
+  },
+  {
+   "id": 82,
+   "x": -441.1,
+   "y": -355.5,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 83,
+   "x": -344.9,
+   "y": -354.2,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 84,
+   "x": -36.6,
+   "y": -355.7,
+   "expected_z": -0.2,
+   "terrain_z": -0.2,
+   "diff_m": -0.0,
+   "role": "ground",
+   "elevation_m": 5.5
+  },
+  {
+   "id": 85,
+   "x": -2.7,
+   "y": -348.6,
+   "expected_z": -0.2,
+   "terrain_z": -0.2,
+   "diff_m": -0.0,
+   "role": "ground",
+   "elevation_m": 5.5
+  },
+  {
+   "id": 86,
+   "x": 31.2,
+   "y": -355.7,
+   "expected_z": -0.2,
+   "terrain_z": -0.2,
+   "diff_m": -0.0,
+   "role": "ground",
+   "elevation_m": 5.5
+  },
+  {
+   "id": 87,
+   "x": 128.9,
+   "y": -366.4,
+   "expected_z": 0.75,
+   "terrain_z": -0.51,
+   "diff_m": -1.257,
+   "role": "review",
+   "elevation_m": 6.45
+  },
+  {
+   "id": 88,
+   "x": 144.9,
+   "y": -368.4,
+   "expected_z": 0.35,
+   "terrain_z": -0.54,
+   "diff_m": -0.89,
+   "role": "review",
+   "elevation_m": 6.05
+  },
+  {
+   "id": 89,
+   "x": -367.6,
+   "y": -371.9,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 90,
+   "x": -275.7,
+   "y": -386.9,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 91,
+   "x": -205.0,
+   "y": -388.0,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 92,
+   "x": -130.2,
+   "y": -381.7,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 93,
+   "x": -2.0,
+   "y": -382.4,
+   "expected_z": -0.2,
+   "terrain_z": -0.2,
+   "diff_m": -0.0,
+   "role": "ground",
+   "elevation_m": 5.5
+  },
+  {
+   "id": 94,
+   "x": 125.9,
+   "y": -390.0,
+   "expected_z": -0.6,
+   "terrain_z": -0.6,
+   "diff_m": -0.0,
+   "role": "ground",
+   "elevation_m": 5.1
+  },
+  {
+   "id": 95,
+   "x": 203.3,
+   "y": -410.2,
+   "expected_z": -0.6,
+   "terrain_z": -0.6,
+   "diff_m": -0.0,
+   "role": "ground",
+   "elevation_m": 5.1
+  },
+  {
+   "id": 96,
+   "x": -343.1,
+   "y": -422.0,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 97,
+   "x": -204.7,
+   "y": -422.4,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 98,
+   "x": -264.1,
+   "y": -436.7,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 99,
+   "x": -439.7,
+   "y": -441.5,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 100,
+   "x": -350.4,
+   "y": -450.0,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 101,
+   "x": 97.7,
+   "y": -455.4,
+   "expected_z": -0.6,
+   "terrain_z": -0.6,
+   "diff_m": 0.003,
+   "role": "ground",
+   "elevation_m": 5.1
+  },
+  {
+   "id": 103,
+   "x": -204.8,
+   "y": -466.3,
+   "expected_z": 0.3,
+   "terrain_z": 0.29,
+   "diff_m": -0.007,
+   "role": "ground",
+   "elevation_m": 6.0
+  },
+  {
+   "id": 104,
+   "x": -152.5,
+   "y": -463.5,
+   "expected_z": 0.0,
+   "terrain_z": -0.0,
+   "diff_m": -0.003,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 105,
+   "x": -128.4,
+   "y": -463.0,
+   "expected_z": -0.2,
+   "terrain_z": -0.2,
+   "diff_m": 0.003,
+   "role": "ground",
+   "elevation_m": 5.5
+  },
+  {
+   "id": 106,
+   "x": -77.9,
+   "y": -464.9,
+   "expected_z": -0.5,
+   "terrain_z": -0.5,
+   "diff_m": 0.003,
+   "role": "ground",
+   "elevation_m": 5.2
+  },
+  {
+   "id": 107,
+   "x": -27.9,
+   "y": -461.2,
+   "expected_z": -0.5,
+   "terrain_z": -0.5,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.2
+  },
+  {
+   "id": 108,
+   "x": 22.0,
+   "y": -460.8,
+   "expected_z": -0.5,
+   "terrain_z": -0.5,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.2
+  },
+  {
+   "id": 109,
+   "x": -441.8,
+   "y": 56.2,
+   "expected_z": -0.2,
+   "terrain_z": -0.2,
+   "diff_m": 0.003,
+   "role": "ground",
+   "elevation_m": 5.5
+  },
+  {
+   "id": 110,
+   "x": -249.3,
+   "y": 52.9,
+   "expected_z": 0.1,
+   "terrain_z": 0.09,
+   "diff_m": -0.007,
+   "role": "ground",
+   "elevation_m": 5.8
+  },
+  {
+   "id": 111,
+   "x": -387.6,
+   "y": 52.5,
+   "expected_z": 0.1,
+   "terrain_z": 0.11,
+   "diff_m": 0.01,
+   "role": "ground",
+   "elevation_m": 5.8
+  },
+  {
+   "id": 112,
+   "x": -384.3,
+   "y": 28.8,
+   "expected_z": 0.3,
+   "terrain_z": 0.3,
+   "diff_m": -0.003,
+   "role": "ground",
+   "elevation_m": 6.0
+  },
+  {
+   "id": 113,
+   "x": 8.8,
+   "y": 23.1,
+   "expected_z": 0.3,
+   "terrain_z": 0.3,
+   "diff_m": 0.0,
+   "role": "hall",
+   "elevation_m": 6.0
+  },
+  {
+   "id": 114,
+   "x": 98.7,
+   "y": 20.1,
+   "expected_z": 0.3,
+   "terrain_z": 0.3,
+   "diff_m": 0.0,
+   "role": "hall",
+   "elevation_m": 6.0
+  },
+  {
+   "id": 115,
+   "x": 161.6,
+   "y": -79.9,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 117,
+   "x": -8.8,
+   "y": -179.5,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 118,
+   "x": -440.6,
+   "y": -220.9,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 119,
+   "x": -386.1,
+   "y": -251.3,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 120,
+   "x": 57.4,
+   "y": -252.9,
+   "expected_z": -0.2,
+   "terrain_z": 0.04,
+   "diff_m": 0.24,
+   "role": "approach",
+   "elevation_m": 5.5
+  },
+  {
+   "id": 121,
+   "x": -62.6,
+   "y": -256.6,
+   "expected_z": -0.2,
+   "terrain_z": -0.02,
+   "diff_m": 0.183,
+   "role": "approach",
+   "elevation_m": 5.5
+  },
+  {
+   "id": 122,
+   "x": 31.5,
+   "y": -272.8,
+   "expected_z": -2.2,
+   "terrain_z": -3.09,
+   "diff_m": -0.887,
+   "role": "bank",
+   "elevation_m": 3.5
+  },
+  {
+   "id": 123,
+   "x": -209.0,
+   "y": -276.9,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 126,
+   "x": -62.6,
+   "y": -301.2,
+   "expected_z": -0.2,
+   "terrain_z": 0.03,
+   "diff_m": 0.233,
+   "role": "approach",
+   "elevation_m": 5.5
+  },
+  {
+   "id": 127,
+   "x": 57.4,
+   "y": -305.1,
+   "expected_z": -0.2,
+   "terrain_z": 0.01,
+   "diff_m": 0.207,
+   "role": "approach",
+   "elevation_m": 5.5
+  },
+  {
+   "id": 128,
+   "x": -402.5,
+   "y": -353.8,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 129,
+   "x": -211.6,
+   "y": -362.1,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 130,
+   "x": -392.6,
+   "y": -385.6,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  },
+  {
+   "id": 131,
+   "x": -439.0,
+   "y": -418.5,
+   "expected_z": 0.0,
+   "terrain_z": 0.0,
+   "diff_m": 0.0,
+   "role": "ground",
+   "elevation_m": 5.7
+  }
+ ],
+ "summary": {
+  "levels_n": 123,
+  "mean_abs": 0.097,
+  "max_abs": 2.767,
+  "gt_0p2": 13,
+  "gt_0p5": 6,
+  "by_role": {
+   "ground": {
+    "n": 93,
+    "mean_abs": 0.004,
+    "max": 0.063
+   },
+   "hall": {
+    "n": 4,
+    "mean_abs": 0.0,
+    "max": 0.0
+   },
+   "bank": {
+    "n": 7,
+    "mean_abs": 0.429,
+    "max": 1.713
+   },
+   "water": {
+    "n": 4,
+    "mean_abs": 0.286,
+    "max": 0.96
+   },
+   "review": {
+    "n": 4,
+    "mean_abs": 0.782,
+    "max": 1.257
+   },
+   "bridge": {
+    "n": 1,
+    "mean_abs": 0.18,
+    "max": 0.18
+   },
+   "approach": {
+    "n": 6,
+    "mean_abs": 0.61,
+    "max": 2.767
+   },
+   "path": {
+    "n": 2,
+    "mean_abs": 0.04,
+    "max": 0.04
+   },
+   "terrace": {
+    "n": 2,
+    "mean_abs": 0.192,
+    "max": 0.233
+   }
+  }
+ },
+ "water_obj": {
+  "water_z_min": -3.2,
+  "water_z_max": -3.2,
+  "water_z_median": -3.2,
+  "bank_z_min": -5.7,
+  "bank_z_max": -1.87
+ },
+ "cliffs": [
+  {
+   "cells": 159,
+   "center": [
+    196.4,
+    -241.4
+   ],
+   "bbox": [
+    193.0,
+    -248.5,
+    203.2,
+    -233.0
+   ]
+  },
+  {
+   "cells": 85,
+   "center": [
+    209.6,
+    -210.2
+   ],
+   "bbox": [
+    204.5,
+    -212.5,
+    214.0,
+    -207.8
+   ]
+  },
+  {
+   "cells": 72,
+   "center": [
+    455.1,
+    60.0
+   ],
+   "bbox": [
+    446.2,
+    60.0,
+    464.0,
+    60.0
+   ]
+  },
+  {
+   "cells": 72,
+   "center": [
+    517.9,
+    31.6
+   ],
+   "bbox": [
+    509.8,
+    30.5,
+    525.8,
+    32.2
+   ]
+  },
+  {
+   "cells": 64,
+   "center": [
+    202.5,
+    -213.7
+   ],
+   "bbox": [
+    199.8,
+    -216.0,
+    205.5,
+    -211.8
+   ]
+  },
+  {
+   "cells": 62,
+   "center": [
+    -112.6,
+    432.1
+   ],
+   "bbox": [
+    -120.2,
+    424.8,
+    -105.0,
+    439.5
+   ]
+  },
+  {
+   "cells": 54,
+   "center": [
+    209.6,
+    -189.9
+   ],
+   "bbox": [
+    203.0,
+    -190.0,
+    216.0,
+    -188.8
+   ]
+  },
+  {
+   "cells": 40,
+   "center": [
+    237.9,
+    260.0
+   ],
+   "bbox": [
+    235.8,
+    257.2,
+    240.0,
+    262.8
+   ]
+  },
+  {
+   "cells": 39,
+   "center": [
+    181.2,
+    -244.1
+   ],
+   "bbox": [
+    180.0,
+    -248.0,
+    182.2,
+    -240.5
+   ]
+  },
+  {
+   "cells": 38,
+   "center": [
+    156.3,
+    -227.0
+   ],
+   "bbox": [
+    151.8,
+    -227.5,
+    160.5,
+    -226.5
+   ]
+  },
+  {
+   "cells": 33,
+   "center": [
+    163.8,
+    228.1
+   ],
+   "bbox": [
+    159.8,
+    227.8,
+    167.8,
+    228.2
+   ]
+  },
+  {
+   "cells": 32,
+   "center": [
+    121.0,
+    230.3
+   ],
+   "bbox": [
+    117.8,
+    229.5,
+    124.0,
+    231.0
+   ]
+  },
+  {
+   "cells": 30,
+   "center": [
+    -100.7,
+    443.6
+   ],
+   "bbox": [
+    -104.2,
+    440.2,
+    -97.2,
+    447.0
+   ]
+  },
+  {
+   "cells": 28,
+   "center": [
+    -93.4,
+    451.4
+   ],
+   "bbox": [
+    -96.2,
+    448.0,
+    -90.5,
+    454.8
+   ]
+  },
+  {
+   "cells": 27,
+   "center": [
+    159.4,
+    290.2
+   ],
+   "bbox": [
+    157.5,
+    289.5,
+    162.0,
+    291.5
+   ]
+  },
+  {
+   "cells": 27,
+   "center": [
+    241.7,
+    254.0
+   ],
+   "bbox": [
+    240.5,
+    252.0,
+    243.0,
+    256.0
+   ]
+  },
+  {
+   "cells": 27,
+   "center": [
+    234.0,
+    150.5
+   ],
+   "bbox": [
+    232.0,
+    149.2,
+    236.0,
+    151.8
+   ]
+  },
+  {
+   "cells": 26,
+   "center": [
+    -241.0,
+    -154.6
+   ],
+   "bbox": [
+    -242.0,
+    -156.5,
+    -239.8,
+    -152.5
+   ]
+  },
+  {
+   "cells": 25,
+   "center": [
+    200.8,
+    190.0
+   ],
+   "bbox": [
+    200.0,
+    187.8,
+    201.5,
+    192.2
+   ]
+  },
+  {
+   "cells": 21,
+   "center": [
+    180.0,
+    -237.5
+   ],
+   "bbox": [
+    180.0,
+    -240.0,
+    180.0,
+    -235.0
+   ]
+  },
+  {
+   "cells": 20,
+   "center": [
+    166.0,
+    289.1
+   ],
+   "bbox": [
+    163.8,
+    288.8,
+    168.0,
+    289.2
+   ]
+  },
+  {
+   "cells": 20,
+   "center": [
+    198.7,
+    194.6
+   ],
+   "bbox": [
+    198.0,
+    193.0,
+    199.5,
+    196.2
+   ]
+  },
+  {
+   "cells": 19,
+   "center": [
+    226.6,
+    154.9
+   ],
+   "bbox": [
+    225.2,
+    154.0,
+    228.0,
+    155.8
+   ]
+  },
+  {
+   "cells": 17,
+   "center": [
+    -161.3,
+    414.0
+   ],
+   "bbox": [
+    -162.5,
+    412.0,
+    -160.0,
+    416.0
+   ]
+  },
+  {
+   "cells": 16,
+   "center": [
+    215.6,
+    -188.0
+   ],
+   "bbox": [
+    213.8,
+    -188.5,
+    217.5,
+    -187.8
+   ]
+  }
+ ],
+ "water_edge_terrain": {
+  "n": 29602,
+  "median": -3.0,
+  "p05": -3.17,
+  "p95": -2.19,
+  "frac_above_-3.0": 0.471,
+  "frac_above_-2.0": 0.045
+ }
+}

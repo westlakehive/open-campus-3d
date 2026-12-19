@@ -1,0 +1,10 @@
+id: 10-e2-life-sciences-roof-details
+name: "10 E2 | Life Sciences | roof details"
+collection: "04 学术区"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["silver", "slate"]
+parts:
+  - kind: mesh
+    file: parts/10-e2-life-sciences-roof-details.npz
+    vertices: 2544
+    faces: 3816

@@ -1,0 +1,10 @@
+id: 10-e3-science-plinth
+name: "10 E3 | Science | plinth"
+collection: "04 学术区"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["stone"]
+parts:
+  - kind: mesh
+    file: parts/10-e3-science-plinth.npz
+    vertices: 56
+    faces: 80

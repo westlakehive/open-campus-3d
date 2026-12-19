@@ -1,0 +1,10 @@
+id: 23-nw-housing
+name: "23 NW | housing"
+collection: "06 生活区"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["glass", "roof", "silver", "steel", "stone"]
+parts:
+  - kind: mesh
+    file: parts/23-nw-housing.npz
+    vertices: 19024
+    faces: 28536

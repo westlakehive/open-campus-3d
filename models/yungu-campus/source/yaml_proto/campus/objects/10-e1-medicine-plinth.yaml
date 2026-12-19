@@ -1,0 +1,10 @@
+id: 10-e1-medicine-plinth
+name: "10 E1 | Medicine | plinth"
+collection: "04 学术区"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["stone"]
+parts:
+  - kind: mesh
+    file: parts/10-e1-medicine-plinth.npz
+    vertices: 96
+    faces: 140

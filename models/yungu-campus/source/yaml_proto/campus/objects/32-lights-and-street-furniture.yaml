@@ -1,0 +1,10 @@
+id: 32-lights-and-street-furniture
+name: "32 Lights and street furniture"
+collection: "08 路灯与街具"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["lamp", "steel", "stone"]
+parts:
+  - kind: mesh
+    file: parts/32-lights-and-street-furniture.npz
+    vertices: 18366
+    faces: 32052

@@ -1,0 +1,10 @@
+id: 13-library
+name: "13 Library"
+collection: "04 学术区"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["glass", "gold", "silver", "steel", "stone"]
+parts:
+  - kind: mesh
+    file: parts/13-library.npz
+    vertices: 37534
+    faces: 49328

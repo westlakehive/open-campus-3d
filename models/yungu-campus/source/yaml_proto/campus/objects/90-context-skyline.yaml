@@ -1,0 +1,10 @@
+id: 90-context-skyline
+name: "90 Context | skyline"
+collection: "09 周边与远景"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["city", "roof", "silver"]
+parts:
+  - kind: mesh
+    file: parts/90-context-skyline.npz
+    vertices: 21688
+    faces: 32532

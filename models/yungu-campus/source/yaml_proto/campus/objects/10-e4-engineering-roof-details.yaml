@@ -1,0 +1,10 @@
+id: 10-e4-engineering-roof-details
+name: "10 E4 | Engineering | roof details"
+collection: "04 学术区"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["silver", "slate"]
+parts:
+  - kind: mesh
+    file: parts/10-e4-engineering-roof-details.npz
+    vertices: 2864
+    faces: 4296

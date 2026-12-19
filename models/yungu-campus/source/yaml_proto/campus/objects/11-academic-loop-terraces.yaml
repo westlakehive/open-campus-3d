@@ -1,0 +1,10 @@
+id: 11-academic-loop-terraces
+name: "11 Academic Loop | terraces"
+collection: "04 学术区"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["glass", "lamp", "silver", "slate", "stone"]
+parts:
+  - kind: mesh
+    file: parts/11-academic-loop-terraces.npz
+    vertices: 39693
+    faces: 68268

@@ -1,0 +1,10 @@
+id: 21-north-colleges
+name: "21 North | colleges"
+collection: "06 生活区"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["copper", "glass", "roof", "silver", "steel", "stone"]
+parts:
+  - kind: mesh
+    file: parts/21-north-colleges.npz
+    vertices: 7394
+    faces: 10565

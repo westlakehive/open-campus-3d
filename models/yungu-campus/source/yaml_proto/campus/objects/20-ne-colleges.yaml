@@ -1,0 +1,10 @@
+id: 20-ne-colleges
+name: "20 NE | colleges"
+collection: "06 生活区"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["glass", "roof", "rust", "silver", "steel", "stone"]
+parts:
+  - kind: mesh
+    file: parts/20-ne-colleges.npz
+    vertices: 13824
+    faces: 20736

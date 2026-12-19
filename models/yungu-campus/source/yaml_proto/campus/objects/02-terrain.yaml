@@ -1,0 +1,10 @@
+id: 02-terrain
+name: "02 Terrain"
+collection: "00 地形 · 裸地表"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["grass"]
+parts:
+  - kind: mesh
+    file: parts/02-terrain.npz
+    vertices: 109729
+    faces: 214717

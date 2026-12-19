@@ -1,0 +1,10 @@
+id: 04-bridges-02
+name: "04 Bridges | 02"
+collection: "03 桥梁"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["bank", "silver", "steel", "stone"]
+parts:
+  - kind: mesh
+    file: parts/04-bridges-02.npz
+    vertices: 6700
+    faces: 12676
