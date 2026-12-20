@@ -1,0 +1,10 @@
+id: 30-stadium
+name: "30 Stadium"
+collection: "07 运动设施"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["glass", "roof", "silver", "slate", "steel", "stone"]
+parts:
+  - kind: mesh
+    file: parts/30-stadium.npz
+    vertices: 3664
+    faces: 5496

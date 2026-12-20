@@ -1,0 +1,10 @@
+id: 10-e1-medicine
+name: "10 E1 | Medicine"
+collection: "04 学术区"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["glass", "green", "roof", "silver", "steel", "stone"]
+parts:
+  - kind: mesh
+    file: parts/10-e1-medicine.npz
+    vertices: 16368
+    faces: 26292

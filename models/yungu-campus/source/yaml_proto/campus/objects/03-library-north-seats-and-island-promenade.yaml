@@ -1,0 +1,10 @@
+id: 03-library-north-seats-and-island-promenade
+name: "03 Library | north seats and island promenade"
+collection: "02 道路与广场"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["bank", "paving", "stone"]
+parts:
+  - kind: mesh
+    file: parts/03-library-north-seats-and-island-promenade.npz
+    vertices: 3996
+    faces: 5460

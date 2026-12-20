@@ -1,0 +1,1346 @@
+[
+ {
+  "bridge": 1,
+  "name": "04 Bridges | 01",
+  "bbox": [
+   -14.5,
+   238.5,
+   9.2,
+   335.2
+  ],
+  "axis": [
+   0.01,
+   -1.0
+  ],
+  "zmin_all": -5.7,
+  "mid_zmin": -5.7,
+  "ends": [
+   {
+    "end": "A",
+    "centre": [
+     -2.62,
+     238.5
+    ],
+    "outward": [
+     0.01,
+     -1.0
+    ],
+    "width_m": 23.5,
+    "deck_z": 0.1,
+    "road_z": 0.09,
+    "step_m": 0.01,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.04,
+    "abut_zmin": -0.82
+   },
+   {
+    "end": "B",
+    "centre": [
+     -2.63,
+     335.25
+    ],
+    "outward": [
+     -0.01,
+     1.0
+    ],
+    "width_m": 23.5,
+    "deck_z": 0.1,
+    "road_z": 0.1,
+    "step_m": 0.0,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.04,
+    "abut_zmin": -0.82
+   }
+  ]
+ },
+ {
+  "bridge": 2,
+  "name": "04 Bridges | 02",
+  "bbox": [
+   161.0,
+   217.8,
+   184.8,
+   295.2
+  ],
+  "axis": [
+   0.012,
+   -1.0
+  ],
+  "zmin_all": -5.7,
+  "mid_zmin": 0.64,
+  "ends": [
+   {
+    "end": "A",
+    "centre": [
+     175.63,
+     217.85
+    ],
+    "outward": [
+     0.012,
+     -1.0
+    ],
+    "width_m": 4.5,
+    "deck_z": 0.1,
+    "road_z": 0.104,
+    "step_m": -0.004,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.02,
+    "abut_zmin": -0.74
+   },
+   {
+    "end": "B",
+    "centre": [
+     175.0,
+     295.13
+    ],
+    "outward": [
+     -0.012,
+     1.0
+    ],
+    "width_m": 5.25,
+    "deck_z": 0.1,
+    "road_z": 0.104,
+    "step_m": -0.004,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.02,
+    "abut_zmin": -0.74
+   }
+  ]
+ },
+ {
+  "bridge": 3,
+  "name": "04 Bridges | 03",
+  "bbox": [
+   191.2,
+   168.5,
+   312.5,
+   210.0
+  ],
+  "axis": [
+   -0.985,
+   -0.173
+  ],
+  "zmin_all": -5.7,
+  "mid_zmin": 1.47,
+  "ends": [
+   {
+    "end": "A",
+    "centre": [
+     191.32,
+     174.42
+    ],
+    "outward": [
+     -0.985,
+     -0.173
+    ],
+    "width_m": 1.27,
+    "deck_z": 0.27,
+    "road_z": 0.27,
+    "step_m": 0.0,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 0.95,
+    "terrain_z": 0.02,
+    "abut_zmin": -0.74
+   },
+   {
+    "end": "B",
+    "centre": [
+     312.3,
+     196.03
+    ],
+    "outward": [
+     0.985,
+     0.173
+    ],
+    "width_m": 0.83,
+    "deck_z": 0.27,
+    "road_z": 0.27,
+    "step_m": 0.0,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.02,
+    "abut_zmin": -0.74
+   }
+  ]
+ },
+ {
+  "bridge": 4,
+  "name": "04 Bridges | 04",
+  "bbox": [
+   256.0,
+   19.2,
+   317.8,
+   27.0
+  ],
+  "axis": [
+   1.0,
+   0.0
+  ],
+  "zmin_all": -5.7,
+  "mid_zmin": 0.2,
+  "ends": [
+   {
+    "end": "A",
+    "centre": [
+     317.62,
+     23.12
+    ],
+    "outward": [
+     1.0,
+     0.0
+    ],
+    "width_m": 7.5,
+    "deck_z": 0.14,
+    "road_z": 0.08,
+    "step_m": 0.06,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.0,
+    "abut_zmin": -5.7
+   },
+   {
+    "end": "B",
+    "centre": [
+     256.12,
+     23.12
+    ],
+    "outward": [
+     -1.0,
+     -0.0
+    ],
+    "width_m": 7.5,
+    "deck_z": 0.14,
+    "road_z": 0.08,
+    "step_m": 0.06,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.005,
+    "abut_zmin": -5.7
+   }
+  ]
+ },
+ {
+  "bridge": 5,
+  "name": "04 Bridges | 05",
+  "bbox": [
+   202.8,
+   -216.0,
+   214.0,
+   -182.0
+  ],
+  "axis": [
+   0.0,
+   -1.0
+  ],
+  "zmin_all": -5.7,
+  "mid_zmin": -0.47,
+  "ends": [
+   {
+    "end": "A",
+    "centre": [
+     208.38,
+     -215.88
+    ],
+    "outward": [
+     0.0,
+     -1.0
+    ],
+    "width_m": 11.0,
+    "deck_z": 0.553,
+    "road_z": 0.54,
+    "step_m": 0.013,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.46,
+    "abut_zmin": -5.7
+   },
+   {
+    "end": "B",
+    "centre": [
+     208.38,
+     -182.12
+    ],
+    "outward": [
+     -0.0,
+     1.0
+    ],
+    "width_m": 11.0,
+    "deck_z": 0.567,
+    "road_z": 0.54,
+    "step_m": 0.027,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.46,
+    "abut_zmin": -5.7
+   }
+  ]
+ },
+ {
+  "bridge": 6,
+  "name": "04 Bridges | 06",
+  "bbox": [
+   52.2,
+   -309.2,
+   62.0,
+   -253.0
+  ],
+  "axis": [
+   0.0,
+   -1.0
+  ],
+  "zmin_all": -5.7,
+  "mid_zmin": 0.5,
+  "ends": [
+   {
+    "end": "A",
+    "centre": [
+     57.12,
+     -309.12
+    ],
+    "outward": [
+     0.0,
+     -1.0
+    ],
+    "width_m": 9.5,
+    "deck_z": 0.12,
+    "road_z": 0.134,
+    "step_m": -0.014,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.04,
+    "abut_zmin": -1.55
+   },
+   {
+    "end": "B",
+    "centre": [
+     57.12,
+     -253.12
+    ],
+    "outward": [
+     -0.0,
+     1.0
+    ],
+    "width_m": 9.5,
+    "deck_z": 0.133,
+    "road_z": 0.137,
+    "step_m": -0.004,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.04,
+    "abut_zmin": -1.55
+   }
+  ]
+ },
+ {
+  "bridge": 7,
+  "name": "04 Bridges | 07",
+  "bbox": [
+   -66.0,
+   -304.2,
+   -56.5,
+   -248.0
+  ],
+  "axis": [
+   0.0,
+   -1.0
+  ],
+  "zmin_all": -5.7,
+  "mid_zmin": 0.51,
+  "ends": [
+   {
+    "end": "A",
+    "centre": [
+     -61.25,
+     -304.12
+    ],
+    "outward": [
+     0.0,
+     -1.0
+    ],
+    "width_m": 9.25,
+    "deck_z": 0.12,
+    "road_z": 0.134,
+    "step_m": -0.014,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.04,
+    "abut_zmin": -1.55
+   },
+   {
+    "end": "B",
+    "centre": [
+     -61.25,
+     -248.12
+    ],
+    "outward": [
+     -0.0,
+     1.0
+    ],
+    "width_m": 9.25,
+    "deck_z": 0.133,
+    "road_z": 0.137,
+    "step_m": -0.004,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.04,
+    "abut_zmin": -1.55
+   }
+  ]
+ },
+ {
+  "bridge": 8,
+  "name": "04 Bridges | 08",
+  "bbox": [
+   -193.0,
+   -230.2,
+   -183.5,
+   -191.5
+  ],
+  "axis": [
+   0.0,
+   -1.0
+  ],
+  "zmin_all": -5.7,
+  "mid_zmin": -5.7,
+  "ends": [
+   {
+    "end": "A",
+    "centre": [
+     -188.25,
+     -230.12
+    ],
+    "outward": [
+     0.0,
+     -1.0
+    ],
+    "width_m": 9.25,
+    "deck_z": 0.14,
+    "road_z": 0.1,
+    "step_m": 0.04,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.04,
+    "abut_zmin": -5.7
+   },
+   {
+    "end": "B",
+    "centre": [
+     -188.25,
+     -191.62
+    ],
+    "outward": [
+     -0.0,
+     1.0
+    ],
+    "width_m": 9.25,
+    "deck_z": 0.14,
+    "road_z": 0.1,
+    "step_m": 0.04,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.04,
+    "abut_zmin": -5.7
+   }
+  ]
+ },
+ {
+  "bridge": 9,
+  "name": "04 Bridges | 09",
+  "bbox": [
+   -290.8,
+   -120.0,
+   -200.8,
+   -113.5
+  ],
+  "axis": [
+   1.0,
+   0.0
+  ],
+  "zmin_all": -5.7,
+  "mid_zmin": 0.13,
+  "ends": [
+   {
+    "end": "A",
+    "centre": [
+     -200.88,
+     -116.75
+    ],
+    "outward": [
+     1.0,
+     0.0
+    ],
+    "width_m": 5.25,
+    "deck_z": 0.14,
+    "road_z": 0.1,
+    "step_m": 0.04,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.04,
+    "abut_zmin": -5.7
+   },
+   {
+    "end": "B",
+    "centre": [
+     -290.62,
+     -116.75
+    ],
+    "outward": [
+     -1.0,
+     -0.0
+    ],
+    "width_m": 5.25,
+    "deck_z": 0.14,
+    "road_z": 0.1,
+    "step_m": 0.04,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.04,
+    "abut_zmin": -5.7
+   }
+  ]
+ },
+ {
+  "bridge": 10,
+  "name": "04 Bridges | 10",
+  "bbox": [
+   -296.8,
+   52.8,
+   -229.2,
+   59.8
+  ],
+  "axis": [
+   1.0,
+   0.0
+  ],
+  "zmin_all": -5.7,
+  "mid_zmin": 0.2,
+  "ends": [
+   {
+    "end": "A",
+    "centre": [
+     -229.38,
+     56.25
+    ],
+    "outward": [
+     1.0,
+     0.0
+    ],
+    "width_m": 6.75,
+    "deck_z": 0.14,
+    "road_z": 0.13,
+    "step_m": 0.01,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.04,
+    "abut_zmin": -5.7
+   },
+   {
+    "end": "B",
+    "centre": [
+     -296.62,
+     56.25
+    ],
+    "outward": [
+     -1.0,
+     -0.0
+    ],
+    "width_m": 6.75,
+    "deck_z": 0.14,
+    "road_z": 0.1,
+    "step_m": 0.04,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.04,
+    "abut_zmin": -5.7
+   }
+  ]
+ },
+ {
+  "bridge": 11,
+  "name": "04 Bridges | 11",
+  "bbox": [
+   -245.5,
+   139.0,
+   -179.5,
+   143.5
+  ],
+  "axis": [
+   1.0,
+   0.0
+  ],
+  "zmin_all": -5.7,
+  "mid_zmin": 0.2,
+  "ends": [
+   {
+    "end": "A",
+    "centre": [
+     -179.62,
+     141.25
+    ],
+    "outward": [
+     1.0,
+     0.0
+    ],
+    "width_m": 4.25,
+    "deck_z": 0.14,
+    "road_z": 0.09,
+    "step_m": 0.05,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.0,
+    "abut_zmin": -5.7
+   },
+   {
+    "end": "B",
+    "centre": [
+     -245.38,
+     141.25
+    ],
+    "outward": [
+     -1.0,
+     -0.0
+    ],
+    "width_m": 4.25,
+    "deck_z": 0.14,
+    "road_z": 0.12,
+    "step_m": 0.02,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": -1.06,
+    "abut_zmin": -5.7
+   }
+  ]
+ },
+ {
+  "bridge": 12,
+  "name": "04 Bridges | 12",
+  "bbox": [
+   -175.8,
+   229.0,
+   -124.2,
+   235.2
+  ],
+  "axis": [
+   1.0,
+   0.0
+  ],
+  "zmin_all": -5.7,
+  "mid_zmin": 0.2,
+  "ends": [
+   {
+    "end": "A",
+    "centre": [
+     -124.38,
+     232.12
+    ],
+    "outward": [
+     1.0,
+     0.0
+    ],
+    "width_m": 6.0,
+    "deck_z": 0.14,
+    "road_z": 0.087,
+    "step_m": 0.053,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.037,
+    "abut_zmin": -5.7
+   },
+   {
+    "end": "B",
+    "centre": [
+     -175.62,
+     232.12
+    ],
+    "outward": [
+     -1.0,
+     -0.0
+    ],
+    "width_m": 6.0,
+    "deck_z": 0.14,
+    "road_z": 0.144,
+    "step_m": -0.004,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.03,
+    "abut_zmin": -5.7
+   }
+  ]
+ },
+ {
+  "bridge": 13,
+  "name": "04 Bridges | 13",
+  "bbox": [
+   355.2,
+   48.2,
+   364.2,
+   131.2
+  ],
+  "axis": [
+   0.0,
+   -1.0
+  ],
+  "zmin_all": -5.7,
+  "mid_zmin": 0.35,
+  "ends": [
+   {
+    "end": "A",
+    "centre": [
+     359.75,
+     48.38
+    ],
+    "outward": [
+     0.0,
+     -1.0
+    ],
+    "width_m": 8.75,
+    "deck_z": 0.1,
+    "road_z": 0.121,
+    "step_m": -0.021,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.02,
+    "abut_zmin": -1.8
+   },
+   {
+    "end": "B",
+    "centre": [
+     359.75,
+     131.12
+    ],
+    "outward": [
+     -0.0,
+     1.0
+    ],
+    "width_m": 8.75,
+    "deck_z": 0.1,
+    "road_z": 0.117,
+    "step_m": -0.017,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.023,
+    "abut_zmin": -1.8
+   }
+  ]
+ },
+ {
+  "bridge": 14,
+  "name": "04 Bridges | 14",
+  "bbox": [
+   -302.8,
+   -116.2,
+   -299.0,
+   -88.0
+  ],
+  "axis": [
+   0.0,
+   -1.0
+  ],
+  "zmin_all": -5.7,
+  "mid_zmin": -5.7,
+  "ends": [
+   {
+    "end": "A",
+    "centre": [
+     -300.88,
+     -116.12
+    ],
+    "outward": [
+     0.0,
+     -1.0
+    ],
+    "width_m": 3.5,
+    "deck_z": 0.1,
+    "road_z": 0.104,
+    "step_m": -0.004,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": -0.003,
+    "abut_zmin": -1.58
+   },
+   {
+    "end": "B",
+    "centre": [
+     -300.88,
+     -88.12
+    ],
+    "outward": [
+     -0.0,
+     1.0
+    ],
+    "width_m": 3.5,
+    "deck_z": 0.1,
+    "road_z": 0.1,
+    "step_m": 0.0,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": -0.49,
+    "abut_zmin": -1.58
+   }
+  ]
+ },
+ {
+  "bridge": 15,
+  "name": "04 Bridges | 15",
+  "bbox": [
+   -131.2,
+   271.8,
+   -107.8,
+   280.5
+  ],
+  "axis": [
+   -0.999,
+   -0.036
+  ],
+  "zmin_all": -3.33,
+  "mid_zmin": -1.9,
+  "ends": [
+   {
+    "end": "A",
+    "centre": [
+     -131.12,
+     275.62
+    ],
+    "outward": [
+     -0.999,
+     -0.036
+    ],
+    "width_m": 7.51,
+    "deck_z": -1.65,
+    "road_z": -1.646,
+    "step_m": -0.004,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": -1.661,
+    "abut_zmin": -3.33
+   },
+   {
+    "end": "B",
+    "centre": [
+     -107.88,
+     276.63
+    ],
+    "outward": [
+     0.999,
+     0.036
+    ],
+    "width_m": 7.51,
+    "deck_z": -1.65,
+    "road_z": -1.646,
+    "step_m": -0.004,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": -1.767,
+    "abut_zmin": -3.33
+   }
+  ]
+ },
+ {
+  "bridge": 16,
+  "name": "04 Bridges | 16",
+  "bbox": [
+   -179.5,
+   387.8,
+   -132.2,
+   406.5
+  ],
+  "axis": [
+   0.946,
+   -0.323
+  ],
+  "zmin_all": -4.81,
+  "mid_zmin": 0.5,
+  "ends": [
+   {
+    "end": "A",
+    "centre": [
+     -132.85,
+     389.91
+    ],
+    "outward": [
+     0.946,
+     -0.323
+    ],
+    "width_m": 4.51,
+    "deck_z": 0.1,
+    "road_z": 0.1,
+    "step_m": 0.0,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.03,
+    "abut_zmin": -4.81
+   },
+   {
+    "end": "B",
+    "centre": [
+     -179.06,
+     405.11
+    ],
+    "outward": [
+     -0.946,
+     0.323
+    ],
+    "width_m": 2.84,
+    "deck_z": 0.1,
+    "road_z": 0.097,
+    "step_m": 0.003,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": -0.01,
+    "abut_zmin": -4.81
+   }
+  ]
+ },
+ {
+  "bridge": 17,
+  "name": "04 Bridges | 17",
+  "bbox": [
+   -136.5,
+   470.5,
+   -65.5,
+   484.0
+  ],
+  "axis": [
+   0.996,
+   -0.087
+  ],
+  "zmin_all": -5.7,
+  "mid_zmin": -5.7,
+  "ends": [
+   {
+    "end": "A",
+    "centre": [
+     -65.81,
+     474.23
+    ],
+    "outward": [
+     0.996,
+     -0.087
+    ],
+    "width_m": 7.29,
+    "deck_z": 0.1,
+    "road_z": 0.1,
+    "step_m": 0.0,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.03,
+    "abut_zmin": -1.8
+   },
+   {
+    "end": "B",
+    "centre": [
+     -136.19,
+     480.27
+    ],
+    "outward": [
+     -0.996,
+     0.087
+    ],
+    "width_m": 7.29,
+    "deck_z": 0.1,
+    "road_z": 0.107,
+    "step_m": -0.007,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.022,
+    "abut_zmin": -1.8
+   }
+  ]
+ },
+ {
+  "bridge": 18,
+  "name": "04 Bridges | 18",
+  "bbox": [
+   -480.8,
+   363.5,
+   -462.0,
+   405.8
+  ],
+  "axis": [
+   0.006,
+   -1.0
+  ],
+  "zmin_all": -5.7,
+  "mid_zmin": -0.39,
+  "ends": [
+   {
+    "end": "A",
+    "centre": [
+     -471.25,
+     363.57
+    ],
+    "outward": [
+     0.006,
+     -1.0
+    ],
+    "width_m": 18.25,
+    "deck_z": 0.12,
+    "road_z": 0.12,
+    "step_m": 0.0,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.04,
+    "abut_zmin": -2.11
+   },
+   {
+    "end": "B",
+    "centre": [
+     -471.38,
+     405.68
+    ],
+    "outward": [
+     -0.006,
+     1.0
+    ],
+    "width_m": 18.5,
+    "deck_z": 0.12,
+    "road_z": 0.12,
+    "step_m": 0.0,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.037,
+    "abut_zmin": -2.11
+   }
+  ]
+ },
+ {
+  "bridge": 19,
+  "name": "04 Bridges | 19",
+  "bbox": [
+   -453.5,
+   362.8,
+   -445.8,
+   406.8
+  ],
+  "axis": [
+   -0.031,
+   -1.0
+  ],
+  "zmin_all": -5.7,
+  "mid_zmin": -0.11,
+  "ends": [
+   {
+    "end": "A",
+    "centre": [
+     -449.76,
+     362.76
+    ],
+    "outward": [
+     -0.031,
+     -1.0
+    ],
+    "width_m": 7.25,
+    "deck_z": 0.1,
+    "road_z": 0.1,
+    "step_m": 0.0,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.03,
+    "abut_zmin": -1.8
+   },
+   {
+    "end": "B",
+    "centre": [
+     -449.49,
+     406.73
+    ],
+    "outward": [
+     0.031,
+     1.0
+    ],
+    "width_m": 7.25,
+    "deck_z": 0.1,
+    "road_z": 0.1,
+    "step_m": 0.0,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.034,
+    "abut_zmin": -1.8
+   }
+  ]
+ },
+ {
+  "bridge": 20,
+  "name": "04 Bridges | 20",
+  "bbox": [
+   -241.0,
+   324.8,
+   -229.5,
+   408.8
+  ],
+  "axis": [
+   -0.092,
+   -0.996
+  ],
+  "zmin_all": -5.7,
+  "mid_zmin": 0.99,
+  "ends": [
+   {
+    "end": "A",
+    "centre": [
+     -238.28,
+     324.68
+    ],
+    "outward": [
+     -0.092,
+     -0.996
+    ],
+    "width_m": 5.25,
+    "deck_z": 0.1,
+    "road_z": 0.1,
+    "step_m": 0.0,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.03,
+    "abut_zmin": -1.8
+   },
+   {
+    "end": "B",
+    "centre": [
+     -232.73,
+     408.64
+    ],
+    "outward": [
+     0.092,
+     0.996
+    ],
+    "width_m": 6.27,
+    "deck_z": 0.1,
+    "road_z": 0.1,
+    "step_m": 0.0,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.03,
+    "abut_zmin": -1.8
+   }
+  ]
+ },
+ {
+  "bridge": 21,
+  "name": "04 Bridges | 21",
+  "bbox": [
+   -117.8,
+   491.0,
+   -52.8,
+   513.5
+  ],
+  "axis": [
+   0.998,
+   -0.066
+  ],
+  "zmin_all": -5.7,
+  "mid_zmin": -0.25,
+  "ends": [
+   {
+    "end": "A",
+    "centre": [
+     -53.35,
+     499.86
+    ],
+    "outward": [
+     0.998,
+     -0.066
+    ],
+    "width_m": 17.56,
+    "deck_z": 0.12,
+    "road_z": 0.12,
+    "step_m": 0.0,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.04,
+    "abut_zmin": -2.11
+   },
+   {
+    "end": "B",
+    "centre": [
+     -117.15,
+     504.52
+    ],
+    "outward": [
+     -0.998,
+     0.066
+    ],
+    "width_m": 17.81,
+    "deck_z": 0.12,
+    "road_z": 0.12,
+    "step_m": 0.0,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.03,
+    "abut_zmin": -2.11
+   }
+  ]
+ },
+ {
+  "bridge": 22,
+  "name": "04 Bridges | 22",
+  "bbox": [
+   469.2,
+   17.2,
+   483.8,
+   81.2
+  ],
+  "axis": [
+   -0.115,
+   -0.993
+  ],
+  "zmin_all": -5.7,
+  "mid_zmin": -0.1,
+  "ends": [
+   {
+    "end": "A",
+    "centre": [
+     474.34,
+     17.47
+    ],
+    "outward": [
+     -0.115,
+     -0.993
+    ],
+    "width_m": 4.56,
+    "deck_z": 0.1,
+    "road_z": 0.1,
+    "step_m": 0.0,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.03,
+    "abut_zmin": -1.8
+   },
+   {
+    "end": "B",
+    "centre": [
+     481.41,
+     81.32
+    ],
+    "outward": [
+     0.115,
+     0.993
+    ],
+    "width_m": 4.0,
+    "deck_z": 0.1,
+    "road_z": 0.1,
+    "step_m": 0.0,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.03,
+    "abut_zmin": -1.8
+   }
+  ]
+ },
+ {
+  "bridge": 23,
+  "name": "04 Bridges | 23",
+  "bbox": [
+   495.5,
+   25.0,
+   520.2,
+   65.8
+  ],
+  "axis": [
+   0.006,
+   -1.0
+  ],
+  "zmin_all": -5.7,
+  "mid_zmin": -0.4,
+  "ends": [
+   {
+    "end": "A",
+    "centre": [
+     507.88,
+     25.05
+    ],
+    "outward": [
+     0.006,
+     -1.0
+    ],
+    "width_m": 24.5,
+    "deck_z": 0.12,
+    "road_z": 0.12,
+    "step_m": 0.0,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.033,
+    "abut_zmin": -2.11
+   },
+   {
+    "end": "B",
+    "centre": [
+     507.75,
+     65.7
+    ],
+    "outward": [
+     -0.006,
+     1.0
+    ],
+    "width_m": 24.25,
+    "deck_z": 0.12,
+    "road_z": 0.12,
+    "step_m": 0.0,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.04,
+    "abut_zmin": -2.11
+   }
+  ]
+ },
+ {
+  "bridge": 24,
+  "name": "04 Bridges | 24",
+  "bbox": [
+   167.2,
+   -246.8,
+   203.2,
+   -235.5
+  ],
+  "axis": [
+   0.957,
+   -0.289
+  ],
+  "zmin_all": -5.7,
+  "mid_zmin": -0.39,
+  "ends": [
+   {
+    "end": "A",
+    "centre": [
+     203.17,
+     -246.47
+    ],
+    "outward": [
+     0.957,
+     -0.289
+    ],
+    "width_m": 0.48,
+    "deck_z": 0.652,
+    "road_z": 0.639,
+    "step_m": 0.013,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 0.68,
+    "terrain_z": 0.419,
+    "abut_zmin": -5.7
+   },
+   {
+    "end": "B",
+    "centre": [
+     167.33,
+     -235.78
+    ],
+    "outward": [
+     -0.957,
+     0.289
+    ],
+    "width_m": 0.48,
+    "deck_z": 0.652,
+    "road_z": 0.639,
+    "step_m": 0.013,
+    "road_gap_m": 0.25,
+    "end_face_road_cov": 1.0,
+    "terrain_z": 0.44,
+    "abut_zmin": -5.7
+   }
+  ]
+ }
+]

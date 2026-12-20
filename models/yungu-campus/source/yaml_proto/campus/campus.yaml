@@ -1,0 +1,145 @@
+name: Westlake University Yungu Campus
+units: meters
+objects:
+  - id: 01-water-design-pool-and-revetments
+    file: objects/01-water-design-pool-and-revetments.yaml
+  - id: 02-terrain
+    file: objects/02-terrain.yaml
+  - id: 03-library-north-seats-and-island-promenade
+    file: objects/03-library-north-seats-and-island-promenade.yaml
+  - id: 03-science-waterside-terraces
+    file: objects/03-science-waterside-terraces.yaml
+  - id: 03-south-reflecting-pool-and-square
+    file: objects/03-south-reflecting-pool-and-square.yaml
+  - id: 03-street-markings
+    file: objects/03-street-markings.yaml
+  - id: 03-streets-and-paths
+    file: objects/03-streets-and-paths.yaml
+  - id: 04-bridges-01
+    file: objects/04-bridges-01.yaml
+  - id: 04-bridges-02
+    file: objects/04-bridges-02.yaml
+  - id: 04-bridges-03
+    file: objects/04-bridges-03.yaml
+  - id: 04-bridges-04
+    file: objects/04-bridges-04.yaml
+  - id: 04-bridges-05
+    file: objects/04-bridges-05.yaml
+  - id: 04-bridges-06
+    file: objects/04-bridges-06.yaml
+  - id: 04-bridges-07
+    file: objects/04-bridges-07.yaml
+  - id: 04-bridges-08
+    file: objects/04-bridges-08.yaml
+  - id: 04-bridges-09
+    file: objects/04-bridges-09.yaml
+  - id: 04-bridges-10
+    file: objects/04-bridges-10.yaml
+  - id: 04-bridges-11
+    file: objects/04-bridges-11.yaml
+  - id: 04-bridges-12
+    file: objects/04-bridges-12.yaml
+  - id: 04-bridges-13
+    file: objects/04-bridges-13.yaml
+  - id: 04-bridges-14
+    file: objects/04-bridges-14.yaml
+  - id: 04-bridges-15
+    file: objects/04-bridges-15.yaml
+  - id: 04-bridges-16
+    file: objects/04-bridges-16.yaml
+  - id: 04-bridges-17
+    file: objects/04-bridges-17.yaml
+  - id: 04-bridges-18
+    file: objects/04-bridges-18.yaml
+  - id: 04-bridges-19
+    file: objects/04-bridges-19.yaml
+  - id: 04-bridges-20
+    file: objects/04-bridges-20.yaml
+  - id: 04-bridges-21
+    file: objects/04-bridges-21.yaml
+  - id: 04-bridges-22
+    file: objects/04-bridges-22.yaml
+  - id: 04-bridges-23
+    file: objects/04-bridges-23.yaml
+  - id: 04-bridges-24
+    file: objects/04-bridges-24.yaml
+  - id: 10-e1-medicine
+    file: objects/10-e1-medicine.yaml
+  - id: 10-e1-medicine-plinth
+    file: objects/10-e1-medicine-plinth.yaml
+  - id: 10-e1-medicine-roof-details
+    file: objects/10-e1-medicine-roof-details.yaml
+  - id: 10-e2-life-sciences
+    file: objects/10-e2-life-sciences.yaml
+  - id: 10-e2-life-sciences-plinth
+    file: objects/10-e2-life-sciences-plinth.yaml
+  - id: 10-e2-life-sciences-roof-details
+    file: objects/10-e2-life-sciences-roof-details.yaml
+  - id: 10-e3-science
+    file: objects/10-e3-science.yaml
+  - id: 10-e3-science-plinth
+    file: objects/10-e3-science-plinth.yaml
+  - id: 10-e3-science-roof-details
+    file: objects/10-e3-science-roof-details.yaml
+  - id: 10-e4-engineering
+    file: objects/10-e4-engineering.yaml
+  - id: 10-e4-engineering-plinth
+    file: objects/10-e4-engineering-plinth.yaml
+  - id: 10-e4-engineering-roof-details
+    file: objects/10-e4-engineering-roof-details.yaml
+  - id: 11-academic-loop-terraces
+    file: objects/11-academic-loop-terraces.yaml
+  - id: 12-academic-hall
+    file: objects/12-academic-hall.yaml
+  - id: 12-academic-hall-entrance-reveals-and-roof
+    file: objects/12-academic-hall-entrance-reveals-and-roof.yaml
+  - id: 13-library
+    file: objects/13-library.yaml
+  - id: 14-pen-tower-108-m
+    file: objects/14-pen-tower-108-m.yaml
+  - id: 15-research-and-teaching-centres
+    file: objects/15-research-and-teaching-centres.yaml
+  - id: 16-administration
+    file: objects/16-administration.yaml
+  - id: 16-student-service
+    file: objects/16-student-service.yaml
+  - id: 17-south-portal-and-plaza
+    file: objects/17-south-portal-and-plaza.yaml
+  - id: 17-south-entrance-stone
+    file: objects/17-south-entrance-stone.yaml
+  - id: 18-conference-centre
+    file: objects/18-conference-centre.yaml
+  - id: 18-conference-centre-plinth
+    file: objects/18-conference-centre-plinth.yaml
+  - id: 20-ne-colleges
+    file: objects/20-ne-colleges.yaml
+  - id: 21-north-colleges
+    file: objects/21-north-colleges.yaml
+  - id: 22-north-gate
+    file: objects/22-north-gate.yaml
+  - id: 23-nw-housing
+    file: objects/23-nw-housing.yaml
+  - id: 24-west-residences
+    file: objects/24-west-residences.yaml
+  - id: 25-west-apartments
+    file: objects/25-west-apartments.yaml
+  - id: 26-west-court
+    file: objects/26-west-court.yaml
+  - id: 27-dining-halls
+    file: objects/27-dining-halls.yaml
+  - id: 28-east-annex
+    file: objects/28-east-annex.yaml
+  - id: 30-stadium
+    file: objects/30-stadium.yaml
+  - id: 31-track-and-sports-courts
+    file: objects/31-track-and-sports-courts.yaml
+  - id: 32-lights-and-street-furniture
+    file: objects/32-lights-and-street-furniture.yaml
+  - id: 90-context-neighbourhoods
+    file: objects/90-context-neighbourhoods.yaml
+  - id: 90-context-skyline
+    file: objects/90-context-skyline.yaml
+  - id: 90-context-suburb
+    file: objects/90-context-suburb.yaml
+  - id: 91-context-ridges
+    file: objects/91-context-ridges.yaml

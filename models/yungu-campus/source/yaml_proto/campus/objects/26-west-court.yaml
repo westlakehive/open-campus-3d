@@ -1,0 +1,10 @@
+id: 26-west-court
+name: "26 West court"
+collection: "06 生活区"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["copper", "glass", "roof", "silver", "steel", "stone"]
+parts:
+  - kind: mesh
+    file: parts/26-west-court.npz
+    vertices: 6008
+    faces: 9012

@@ -1,0 +1,478 @@
+{
+ "meta": {
+  "blend": "fix_iter18/final_all_fixes_iter18.blend",
+  "sha256": "8F176BB8C120838DD557EA435FC1C3114D3689982003EDE527C03902DD41F13D",
+  "snapshot": "635450CFBE28712EFD8B0CB236B5767450703AE9DC45A470D1560F905009D4BA",
+  "snapshot_unchanged": true,
+  "date": "2026-12-19"
+ },
+ "items": [
+  {
+   "id": "Z01",
+   "priority": "P1",
+   "visible": true,
+   "confidence": "高",
+   "object": "01 Water 水面（M02 −174,−234 与 M08 −231,−151）1 m 水格锯齿 X06",
+   "pos": {
+    "blend": [
+     -231.0,
+     -151.0
+    ]
+   },
+   "what": "M02 盒内水 129.2 m²、水边周长 107.2 m、行/列边阶跃 108+268（≈3.5 次/m）；M08 盒内 212.7 m²、周长 100.8 m、阶跃 218+82；眼平可见方格锯齿水边（m08_water_eyelevel.png）",
+   "ref": "附图7 驳岸平滑岸线；esri z19；照片 18_水环",
+   "fix": "重建水面多边形：取目标水域=地形 <−3.05 区 ∪ 现水格外沿；把 03 道路/铺装掩膜外扩 0.5 m 后相减；边界按 2–4 m 一段直线简化（或沿路缘/岸线走 6–12 个折点）后重新三角化，z 恒 −3.20；可与既有 01 Water 水面并面（避免重叠面）。兼容性：石板底 M02 −1.59 / M08 −2.75 均高于 −3.20，角柱 0.4 m 落在水边外侧，路 −0.76..−2.25 高于水面 → 不冲突；水边不再需要 0.5 m 缓冲的方格退让，只需 0.05–0.1 m 贴合路缘/石板边。",
+   "evidence": [
+    "overlays/plan_m02_watercells.png",
+    "overlays/plan_m08_watercells.png",
+    "overlays/m08_water_eyelevel.png",
+    "overlays/m02_water_eyelevel.png"
+   ]
+  },
+  {
+   "id": "Z02",
+   "priority": "P2",
+   "visible": false,
+   "confidence": "中",
+   "object": "03 铺装 / 其余阶跃簇（疑似台阶/看台边，非平坦路面皱褶）",
+   "pos": {
+    "blend": [
+     -206.0,
+     -158.0
+    ]
+   },
+   "what": "0.25 m z-top |Δz|>0.09 共 20,903 格 / 1,306.4 m²（与上一轮 20,896 基本一致）；非 Y03 的簇：0.5 m 剖面 max |Δz|：(−438,−90) 0.436（y 向，−1.65→0.31 的坡/阶）、(−438,−88) x 向 0.317 边缘跌、 (506,−258) 0.903、 (478,−290) 0.504、(−206,−158) 0.57；全部呈“连续等距台阶/看台边”形态",
+   "ref": "附图4/照片（台阶、看台、护岸）",
+   "fix": "按附图4/照片确认四处为设计台阶后接受；若其中任一处不是台阶（如 (−206,−158)），把该处按路面顺坡处理",
+   "evidence": [
+    "data/iter20_checks.json cluster_profiles",
+    "data/road_folds.json steps"
+   ]
+  },
+  {
+   "id": "Z03",
+   "priority": "info",
+   "visible": false,
+   "confidence": "高",
+   "object": "桥头 2 m 引道带（24 桥 × 2 端，0.25 m 步距）",
+   "pos": {
+    "blend": [
+     -301.0,
+     -88.0
+    ]
+   },
+   "what": "仅 b14 A（max |Δz| 0.183/0.25 m，均坡 31%）与 b11 A（0.16，36.6%）超 0.1 —— 即 iter6 step03/step02 的台阶（设计）；其余 ≤0.037（b15 B 0.037、b24 端 ≤0.02、其余 <0.025）",
+   "ref": "iter6 step02/03 台阶",
+   "fix": "—",
+   "evidence": [
+    "data/iter20_checks.json approach_bands"
+   ]
+  },
+  {
+   "id": "Z04",
+   "priority": "info",
+   "visible": false,
+   "confidence": "高",
+   "object": "沿河步道/亲水平台 连通与断面",
+   "pos": {
+    "blend": [
+     -2.6,
+     -411.5
+    ]
+   },
+   "what": "Library promenade 3 块（2036.4/1258.1/321.8 m²）、Science terraces 2 块（1733.2/1150.5）、South 4 块（322.5 + 3×2.2 m² 小三角）；无 <2 m² 孤立块（South 的 3 个 2.2 m² 为池边角料）；纵断面无“中间凸两边凹”新发现（iter14 走查结论保持）",
+   "ref": "附图7/照片",
+   "fix": "—",
+   "evidence": [
+    "data/iter20_checks.json components_*"
+   ]
+  },
+  {
+   "id": "Z05",
+   "priority": "P2",
+   "visible": false,
+   "confidence": "中",
+   "object": "建筑近景（照片 vs 模型，05/06/07 组）",
+   "pos": {
+    "blend": [
+     -156.8,
+     -283.4
+    ]
+   },
+   "what": "大件已到位：C17 学生食堂挑檐/柱列/格栅/台阶（iter6-7）、H5 退台（iter7）、G2/G1/F16/F17 玻璃带+雨棚（iter7）；其余差异为体块模型的立面风格化（窗带/百叶/门厅细部），非大件缺失",
+   "ref": "westlake_ref/yungu/05_行政楼、07_学生食堂、08_体育中心、09_学生活动中心、10_本科生书院、17_校园主入口",
+   "fix": "建议不再追（收益低）；若要，仅补南入口/行政楼门厅雨棚",
+   "evidence": [
+    "audit_iter6/overlays/render_c17_canteen.png",
+    "audit_iter7/overlays/after_c17.png",
+    "audit_iter7/overlays/after_h5.png"
+   ]
+  },
+  {
+   "id": "Z06",
+   "priority": "info",
+   "visible": false,
+   "confidence": "高",
+   "object": "桥 15 西端 / 桥 24 东引道 / 其余 23 桥（iter18 后复核）",
+   "pos": {
+    "blend": [
+     -129.4,
+     273.9
+    ]
+   },
+   "what": "b15 西端：桥面带地形 zmax −1.64（桥面 −1.65，+0.01）、>−1.70 顶点 10 个 → 仍 ≤0.01 m；b24 东引道 asphalt 0.5 m 分箱 0.386→0.08 基本单调（206 处 +6 mm）；无其它桥地形高于桥面；桥台埋深为设计；24 桥仅 b24 A cov 0.68（斜交口径）",
+   "ref": "iter18/19 复核",
+   "fix": "—",
+   "evidence": [
+    "audit_iter19/overlays/b15_west_after.png",
+    "audit_iter19/overlays/b24_east_after.png"
+   ]
+  }
+ ],
+ "checks": {
+  "approach_bands": [
+   {
+    "bridge": 14,
+    "end": "A",
+    "n": 8,
+    "max_dz_0p25": 0.183,
+    "mean_slope_pct": 31.4,
+    "first": 0.1,
+    "last": -0.45
+   },
+   {
+    "bridge": 11,
+    "end": "A",
+    "n": 8,
+    "max_dz_0p25": 0.16,
+    "mean_slope_pct": 36.6,
+    "first": 0.12,
+    "last": -0.52
+   },
+   {
+    "bridge": 15,
+    "end": "B",
+    "n": 8,
+    "max_dz_0p25": 0.037,
+    "mean_slope_pct": 3.0,
+    "first": -1.64,
+    "last": -1.59
+   },
+   {
+    "bridge": 6,
+    "end": "A",
+    "n": 8,
+    "max_dz_0p25": 0.024,
+    "mean_slope_pct": 1.7,
+    "first": 0.14,
+    "last": 0.11
+   },
+   {
+    "bridge": 7,
+    "end": "B",
+    "n": 8,
+    "max_dz_0p25": 0.024,
+    "mean_slope_pct": 1.4,
+    "first": 0.13,
+    "last": 0.11
+   },
+   {
+    "bridge": 14,
+    "end": "B",
+    "n": 8,
+    "max_dz_0p25": 0.024,
+    "mean_slope_pct": 1.4,
+    "first": 0.1,
+    "last": 0.08
+   },
+   {
+    "bridge": 6,
+    "end": "B",
+    "n": 8,
+    "max_dz_0p25": 0.021,
+    "mean_slope_pct": 1.8,
+    "first": 0.13,
+    "last": 0.1
+   },
+   {
+    "bridge": 7,
+    "end": "A",
+    "n": 8,
+    "max_dz_0p25": 0.02,
+    "mean_slope_pct": 1.4,
+    "first": 0.14,
+    "last": 0.11
+   },
+   {
+    "bridge": 24,
+    "end": "A",
+    "n": 3,
+    "max_dz_0p25": 0.019,
+    "mean_slope_pct": 3.8,
+    "first": 0.65,
+    "last": 0.63
+   },
+   {
+    "bridge": 13,
+    "end": "B",
+    "n": 8,
+    "max_dz_0p25": 0.018,
+    "mean_slope_pct": 1.0,
+    "first": 0.12,
+    "last": 0.1
+   },
+   {
+    "bridge": 16,
+    "end": "A",
+    "n": 8,
+    "max_dz_0p25": 0.017,
+    "mean_slope_pct": 3.2,
+    "first": 0.1,
+    "last": 0.04
+   },
+   {
+    "bridge": 4,
+    "end": "B",
+    "n": 8,
+    "max_dz_0p25": 0.015,
+    "mean_slope_pct": 0.9,
+    "first": 0.11,
+    "last": 0.1
+   }
+  ],
+  "cluster_profiles": {
+   "A_-438_-90": {
+    "max_dz_0p5": 0.436
+   },
+   "B_506_-258": {
+    "max_dz_0p5": 0.903
+   },
+   "C_478_-290": {
+    "max_dz_0p5": 0.504
+   },
+   "D_-206_-158": {
+    "max_dz_0p5": 0.57
+   },
+   "E_-438_-88_x": {
+    "max_dz_0p5": 0.31
+   }
+  },
+  "water_jag": {
+   "M02": {
+    "water_m2_in_box": 129.2,
+    "boundary_cells": 429,
+    "boundary_m": 107.2,
+    "row_edge_transitions": 108,
+    "col_edge_transitions": 268
+   },
+   "M08": {
+    "water_m2_in_box": 212.7,
+    "boundary_cells": 403,
+    "boundary_m": 100.8,
+    "row_edge_transitions": 218,
+    "col_edge_transitions": 82
+   }
+  },
+  "folds_objects": {
+   "03 Library | north seats and island promenade": {
+    "tris": 5460,
+    "down_faces": 84,
+    "sliver_faces": 401,
+    "max_zr": 3.32,
+    "steep_low_nz": 0
+   },
+   "03 Science | waterside terraces": {
+    "tris": 1344,
+    "down_faces": 96,
+    "sliver_faces": 260,
+    "max_zr": 3.31,
+    "steep_low_nz": 0
+   },
+   "03 South | reflecting pool and square": {
+    "tris": 132,
+    "down_faces": 44,
+    "sliver_faces": 64,
+    "max_zr": 0.54,
+    "steep_low_nz": 0
+   },
+   "03 Street markings": {
+    "tris": 3788,
+    "down_faces": 0,
+    "sliver_faces": 513,
+    "max_zr": 0.65,
+    "steep_low_nz": 0
+   },
+   "03 Streets and paths": {
+    "tris": 118210,
+    "down_faces": 30,
+    "sliver_faces": 6582,
+    "max_zr": 2.25,
+    "steep_low_nz": 6
+   }
+  },
+  "folds_top_steps": [
+   {
+    "cell_xy": [
+     -438.0,
+     -90.0
+    ],
+    "px": 159,
+    "m2": 9.9,
+    "max_dz": 0.16
+   },
+   {
+    "cell_xy": [
+     -202.0,
+     -170.0
+    ],
+    "px": 116,
+    "m2": 7.2,
+    "max_dz": 0.8
+   },
+   {
+    "cell_xy": [
+     -286.0,
+     -114.0
+    ],
+    "px": 110,
+    "m2": 6.9,
+    "max_dz": 0.83
+   },
+   {
+    "cell_xy": [
+     -234.0,
+     -162.0
+    ],
+    "px": 109,
+    "m2": 6.8,
+    "max_dz": 0.67
+   },
+   {
+    "cell_xy": [
+     -282.0,
+     -114.0
+    ],
+    "px": 107,
+    "m2": 6.7,
+    "max_dz": 0.93
+   },
+   {
+    "cell_xy": [
+     -278.0,
+     -114.0
+    ],
+    "px": 103,
+    "m2": 6.4,
+    "max_dz": 0.76
+   },
+   {
+    "cell_xy": [
+     498.0,
+     -258.0
+    ],
+    "px": 102,
+    "m2": 6.4,
+    "max_dz": 0.51
+   },
+   {
+    "cell_xy": [
+     514.0,
+     -258.0
+    ],
+    "px": 100,
+    "m2": 6.2,
+    "max_dz": 0.33
+   },
+   {
+    "cell_xy": [
+     -206.0,
+     -158.0
+    ],
+    "px": 97,
+    "m2": 6.1,
+    "max_dz": 0.48
+   },
+   {
+    "cell_xy": [
+     506.0,
+     -258.0
+    ],
+    "px": 98,
+    "m2": 6.1,
+    "max_dz": 0.62
+   }
+  ],
+  "terrain_levels": {
+   "levels_n": 123,
+   "mean_abs": 0.097,
+   "max_abs": 2.767,
+   "gt_0p2": 13,
+   "gt_0p5": 6,
+   "by_role": {
+    "ground": {
+     "n": 93,
+     "mean_abs": 0.004,
+     "max": 0.063
+    },
+    "hall": {
+     "n": 4,
+     "mean_abs": 0.0,
+     "max": 0.0
+    },
+    "bank": {
+     "n": 7,
+     "mean_abs": 0.429,
+     "max": 1.713
+    },
+    "water": {
+     "n": 4,
+     "mean_abs": 0.286,
+     "max": 0.96
+    },
+    "review": {
+     "n": 4,
+     "mean_abs": 0.782,
+     "max": 1.257
+    },
+    "bridge": {
+     "n": 1,
+     "mean_abs": 0.18,
+     "max": 0.18
+    },
+    "approach": {
+     "n": 6,
+     "mean_abs": 0.61,
+     "max": 2.767
+    },
+    "path": {
+     "n": 2,
+     "mean_abs": 0.04,
+     "max": 0.04
+    },
+    "terrace": {
+     "n": 2,
+     "mean_abs": 0.192,
+     "max": 0.233
+    }
+   }
+  },
+  "bridges_out_of_tol": [
+   [
+    24,
+    "A",
+    0.013,
+    0.68
+   ]
+  ]
+ },
+ "closing": {
+  "closed_total_approx": 45,
+  "accepted": 15,
+  "pending": 0,
+  "residual": [
+   "Z01 / X06 1 m 水格锯齿（P1，用户可见，可修）",
+   "Z02 疑似台阶簇（P2 待确认）",
+   "RES 1 个共线三角（bmesh 面积 0）"
+  ]
+ }
+}

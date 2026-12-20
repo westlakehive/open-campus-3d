@@ -1,0 +1,10 @@
+id: 03-street-markings
+name: "03 Street markings"
+collection: "02 道路与广场"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["asphalt", "chalk"]
+parts:
+  - kind: mesh
+    file: parts/03-street-markings.npz
+    vertices: 5085
+    faces: 3788

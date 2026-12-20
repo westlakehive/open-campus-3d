@@ -1,0 +1,63 @@
+{
+ "water_iter20": {
+  "verts": 9444,
+  "tris": 10050,
+  "water_tris": 1620,
+  "water_area_m2": 143764.8,
+  "water_z_min": -3.2,
+  "water_z_max": -3.2,
+  "water_down_faces": 2,
+  "water_zero_area": 0,
+  "obj_zero_area": 0
+ },
+ "water_iter21": {
+  "verts": 8857,
+  "tris": 9771,
+  "water_tris": 1341,
+  "water_area_m2": 144449.3,
+  "water_z_min": -3.2,
+  "water_z_max": -3.2,
+  "water_down_faces": 0,
+  "water_zero_area": 0,
+  "obj_zero_area": 0
+ },
+ "water_area_raster_iter20": 68260.9,
+ "water_area_raster_iter21": 68331.9,
+ "jag": {
+  "M02": {
+   "iter20": {
+    "water_m2": 149.8,
+    "boundary_cells": 484,
+    "row_transitions": 113,
+    "col_transitions": 291
+   },
+   "iter21": {
+    "water_m2": 180.0,
+    "boundary_cells": 431,
+    "row_transitions": 102,
+    "col_transitions": 234
+   }
+  },
+  "M08": {
+   "iter20": {
+    "water_m2": 238.8,
+    "boundary_cells": 430,
+    "row_transitions": 232,
+    "col_transitions": 94
+   },
+   "iter21": {
+    "water_m2": 272.7,
+    "boundary_cells": 397,
+    "row_transitions": 208,
+    "col_transitions": 93
+   }
+  }
+ },
+ "overlaps": {
+  "water_road_m2": 85.6,
+  "water_stone_m2": 11.5,
+  "water_bldg_m2": 0.0
+ },
+ "new_water_m2": 91.6,
+ "lost_water_m2": 20.6
+}

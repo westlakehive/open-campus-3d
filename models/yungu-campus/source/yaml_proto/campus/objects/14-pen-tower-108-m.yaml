@@ -1,0 +1,10 @@
+id: 14-pen-tower-108-m
+name: "14 Pen Tower | 108 m"
+collection: "04 学术区"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["glass", "silver", "steel", "stone", "titan0", "titan1", "titan2", "titan3", "titan4"]
+parts:
+  - kind: mesh
+    file: parts/14-pen-tower-108-m.npz
+    vertices: 16597
+    faces: 13020

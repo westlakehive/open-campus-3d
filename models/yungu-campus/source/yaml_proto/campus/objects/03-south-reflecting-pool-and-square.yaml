@@ -1,0 +1,10 @@
+id: 03-south-reflecting-pool-and-square
+name: "03 South | reflecting pool and square"
+collection: "02 道路与广场"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["bank", "stone", "water"]
+parts:
+  - kind: mesh
+    file: parts/03-south-reflecting-pool-and-square.npz
+    vertices: 87
+    faces: 132

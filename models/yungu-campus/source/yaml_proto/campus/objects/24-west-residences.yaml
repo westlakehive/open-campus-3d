@@ -1,0 +1,10 @@
+id: 24-west-residences
+name: "24 West | residences"
+collection: "06 生活区"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["glass", "roof", "rust", "silver", "steel", "stone"]
+parts:
+  - kind: mesh
+    file: parts/24-west-residences.npz
+    vertices: 7816
+    faces: 11724

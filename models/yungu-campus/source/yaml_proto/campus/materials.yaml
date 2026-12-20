@@ -1,0 +1,146 @@
+materials:
+  "asphalt":
+    color: [0.1683, 0.1981, 0.2195, 1.0000]
+    metallic: 0.0000
+    roughness: 0.4000
+    emission: 0.0000
+  "bank":
+    color: [0.2874, 0.2462, 0.1912, 1.0000]
+    metallic: 0.0000
+    roughness: 0.4000
+    emission: 0.0000
+  "chalk":
+    color: [1.0000, 0.9387, 0.7379, 1.0000]
+    metallic: 0.0000
+    roughness: 0.4000
+    emission: 0.0000
+  "city":
+    color: [0.3140, 0.3968, 0.4342, 1.0000]
+    metallic: 0.0000
+    roughness: 0.4000
+    emission: 0.0000
+  "copper":
+    color: [0.5647, 0.1529, 0.0595, 1.0000]
+    metallic: 0.0000
+    roughness: 0.4000
+    emission: 0.0000
+  "field":
+    color: [0.1559, 0.3185, 0.0742, 1.0000]
+    metallic: 0.0000
+    roughness: 0.4000
+    emission: 0.0000
+  "glass":
+    color: [0.0152, 0.0595, 0.1046, 1.0000]
+    metallic: 0.0000
+    roughness: 0.4000
+    emission: 0.0000
+  "gold":
+    color: [0.8469, 0.4678, 0.1070, 1.0000]
+    metallic: 0.0000
+    roughness: 0.4000
+    emission: 0.0000
+  "grass":
+    color: [0.2831, 0.4735, 0.0976, 1.0000]
+    metallic: 0.0000
+    roughness: 0.4000
+    emission: 0.0000
+  "green":
+    color: [0.3613, 0.4969, 0.0762, 1.0000]
+    metallic: 0.0000
+    roughness: 0.4000
+    emission: 0.0000
+  "lamp":
+    color: [1.0000, 0.9047, 0.5029, 1.0000]
+    metallic: 0.0000
+    roughness: 0.4000
+    emission: 0.0000
+  "mountain":
+    color: [0.0666, 0.1413, 0.1714, 1.0000]
+    metallic: 0.0000
+    roughness: 0.4000
+    emission: 0.0000
+  "oxide":
+    color: [0.6240, 0.0931, 0.0242, 1.0000]
+    metallic: 0.0000
+    roughness: 0.4000
+    emission: 0.0000
+  "paving":
+    color: [0.5457, 0.4851, 0.3864, 1.0000]
+    metallic: 0.0000
+    roughness: 0.4000
+    emission: 0.0000
+  "red":
+    color: [0.4621, 0.0802, 0.0467, 1.0000]
+    metallic: 0.0000
+    roughness: 0.4000
+    emission: 0.0000
+  "roof":
+    color: [0.2195, 0.2831, 0.3140, 1.0000]
+    metallic: 0.0000
+    roughness: 0.4000
+    emission: 0.0000
+  "rust":
+    color: [0.5333, 0.0887, 0.0395, 1.0000]
+    metallic: 0.0000
+    roughness: 0.4000
+    emission: 0.0000
+  "sage":
+    color: [0.1620, 0.2961, 0.0953, 1.0000]
+    metallic: 0.0000
+    roughness: 0.4000
+    emission: 0.0000
+  "silver":
+    color: [0.5583, 0.5972, 0.6308, 1.0000]
+    metallic: 0.0000
+    roughness: 0.4000
+    emission: 0.0000
+  "slate":
+    color: [0.0648, 0.1022, 0.1620, 1.0000]
+    metallic: 0.0000
+    roughness: 0.4000
+    emission: 0.0000
+  "steel":
+    color: [0.0612, 0.0887, 0.1195, 1.0000]
+    metallic: 0.0000
+    roughness: 0.4000
+    emission: 0.0000
+  "stone":
+    color: [0.8632, 0.8070, 0.6939, 1.0000]
+    metallic: 0.0000
+    roughness: 0.4000
+    emission: 0.0000
+  "titan0":
+    color: [0.4851, 0.5395, 0.5711, 1.0000]
+    metallic: 0.0000
+    roughness: 0.4000
+    emission: 0.0000
+  "titan1":
+    color: [0.5711, 0.6105, 0.6308, 1.0000]
+    metallic: 0.0000
+    roughness: 0.4000
+    emission: 0.0000
+  "titan2":
+    color: [0.5210, 0.5711, 0.6240, 1.0000]
+    metallic: 0.0000
+    roughness: 0.4000
+    emission: 0.0000
+  "titan3":
+    color: [0.4179, 0.4735, 0.5333, 1.0000]
+    metallic: 0.0000
+    roughness: 0.4000
+    emission: 0.0000
+  "titan4":
+    color: [0.6240, 0.6376, 0.6308, 1.0000]
+    metallic: 0.0000
+    roughness: 0.4000
+    emission: 0.0000
+  "track":
+    color: [0.0704, 0.3050, 0.2582, 1.0000]
+    metallic: 0.0000
+    roughness: 0.4000
+    emission: 0.0000
+  "water":
+    color: [0.0144, 0.2051, 0.2462, 1.0000]
+    metallic: 0.0000
+    roughness: 0.4000
+    emission: 0.0000

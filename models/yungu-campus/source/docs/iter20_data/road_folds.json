@@ -1,0 +1,885 @@
+{
+ "objects": {
+  "03 Library | north seats and island promenade": {
+   "tris": 5460,
+   "down_faces": 84,
+   "sliver_faces": 401,
+   "max_zr": 3.32,
+   "steep_low_nz": 0
+  },
+  "03 Science | waterside terraces": {
+   "tris": 1344,
+   "down_faces": 96,
+   "sliver_faces": 260,
+   "max_zr": 3.31,
+   "steep_low_nz": 0
+  },
+  "03 South | reflecting pool and square": {
+   "tris": 132,
+   "down_faces": 44,
+   "sliver_faces": 64,
+   "max_zr": 0.54,
+   "steep_low_nz": 0
+  },
+  "03 Street markings": {
+   "tris": 3788,
+   "down_faces": 0,
+   "sliver_faces": 513,
+   "max_zr": 0.65,
+   "steep_low_nz": 0
+  },
+  "03 Streets and paths": {
+   "tris": 118210,
+   "down_faces": 30,
+   "sliver_faces": 6582,
+   "max_zr": 2.25,
+   "steep_low_nz": 6
+  }
+ },
+ "steps": [
+  {
+   "cell_xy": [
+    -438.0,
+    -90.0
+   ],
+   "px": 159,
+   "m2": 9.9,
+   "max_dz": 0.16
+  },
+  {
+   "cell_xy": [
+    -202.0,
+    -170.0
+   ],
+   "px": 116,
+   "m2": 7.2,
+   "max_dz": 0.8
+  },
+  {
+   "cell_xy": [
+    -286.0,
+    -114.0
+   ],
+   "px": 110,
+   "m2": 6.9,
+   "max_dz": 0.83
+  },
+  {
+   "cell_xy": [
+    -234.0,
+    -162.0
+   ],
+   "px": 109,
+   "m2": 6.8,
+   "max_dz": 0.67
+  },
+  {
+   "cell_xy": [
+    -282.0,
+    -114.0
+   ],
+   "px": 107,
+   "m2": 6.7,
+   "max_dz": 0.93
+  },
+  {
+   "cell_xy": [
+    -278.0,
+    -114.0
+   ],
+   "px": 103,
+   "m2": 6.4,
+   "max_dz": 0.76
+  },
+  {
+   "cell_xy": [
+    498.0,
+    -258.0
+   ],
+   "px": 102,
+   "m2": 6.4,
+   "max_dz": 0.51
+  },
+  {
+   "cell_xy": [
+    514.0,
+    -258.0
+   ],
+   "px": 100,
+   "m2": 6.2,
+   "max_dz": 0.33
+  },
+  {
+   "cell_xy": [
+    -206.0,
+    -158.0
+   ],
+   "px": 97,
+   "m2": 6.1,
+   "max_dz": 0.48
+  },
+  {
+   "cell_xy": [
+    506.0,
+    -258.0
+   ],
+   "px": 98,
+   "m2": 6.1,
+   "max_dz": 0.62
+  },
+  {
+   "cell_xy": [
+    -138.0,
+    286.0
+   ],
+   "px": 96,
+   "m2": 6.0,
+   "max_dz": 0.6
+  },
+  {
+   "cell_xy": [
+    -234.0,
+    -166.0
+   ],
+   "px": 96,
+   "m2": 6.0,
+   "max_dz": 0.96
+  },
+  {
+   "cell_xy": [
+    510.0,
+    -282.0
+   ],
+   "px": 96,
+   "m2": 6.0,
+   "max_dz": 0.5
+  },
+  {
+   "cell_xy": [
+    478.0,
+    -290.0
+   ],
+   "px": 96,
+   "m2": 6.0,
+   "max_dz": 0.51
+  },
+  {
+   "cell_xy": [
+    -250.0,
+    138.0
+   ],
+   "px": 94,
+   "m2": 5.9,
+   "max_dz": 0.97
+  },
+  {
+   "cell_xy": [
+    -206.0,
+    -154.0
+   ],
+   "px": 95,
+   "m2": 5.9,
+   "max_dz": 0.7
+  },
+  {
+   "cell_xy": [
+    -202.0,
+    -166.0
+   ],
+   "px": 95,
+   "m2": 5.9,
+   "max_dz": 0.6
+  },
+  {
+   "cell_xy": [
+    506.0,
+    -282.0
+   ],
+   "px": 94,
+   "m2": 5.9,
+   "max_dz": 0.65
+  },
+  {
+   "cell_xy": [
+    -466.0,
+    -94.0
+   ],
+   "px": 92,
+   "m2": 5.8,
+   "max_dz": 1.06
+  },
+  {
+   "cell_xy": [
+    514.0,
+    -254.0
+   ],
+   "px": 93,
+   "m2": 5.8,
+   "max_dz": 0.45
+  },
+  {
+   "cell_xy": [
+    502.0,
+    -258.0
+   ],
+   "px": 93,
+   "m2": 5.8,
+   "max_dz": 0.65
+  },
+  {
+   "cell_xy": [
+    478.0,
+    -294.0
+   ],
+   "px": 92,
+   "m2": 5.8,
+   "max_dz": 0.5
+  },
+  {
+   "cell_xy": [
+    -206.0,
+    -150.0
+   ],
+   "px": 91,
+   "m2": 5.7,
+   "max_dz": 0.93
+  },
+  {
+   "cell_xy": [
+    510.0,
+    -258.0
+   ],
+   "px": 91,
+   "m2": 5.7,
+   "max_dz": 0.69
+  },
+  {
+   "cell_xy": [
+    -274.0,
+    -114.0
+   ],
+   "px": 89,
+   "m2": 5.6,
+   "max_dz": 0.76
+  },
+  {
+   "cell_xy": [
+    -234.0,
+    -146.0
+   ],
+   "px": 89,
+   "m2": 5.6,
+   "max_dz": 0.74
+  },
+  {
+   "cell_xy": [
+    -474.0,
+    -110.0
+   ],
+   "px": 86,
+   "m2": 5.4,
+   "max_dz": 0.87
+  },
+  {
+   "cell_xy": [
+    -234.0,
+    -158.0
+   ],
+   "px": 86,
+   "m2": 5.4,
+   "max_dz": 0.23
+  },
+  {
+   "cell_xy": [
+    -206.0,
+    -162.0
+   ],
+   "px": 86,
+   "m2": 5.4,
+   "max_dz": 0.83
+  },
+  {
+   "cell_xy": [
+    510.0,
+    -254.0
+   ],
+   "px": 83,
+   "m2": 5.2,
+   "max_dz": 0.38
+  },
+  {
+   "cell_xy": [
+    18.0,
+    -314.0
+   ],
+   "px": 84,
+   "m2": 5.2,
+   "max_dz": 0.34
+  },
+  {
+   "cell_xy": [
+    -286.0,
+    66.0
+   ],
+   "px": 82,
+   "m2": 5.1,
+   "max_dz": 0.48
+  },
+  {
+   "cell_xy": [
+    -478.0,
+    -94.0
+   ],
+   "px": 82,
+   "m2": 5.1,
+   "max_dz": 0.53
+  },
+  {
+   "cell_xy": [
+    514.0,
+    -278.0
+   ],
+   "px": 82,
+   "m2": 5.1,
+   "max_dz": 0.93
+  },
+  {
+   "cell_xy": [
+    498.0,
+    -286.0
+   ],
+   "px": 82,
+   "m2": 5.1,
+   "max_dz": 0.32
+  },
+  {
+   "cell_xy": [
+    -238.0,
+    -154.0
+   ],
+   "px": 80,
+   "m2": 5.0,
+   "max_dz": 0.39
+  },
+  {
+   "cell_xy": [
+    478.0,
+    -286.0
+   ],
+   "px": 80,
+   "m2": 5.0,
+   "max_dz": 0.81
+  },
+  {
+   "cell_xy": [
+    474.0,
+    -290.0
+   ],
+   "px": 80,
+   "m2": 5.0,
+   "max_dz": 0.64
+  },
+  {
+   "cell_xy": [
+    474.0,
+    -294.0
+   ],
+   "px": 80,
+   "m2": 5.0,
+   "max_dz": 0.47
+  },
+  {
+   "cell_xy": [
+    -210.0,
+    -222.0
+   ],
+   "px": 79,
+   "m2": 4.9,
+   "max_dz": 0.29
+  }
+ ],
+ "slivers": [
+  {
+   "obj": "03 Library | north seats a",
+   "cell": [
+    -80,
+    248
+   ],
+   "n": 11,
+   "area": 89.8,
+   "max_ratio": 875.0
+  },
+  {
+   "obj": "03 Library | north seats a",
+   "cell": [
+    -96,
+    248
+   ],
+   "n": 11,
+   "area": 89.8,
+   "max_ratio": 875.0
+  },
+  {
+   "obj": "03 Library | north seats a",
+   "cell": [
+    -80,
+    240
+   ],
+   "n": 13,
+   "area": 49.5,
+   "max_ratio": 875.0
+  },
+  {
+   "obj": "03 Library | north seats a",
+   "cell": [
+    -96,
+    240
+   ],
+   "n": 13,
+   "area": 49.5,
+   "max_ratio": 875.0
+  },
+  {
+   "obj": "03 Library | north seats a",
+   "cell": [
+    -80,
+    232
+   ],
+   "n": 8,
+   "area": 13.7,
+   "max_ratio": 875.0
+  },
+  {
+   "obj": "03 Library | north seats a",
+   "cell": [
+    -96,
+    232
+   ],
+   "n": 8,
+   "area": 13.7,
+   "max_ratio": 875.0
+  },
+  {
+   "obj": "03 Science | waterside ter",
+   "cell": [
+    16,
+    -312
+   ],
+   "n": 9,
+   "area": 137.5,
+   "max_ratio": 514.4
+  },
+  {
+   "obj": "03 Science | waterside ter",
+   "cell": [
+    -8,
+    -312
+   ],
+   "n": 3,
+   "area": 136.4,
+   "max_ratio": 514.4
+  },
+  {
+   "obj": "03 Science | waterside ter",
+   "cell": [
+    -16,
+    -304
+   ],
+   "n": 6,
+   "area": 81.0,
+   "max_ratio": 339.3
+  },
+  {
+   "obj": "03 Science | waterside ter",
+   "cell": [
+    -16,
+    -312
+   ],
+   "n": 3,
+   "area": 80.3,
+   "max_ratio": 358.9
+  },
+  {
+   "obj": "03 Science | waterside ter",
+   "cell": [
+    0,
+    -312
+   ],
+   "n": 3,
+   "area": 80.3,
+   "max_ratio": 358.9
+  },
+  {
+   "obj": "03 Science | waterside ter",
+   "cell": [
+    -16,
+    -320
+   ],
+   "n": 4,
+   "area": 74.1,
+   "max_ratio": 359.0
+  },
+  {
+   "obj": "03 South | reflecting pool",
+   "cell": [
+    -8,
+    -408
+   ],
+   "n": 10,
+   "area": 41.7,
+   "max_ratio": 313.0
+  },
+  {
+   "obj": "03 South | reflecting pool",
+   "cell": [
+    -8,
+    -424
+   ],
+   "n": 10,
+   "area": 41.7,
+   "max_ratio": 313.0
+  },
+  {
+   "obj": "03 South | reflecting pool",
+   "cell": [
+    0,
+    -424
+   ],
+   "n": 10,
+   "area": 41.4,
+   "max_ratio": 313.0
+  },
+  {
+   "obj": "03 South | reflecting pool",
+   "cell": [
+    0,
+    -408
+   ],
+   "n": 10,
+   "area": 41.4,
+   "max_ratio": 313.0
+  },
+  {
+   "obj": "03 South | reflecting pool",
+   "cell": [
+    -8,
+    -432
+   ],
+   "n": 12,
+   "area": 18.9,
+   "max_ratio": 87.0
+  },
+  {
+   "obj": "03 South | reflecting pool",
+   "cell": [
+    -8,
+    -400
+   ],
+   "n": 12,
+   "area": 18.9,
+   "max_ratio": 87.0
+  },
+  {
+   "obj": "03 Street markings",
+   "cell": [
+    -536,
+    -504
+   ],
+   "n": 4,
+   "area": 1.4,
+   "max_ratio": 24.7
+  },
+  {
+   "obj": "03 Street markings",
+   "cell": [
+    -528,
+    -504
+   ],
+   "n": 4,
+   "area": 1.4,
+   "max_ratio": 26.3
+  },
+  {
+   "obj": "03 Street markings",
+   "cell": [
+    -544,
+    -504
+   ],
+   "n": 4,
+   "area": 1.4,
+   "max_ratio": 26.3
+  },
+  {
+   "obj": "03 Street markings",
+   "cell": [
+    696,
+    -480
+   ],
+   "n": 4,
+   "area": 1.4,
+   "max_ratio": 26.3
+  },
+  {
+   "obj": "03 Street markings",
+   "cell": [
+    656,
+    -480
+   ],
+   "n": 4,
+   "area": 1.4,
+   "max_ratio": 26.3
+  },
+  {
+   "obj": "03 Street markings",
+   "cell": [
+    -496,
+    -504
+   ],
+   "n": 4,
+   "area": 1.4,
+   "max_ratio": 26.1
+  },
+  {
+   "obj": "03 Streets and paths",
+   "cell": [
+    -984,
+    -520
+   ],
+   "n": 1,
+   "area": 2912.0,
+   "max_ratio": 22.8
+  },
+  {
+   "obj": "03 Streets and paths",
+   "cell": [
+    -1216,
+    -528
+   ],
+   "n": 1,
+   "area": 2658.8,
+   "max_ratio": 20.8
+  },
+  {
+   "obj": "03 Streets and paths",
+   "cell": [
+    496,
+    -832
+   ],
+   "n": 2,
+   "area": 2113.4,
+   "max_ratio": 742.0
+  },
+  {
+   "obj": "03 Streets and paths",
+   "cell": [
+    504,
+    -936
+   ],
+   "n": 1,
+   "area": 1850.7,
+   "max_ratio": 21.4
+  },
+  {
+   "obj": "03 Streets and paths",
+   "cell": [
+    -1328,
+    -536
+   ],
+   "n": 1,
+   "area": 1523.1,
+   "max_ratio": 37.5
+  },
+  {
+   "obj": "03 Streets and paths",
+   "cell": [
+    -480,
+    856
+   ],
+   "n": 1,
+   "area": 1456.0,
+   "max_ratio": 45.5
+  }
+ ],
+ "normals": [
+  {
+   "obj": "03 Library | north seats a",
+   "cell": [
+    -60,
+    240
+   ],
+   "n": 20,
+   "area": 35.4
+  },
+  {
+   "obj": "03 Library | north seats a",
+   "cell": [
+    -84,
+    240
+   ],
+   "n": 10,
+   "area": 27.0
+  },
+  {
+   "obj": "03 Library | north seats a",
+   "cell": [
+    -96,
+    240
+   ],
+   "n": 10,
+   "area": 27.0
+  },
+  {
+   "obj": "03 Library | north seats a",
+   "cell": [
+    -120,
+    240
+   ],
+   "n": 20,
+   "area": 16.9
+  },
+  {
+   "obj": "03 Library | north seats a",
+   "cell": [
+    -60,
+    228
+   ],
+   "n": 8,
+   "area": 14.3
+  },
+  {
+   "obj": "03 Science | waterside ter",
+   "cell": [
+    -12,
+    -312
+   ],
+   "n": 3,
+   "area": 8.7
+  },
+  {
+   "obj": "03 Science | waterside ter",
+   "cell": [
+    -36,
+    -300
+   ],
+   "n": 15,
+   "area": 7.4
+  },
+  {
+   "obj": "03 Science | waterside ter",
+   "cell": [
+    -12,
+    -300
+   ],
+   "n": 3,
+   "area": 6.5
+  },
+  {
+   "obj": "03 Science | waterside ter",
+   "cell": [
+    -36,
+    -312
+   ],
+   "n": 21,
+   "area": 6.5
+  },
+  {
+   "obj": "03 Science | waterside ter",
+   "cell": [
+    0,
+    -324
+   ],
+   "n": 2,
+   "area": 5.2
+  },
+  {
+   "obj": "03 South | reflecting pool",
+   "cell": [
+    -12,
+    -420
+   ],
+   "n": 8,
+   "area": 601.8
+  },
+  {
+   "obj": "03 South | reflecting pool",
+   "cell": [
+    -12,
+    -408
+   ],
+   "n": 8,
+   "area": 601.8
+  },
+  {
+   "obj": "03 South | reflecting pool",
+   "cell": [
+    0,
+    -420
+   ],
+   "n": 4,
+   "area": 17.3
+  },
+  {
+   "obj": "03 South | reflecting pool",
+   "cell": [
+    0,
+    -408
+   ],
+   "n": 4,
+   "area": 17.3
+  },
+  {
+   "obj": "03 South | reflecting pool",
+   "cell": [
+    -12,
+    -396
+   ],
+   "n": 4,
+   "area": 8.6
+  },
+  {
+   "obj": "03 Streets and paths",
+   "cell": [
+    -240,
+    -156
+   ],
+   "n": 2,
+   "area": 98.2
+  },
+  {
+   "obj": "03 Streets and paths",
+   "cell": [
+    -180,
+    -240
+   ],
+   "n": 2,
+   "area": 41.7
+  },
+  {
+   "obj": "03 Streets and paths",
+   "cell": [
+    360,
+    48
+   ],
+   "n": 5,
+   "area": 24.4
+  },
+  {
+   "obj": "03 Streets and paths",
+   "cell": [
+    -324,
+    -120
+   ],
+   "n": 2,
+   "area": 8.6
+  },
+  {
+   "obj": "03 Streets and paths",
+   "cell": [
+    -444,
+    -132
+   ],
+   "n": 11,
+   "area": 6.6
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+# -*- coding: utf-8 -*-
+import json, os
+ROOT = r"G:\workplace\westlake\yungu_blend_project\audit_iter18"
+d = json.load(open(os.path.join(ROOT, "iter18.json"), encoding="utf-8"))
+L = []
+L.append("# 云谷校区模型 · 第十八轮审计（桥 15/24 + 24 桥穿模 + 路褶皱）")
+L.append("")
+L.append("**基线（只读）**：`fix_iter16/final_all_fixes_iter16.blend` `DB0C1F8A…0403`（当前最佳）；快照 `635450CF…`、`fix_iter14` `0AD73A38…` 未变。")
+L.append("**方法**：0.25 m 栅格（terrain 顶 z、03 路铺装顶 z、桥足迹/桥底 soffit）；桥 24 座“地形高于桥面”与“跨内地形高于桥底”；路铺装 z-top 梯度（|Δz|>0.09/0.25 m）、长条 sliver（边比>18）、朝下面；眼平渲染同机位。")
+L.append("")
+L.append("## 一页表（Y 项）")
+L.append("")
+L.append("| ID | 级别 | 对象 / 位置 | 现状与偏差 | 依据 | 修法 | 置信 |")
+L.append("|---|---|---|---|---|---|---|")
+for it in d["items"]:
+    L.append("| %s | %s | %s @ (%.1f,%.1f) | %s | %s | %s | %s |" % (it["id"], it["priority"], it["object"].replace("|", "\\|"), it["pos"]["blend"][0], it["pos"]["blend"][1],
+             it["what"].replace("|", "\\|"), it["ref"].replace("|", "\\|"), it["fix"].replace("|", "\\|"), it["confidence"]))
+L.append("")
+L.append("## 1. 桥 15 / 桥 24 复核")
+L.append("")
+L.append("- **桥 15 西端 Y01（P1）**：地形草坡在桥面投影内高出桥面 **9.1 m²、最高 +0.42 m**（地形 −1.23 vs 桥面 −1.65；promenade −1.646），范围 (−130.9..−127.9, 271.9..275.9)；**桥端嵌入岸坡**。同机位眼平 `overlays/b15_west_end_eyelevel.png`；东端（iter15 修后）`b15_east_after_eyelevel.png` 正常（zr>0.8=0、step −0.004、cov 1.0）。")
+L.append("- **桥 24 东引道 Y02（P1）**：纵坡折痕——y=−241：x 203.5=0.42 → x 204.0=**0.499**（+0.08 凸点）→ x 204.5=0.345 → x 205.0=**0.235**（1 m 内 −0.264 m）；同 x 的 y −238（0.263）/ −244（0.577）无凸点 → 横断面中部鼓起。剖面 `overlays/profile_b24_east.png`；眼平 `b24_east_approach_eyelevel.png`。")
+L.append("- **桥 24 其他**：地形高于桥面 0 m²；桥面盒 0°/长轴 90°（对 OSM 88.6 差 1.4°）；端头 step 0.013/0.013；A 端 cov 0.68 为斜交端面口径。西引道 x 167.5–169.5 有 0.02–0.05 m 小凹（Y05 info）。")
+L.append("")
+L.append("## 2. 全 24 桥穿插检测（地形 vs 桥）")
+L.append("")
+L.append("| 桥 | deck | 足迹内 Tmax | 地形>桥面 m² | 最大 +m | 跨内地形>soffit m² | 端部埋深（deck−Tmax） |")
+L.append("|---|---|---|---|---|---|---|")
+for r in d["bridge_penetration"]:
+    L.append("| %d | %.2f | %.2f | %s | %s | %s | %s |" % (r["bridge"], r["deck"], r["T_max_in_footprint"], r["T_gt_deck_m2"], "" if r["T_gt_deck_max"] is None else "%.2f" % r["T_gt_deck_max"],
+             r["span_terrain_above_soffit_m2"], r["abutment_end_deck_minus_T_max"]))
+L.append("")
+L.append("- **地形高于桥面**：仅 **桥 15（9.1 m²，+0.42 m）**；其余 23 座 0 m²。")
+L.append("- **端部埋深**（端部区 deck−Tmax，m）：b05 2.64、b11 2.22、b08 1.73、b15 1.46、b24 1.17、b13 1.00、b14 0.94、b18 0.86、b12 0.81 — 桥台/桥端位于岸体之内，属**设计埋深（可接受）**；b15 的西端还有“高于桥面”部分（Y01，非设计）。")
+L.append("- **跨内地形>soffit** 的大值多发生在近岸段（岸坡进入足迹内并高于桥底 = 路堤/桥台埋入，设计）；中线过水段无“地形顶起桥底”。")
+L.append("")
+L.append("## 3. 路铺装褶皱 / 阶跃")
+L.append("")
+L.append("- 全 03 铺装（0.25 m z-top）：|Δz|>0.09/0.25 m 共 **20,896 格 ≈ 1,306 m²**（含设计台阶/坡道）。最大簇：")
+for c in d["folds"]["top_steps"][:8]:
+    L.append("  - (%s, %s) %.1f m²，max |Δz| %.2f m/0.25 m" % (c["cell_xy"][0], c["cell_xy"][1], c["m2"], c["max_dz"]))
+L.append("- **Y03（P2）** 桥 09 西引道（−286..−278, −114..−116）~20 m² 阶跃簇（max 0.76–0.93 m/0.25 m）；(−234,−162..−166) 0.96（河岸台阶?）、(−202,−170) 0.8、(−138,286) 0.6 待目视。")
+L.append("- **Y04（P2）** 长条 sliver：Streets 6,582 / Library promenade 401 / Science 260 / South 64 / markings 513 面（边比>18，多为台阶踏步）；朝下铺装面：Streets 30 / Library 84 / Science 96 / South 44（台阶立面/板边）；低置信，可接受。")
+L.append("- 未见非设计“中间凸/两边凹”：纵断面凸凹集中在 Y02（桥 24 东引道 x 204）与 Y05（小凹）。")
+L.append("")
+L.append("## 4. 图 / 文件")
+L.append("")
+L.append("- `overlays/b15_west_end_eyelevel.png`、`b15_east_after_eyelevel.png`、`b24_east_approach_eyelevel.png`、`profile_b24_east.png`")
+L.append("- `data/bridge_penetration.json`、`b15_b24_detail.json`、`road_folds.json`、`terrain_ztop_iter18.npy`、`streets_ztop_iter18.npy`、`paving_ztop_iter18.npy`、`fingerprints`")
+L.append("- `scripts/00_*`（复制/导出）、`02_bridge_penetration.py`、`02b_b15_24.py`、`03_road_folds.py`、`05_iter18_json.py`、`06_iter18_md.py`")
+open(os.path.join(ROOT, "iter18_report.md"), "w", encoding="utf-8").write("\n".join(L))
+print("wrote iter18_report.md", len(L), "lines")

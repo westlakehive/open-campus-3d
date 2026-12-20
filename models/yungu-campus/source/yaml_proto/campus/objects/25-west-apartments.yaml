@@ -1,0 +1,10 @@
+id: 25-west-apartments
+name: "25 West | apartments"
+collection: "06 生活区"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["glass", "roof", "silver", "steel", "stone"]
+parts:
+  - kind: mesh
+    file: parts/25-west-apartments.npz
+    vertices: 21296
+    faces: 31944

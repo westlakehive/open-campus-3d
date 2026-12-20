@@ -1,0 +1,10 @@
+id: 10-e2-life-sciences-plinth
+name: "10 E2 | Life Sciences | plinth"
+collection: "04 学术区"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["stone"]
+parts:
+  - kind: mesh
+    file: parts/10-e2-life-sciences-plinth.npz
+    vertices: 72
+    faces: 104

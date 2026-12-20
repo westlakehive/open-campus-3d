@@ -1,0 +1,10 @@
+id: 91-context-ridges
+name: "91 Context | ridges"
+collection: "09 周边与远景"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["mountain"]
+parts:
+  - kind: mesh
+    file: parts/91-context-ridges.npz
+    vertices: 12288
+    faces: 18432

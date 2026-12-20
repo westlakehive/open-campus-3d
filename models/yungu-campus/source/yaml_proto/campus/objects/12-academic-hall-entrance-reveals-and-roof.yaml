@@ -1,0 +1,10 @@
+id: 12-academic-hall-entrance-reveals-and-roof
+name: "12 Academic Hall | entrance, reveals and roof"
+collection: "04 学术区"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["bank", "gold", "silver", "stone"]
+parts:
+  - kind: mesh
+    file: parts/12-academic-hall-entrance-reveals-and-roof.npz
+    vertices: 4848
+    faces: 6312

@@ -1,0 +1,10 @@
+id: 01-water-design-pool-and-revetments
+name: "01 Water | design pool and revetments"
+collection: "01 水系与挡墙"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["bank", "water"]
+parts:
+  - kind: mesh
+    file: parts/01-water-design-pool-and-revetments.npz
+    vertices: 8857
+    faces: 9771

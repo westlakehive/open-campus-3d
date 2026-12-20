@@ -1,0 +1,87 @@
+#usda 1.0
+(
+    customLayerData = {
+        string campus = "Westlake University Yungu Campus (unofficial)"
+        string generator = "open-campus-3d / WestlakeHive community"
+        string license = "CC-BY-SA-4.0"
+        string note = "71 per-object USD layers composed via subLayers; geometry lossless from iter20 blend"
+        string source_blend_sha256 = "FD5858DCFD5D012883F1C68B9FB09D1CE5ECBB68FA4D5AB6146F7CEFE804A1C6"
+    }
+    defaultPrim = "YunguCampus"
+    metersPerUnit = 1
+    subLayers = [
+        @layers/01-water-design-pool-and-revetments.usdc@,
+        @layers/02-terrain.usdc@,
+        @layers/03-library-north-seats-and-island-promenade.usdc@,
+        @layers/03-science-waterside-terraces.usdc@,
+        @layers/03-south-reflecting-pool-and-square.usdc@,
+        @layers/03-street-markings.usdc@,
+        @layers/03-streets-and-paths.usdc@,
+        @layers/04-bridges-01.usdc@,
+        @layers/04-bridges-02.usdc@,
+        @layers/04-bridges-03.usdc@,
+        @layers/04-bridges-04.usdc@,
+        @layers/04-bridges-05.usdc@,
+        @layers/04-bridges-06.usdc@,
+        @layers/04-bridges-07.usdc@,
+        @layers/04-bridges-08.usdc@,
+        @layers/04-bridges-09.usdc@,
+        @layers/04-bridges-10.usdc@,
+        @layers/04-bridges-11.usdc@,
+        @layers/04-bridges-12.usdc@,
+        @layers/04-bridges-13.usdc@,
+        @layers/04-bridges-14.usdc@,
+        @layers/04-bridges-15.usdc@,
+        @layers/04-bridges-16.usdc@,
+        @layers/04-bridges-17.usdc@,
+        @layers/04-bridges-18.usdc@,
+        @layers/04-bridges-19.usdc@,
+        @layers/04-bridges-20.usdc@,
+        @layers/04-bridges-21.usdc@,
+        @layers/04-bridges-22.usdc@,
+        @layers/04-bridges-23.usdc@,
+        @layers/04-bridges-24.usdc@,
+        @layers/10-e1-medicine.usdc@,
+        @layers/10-e1-medicine-plinth.usdc@,
+        @layers/10-e1-medicine-roof-details.usdc@,
+        @layers/10-e2-life-sciences.usdc@,
+        @layers/10-e2-life-sciences-plinth.usdc@,
+        @layers/10-e2-life-sciences-roof-details.usdc@,
+        @layers/10-e3-science.usdc@,
+        @layers/10-e3-science-plinth.usdc@,
+        @layers/10-e3-science-roof-details.usdc@,
+        @layers/10-e4-engineering.usdc@,
+        @layers/10-e4-engineering-plinth.usdc@,
+        @layers/10-e4-engineering-roof-details.usdc@,
+        @layers/11-academic-loop-terraces.usdc@,
+        @layers/12-academic-hall.usdc@,
+        @layers/12-academic-hall-entrance-reveals-and-roof.usdc@,
+        @layers/13-library.usdc@,
+        @layers/14-pen-tower-108-m.usdc@,
+        @layers/15-research-and-teaching-centres.usdc@,
+        @layers/16-administration.usdc@,
+        @layers/16-student-service.usdc@,
+        @layers/17-south-portal-and-plaza.usdc@,
+        @layers/17-south-entrance-stone.usdc@,
+        @layers/18-conference-centre.usdc@,
+        @layers/18-conference-centre-plinth.usdc@,
+        @layers/20-ne-colleges.usdc@,
+        @layers/21-north-colleges.usdc@,
+        @layers/22-north-gate.usdc@,
+        @layers/23-nw-housing.usdc@,
+        @layers/24-west-residences.usdc@,
+        @layers/25-west-apartments.usdc@,
+        @layers/26-west-court.usdc@,
+        @layers/27-dining-halls.usdc@,
+        @layers/28-east-annex.usdc@,
+        @layers/30-stadium.usdc@,
+        @layers/31-track-and-sports-courts.usdc@,
+        @layers/32-lights-and-street-furniture.usdc@,
+        @layers/90-context-neighbourhoods.usdc@,
+        @layers/90-context-skyline.usdc@,
+        @layers/90-context-suburb.usdc@,
+        @layers/91-context-ridges.usdc@
+    ]
+    upAxis = "Z"
+)
+

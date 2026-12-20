@@ -1,0 +1,10 @@
+id: 12-academic-hall
+name: "12 Academic Hall"
+collection: "04 学术区"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["glass", "gold", "lamp", "silver", "stone"]
+parts:
+  - kind: mesh
+    file: parts/12-academic-hall.npz
+    vertices: 12632
+    faces: 18708

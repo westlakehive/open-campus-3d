@@ -1,0 +1,10 @@
+id: 04-bridges-07
+name: "04 Bridges | 07"
+collection: "03 桥梁"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["chalk", "paving", "silver", "steel", "stone"]
+parts:
+  - kind: mesh
+    file: parts/04-bridges-07.npz
+    vertices: 7572
+    faces: 12728

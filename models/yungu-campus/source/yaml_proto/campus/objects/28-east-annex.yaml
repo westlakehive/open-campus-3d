@@ -1,0 +1,10 @@
+id: 28-east-annex
+name: "28 East | annex"
+collection: "06 生活区"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["glass", "green", "roof", "silver", "steel", "stone"]
+parts:
+  - kind: mesh
+    file: parts/28-east-annex.npz
+    vertices: 5160
+    faces: 7740

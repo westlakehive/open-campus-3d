@@ -1,0 +1,10 @@
+id: 90-context-suburb
+name: "90 Context | suburb"
+collection: "09 周边与远景"
+transform: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+materials: ["asphalt", "city", "silver"]
+parts:
+  - kind: mesh
+    file: parts/90-context-suburb.npz
+    vertices: 20596
+    faces: 30824

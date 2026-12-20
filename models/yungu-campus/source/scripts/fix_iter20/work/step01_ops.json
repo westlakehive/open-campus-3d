@@ -1,0 +1,21 @@
+{
+ "step": "01",
+ "finding": "Z01",
+ "actions": [
+  {
+   "action": "delete_cells",
+   "tris": 158
+  },
+  {
+   "action": "add_polys",
+   "counts": {
+    "M02": 2,
+    "M08": 2
+   }
+  },
+  {
+   "action": "zero_area_removed",
+   "count": 0
+  }
+ ]
+}
